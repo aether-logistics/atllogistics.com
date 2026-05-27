@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Customs Brokerage — ATL Logistics</title>
+<style>
+:root{--bg:#FAF9F6;--bg2:#F5F0EA;--accent:#DF7148;--navy:#1F2A44;--slate:#5F717C;--green:#4A6F56;--gold:#C7A06F;--glass:rgba(255,255,255,0.65);--glass-border:rgba(255,255,255,0.4);--shadow:0 8px 40px rgba(31,42,68,0.13);--shadow-lg:0 20px 60px rgba(31,42,68,0.18);--radius:20px;--radius-sm:12px;--font:'Segoe UI',system-ui,sans-serif;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+[data-theme="dark"]{--bg:#111827;--bg2:#1a2438;--glass:rgba(31,42,68,0.75);--glass-border:rgba(255,255,255,0.1);--navy:#E8EDF5;--slate:#9DB0BA}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(31,42,68,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.atl-navbar{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:68px;background:var(--glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+.atl-logo{font-size:1.6rem;font-weight:900;color:var(--accent);letter-spacing:-1px;text-decoration:none}.atl-logo span{color:var(--navy)}
+.nav-links{display:flex;gap:8px;align-items:center}
+.nav-links a{color:var(--navy);text-decoration:none;font-weight:500;font-size:.9rem;padding:8px 14px;border-radius:8px;transition:var(--transition)}
+.nav-links a:hover{background:rgba(223,113,72,.1);color:var(--accent)}
+.nav-cta{background:var(--accent)!important;color:#fff!important;padding:10px 20px!important;border-radius:50px!important;font-weight:700!important}
+.burger-btn{display:none;background:none;border:none;cursor:pointer;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;flex-direction:column;gap:5px}
+.burger-btn span{display:block;width:22px;height:2.5px;background:var(--navy);border-radius:2px}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:950;opacity:0;visibility:hidden;transition:var(--transition)}
+.drawer-overlay.visible{opacity:1;visibility:visible}
+.atl-drawer{position:fixed;top:0;right:-320px;width:300px;height:100dvh;background:var(--glass);backdrop-filter:blur(24px);border-left:1px solid var(--glass-border);z-index:960;transition:right .35s;display:flex;flex-direction:column;overflow-y:auto}
+.atl-drawer.open{right:0}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--glass-border)}
+.drawer-logo{font-size:1.4rem;font-weight:900;color:var(--accent)}.drawer-logo span{color:var(--navy)}
+.drawer-close{width:36px;height:36px;border:none;background:rgba(223,113,72,.1);border-radius:50%;cursor:pointer;color:var(--accent);display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.drawer-close:hover{background:var(--accent);color:#fff}
+.drawer-theme-row{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--glass-border);font-weight:600;font-size:.9rem;color:var(--navy)}
+.toggle-switch{position:relative;width:44px;height:24px}.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:var(--slate);border-radius:50px;cursor:pointer;transition:var(--transition)}
+.toggle-track::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:var(--transition)}
+.toggle-switch input:checked+.toggle-track{background:var(--accent)}
+.toggle-switch input:checked+.toggle-track::after{transform:translateX(20px)}
+.drawer-nav{flex:1;padding:8px 0}
+.drawer-nav a{display:flex;align-items:center;gap:12px;padding:15px 24px;font-weight:500;font-size:.95rem;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--glass-border);transition:var(--transition)}
+.drawer-nav a:hover{background:rgba(223,113,72,.08);color:var(--accent);padding-left:30px}
+.drawer-footer{padding:20px 24px}
+.drawer-cta{display:block;width:100%;padding:14px;background:var(--green);color:#fff;text-align:center;border-radius:50px;font-weight:700;text-decoration:none;transition:var(--transition)}
+.drawer-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(74,111,86,.45)}
+.page-hero{padding:130px 32px 60px;text-align:center;position:relative;z-index:2;background:linear-gradient(135deg,var(--bg),var(--bg2))}
+.page-hero-tag{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;text-transform:uppercase;margin-bottom:16px}
+.page-hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:var(--navy);margin-bottom:14px}
+.page-hero h1 span{color:var(--accent)}
+.page-hero p{font-size:1rem;color:var(--slate);max-width:560px;margin:0 auto;line-height:1.7}
+.hero-img-wrap{max-width:900px;margin:40px auto 0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:16/7;background:linear-gradient(135deg,#1F2A44,#3a4f6a);display:flex;align-items:center;justify-content:center;font-size:5rem}
+/* DEVELOPER NOTE: Replace hero-img-wrap contents with: <img src="../assets/customs-hero.jpg" alt="Customs Brokerage" style="width:100%;height:100%;object-fit:cover"> */
+section{position:relative;z-index:2}
+.section-container{max-width:1100px;margin:0 auto;padding:70px 32px}
+.section-header{text-align:center;margin-bottom:48px}
+.section-tag{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:var(--navy);margin-bottom:12px}
+.section-sub{font-size:.95rem;color:var(--slate);max-width:520px;margin:0 auto;line-height:1.7}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feature-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow);opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.feature-card.revealed{opacity:1;transform:translateY(0)}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.fc-icon{font-size:2.2rem;margin-bottom:14px}
+.fc-title{font-weight:800;color:var(--navy);margin-bottom:8px}
+.fc-text{font-size:.88rem;color:var(--slate);line-height:1.6}
+.process-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
+.process-flow::before{content:'';position:absolute;top:32px;left:5%;right:5%;height:2px;background:linear-gradient(90deg,var(--accent),var(--gold));opacity:.3}
+.pf-step{text-align:center;position:relative;z-index:1;opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.pf-step.revealed{opacity:1;transform:translateY(0)}
+.pf-num{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;margin:0 auto 12px;box-shadow:0 8px 24px rgba(223,113,72,.4)}
+.pf-title{font-weight:800;font-size:.88rem;color:var(--navy);margin-bottom:6px}
+.pf-desc{font-size:.78rem;color:var(--slate);line-height:1.4}
+/* COUNTRY TAGS */
+.countries-wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:32px}
+.country-tag{background:var(--glass);border:1px solid var(--glass-border);border-radius:50px;padding:8px 18px;font-size:.82rem;font-weight:600;color:var(--navy);backdrop-filter:blur(8px);transition:var(--transition)}
+.country-tag:hover{background:rgba(223,113,72,.1);border-color:var(--accent);color:var(--accent)}
+.page-cta{background:linear-gradient(135deg,var(--navy),#2d3f5f);padding:70px 32px;text-align:center;position:relative;z-index:2;overflow:hidden}
+.page-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(223,113,72,.15),transparent 70%)}
+.page-cta h2{font-size:2rem;font-weight:900;color:#fff;margin-bottom:14px;position:relative;z-index:1}
+.page-cta p{color:rgba(255,255,255,.7);margin-bottom:28px;position:relative;z-index:1}
+.btn-primary{background:var(--accent);color:#fff;padding:16px 32px;border-radius:50px;font-weight:700;font-size:1rem;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(223,113,72,.4);transition:var(--transition);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(223,113,72,.5)}
+.atl-footer{background:var(--navy);color:rgba(255,255,255,.8);position:relative;z-index:2}
+.footer-grid{max-width:1200px;margin:0 auto;padding:64px 32px 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand .footer-logo{font-size:1.8rem;font-weight:900;color:var(--accent);letter-spacing:-1px;margin-bottom:14px;display:block}
+.footer-brand .footer-logo span{color:#fff}
+.footer-brand p{font-size:.88rem;opacity:.7;line-height:1.7;max-width:280px}
+.footer-col h4{color:#fff;font-weight:700;margin-bottom:16px}
+.footer-col a{display:block;color:rgba(255,255,255,.65);text-decoration:none;font-size:.875rem;margin-bottom:10px;transition:var(--transition)}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:20px 32px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.82rem;opacity:.6}
+.footer-bottom a{color:inherit;text-decoration:none}.footer-bottom a:hover{color:var(--accent);opacity:1}
+#verifier-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:var(--transition)}
+#verifier-modal.active{opacity:1;visibility:visible}
+.verifier-box{background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:40px 36px;max-width:440px;width:90%;box-shadow:var(--shadow-lg);text-align:center}
+.verifier-icon{font-size:3rem;margin-bottom:16px}.verifier-box h3{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+#verifier-message{font-size:.95rem;color:var(--slate);margin-bottom:28px;line-height:1.6}
+.verifier-actions{display:flex;gap:12px;justify-content:center}
+#verifier-confirm{background:var(--accent);color:#fff;border:none;padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-family:var(--font);font-size:.95rem;transition:var(--transition)}
+#verifier-confirm:hover{transform:translateY(-2px)}
+#verifier-cancel{background:var(--glass);color:var(--navy);border:1.5px solid var(--glass-border);padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-family:var(--font);font-size:.95rem;transition:var(--transition)}
+#verifier-cancel:hover{border-color:var(--accent);color:var(--accent)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.nav-links{display:none}.burger-btn{display:flex}.features-grid{grid-template-columns:1fr 1fr}.process-flow{grid-template-columns:1fr 1fr}.process-flow::before{display:none}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.features-grid{grid-template-columns:1fr}.process-flow{grid-template-columns:1fr}.section-container{padding:50px 20px}.footer-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="atl-navbar">
+  <a href="../index.html" class="atl-logo">ATL<span>.</span></a>
+  <div class="nav-links">
+    <a href="../index.html">Home</a><a href="services.html">Services</a><a href="tracking.html">Track</a>
+    <a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="contact.html" class="nav-cta">Get a Quote</a>
+  </div>
+  <button class="burger-btn" id="atl-burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="drawer-overlay" id="atl-drawer-overlay"></div>
+<aside class="atl-drawer" id="atl-drawer">
+  <div class="drawer-header"><span class="drawer-logo">ATL<span>.</span></span><button class="drawer-close" id="atl-drawer-close">✕</button></div>
+  <div class="drawer-theme-row"><span>🌙 Dark Mode</span><label class="toggle-switch"><input type="checkbox" id="theme-toggle-drawer"/><div class="toggle-track"></div></label></div>
+  <nav class="drawer-nav">
+    <a href="../index.html"><span>🏠</span> Home</a>
+    <a href="services.html"><span>✈️</span> Services</a>
+    <a href="tracking.html"><span>📍</span> Track Shipment</a>
+    <a href="about.html"><span>🏢</span> About Us</a>
+    <a href="press.html"><span>📰</span> Press & News</a>
+    <a href="contact.html"><span>📞</span> Contact</a>
+  </nav>
+  <div class="drawer-footer"><a href="contact.html" class="drawer-cta">🚀 Get a Free Quote</a></div>
+</aside>
+
+<div class="page-hero">
+  <div class="page-hero-tag">Customs Brokerage</div>
+  <h1><span>Seamless</span> Customs<br/>Clearance Worldwide</h1>
+  <p>Expert import/export compliance, duty optimization, and documentation for any trade lane, any commodity.</p>
+  <!-- DEVELOPER NOTE: Replace with: <img src="../assets/customs-hero.jpg" alt="Customs Brokerage" style="width:100%;height:100%;object-fit:cover"> -->
+  <div class="hero-img-wrap">📋</div>
+</div>
+
+<section>
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-tag">Services</div>
+      <h2 class="section-title">Complete Customs Solutions</h2>
+      <p class="section-sub">We navigate the complexity so your shipments move without delay.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="fc-icon">📄</div><div class="fc-title">Import/Export Filing</div><div class="fc-text">Accurate and timely customs declarations across all major trade zones including EU, US, UK, and APAC.</div></div>
+      <div class="feature-card"><div class="fc-icon">💰</div><div class="fc-title">Duty Optimization</div><div class="fc-text">Classification reviews, FTA utilization, and drawback programs to minimize your duty burden legally.</div></div>
+      <div class="feature-card"><div class="fc-icon">📊</div><div class="fc-title">Trade Compliance Audits</div><div class="fc-text">Comprehensive compliance reviews to identify risks before they become costly penalties.</div></div>
+      <div class="feature-card"><div class="fc-icon">🛡️</div><div class="fc-title">AEO / Trusted Trader</div><div class="fc-text">Facilitate Authorized Economic Operator status for fast-track customs treatment globally.</div></div>
+      <div class="feature-card"><div class="fc-icon">🌐</div><div class="fc-title">Sanctions Screening</div><div class="fc-text">Automated party screening against OFAC, EU, and UN consolidated lists on every shipment.</div></div>
+      <div class="feature-card"><div class="fc-icon">📦</div><div class="fc-title">HS Code Classification</div><div class="fc-text">Expert tariff classification services ensuring accurate duty rates and regulatory compliance.</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2)">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-tag">Our Process</div>
+      <h2 class="section-title">Customs Clearance in 5 Steps</h2>
+      <p class="section-sub">From document collection to final release — we manage every step.</p>
+    </div>
+    <div class="process-flow">
+      <div class="pf-step"><div class="pf-num">1</div><div class="pf-title">Document Collection</div><div class="pf-desc">We gather all required commercial invoices, packing lists, and permits.</div></div>
+      <div class="pf-step"><div class="pf-num">2</div><div class="pf-title">Classification</div><div class="pf-desc">Our experts assign correct HS codes and calculate applicable duties.</div></div>
+      <div class="pf-step"><div class="pf-num">3</div><div class="pf-title">Declaration Filing</div><div class="pf-desc">Electronic submission to customs authorities with real-time acknowledgement.</div></div>
+      <div class="pf-step"><div class="pf-num">4</div><div class="pf-title">Examination & Release</div><div class="pf-desc">We manage any inspections and ensure prompt release from port.</div></div>
+      <div class="pf-step"><div class="pf-num">5</div><div class="pf-title">Duty Payment</div><div class="pf-desc">Consolidated duty payment management with full audit trail reporting.</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-tag">Global Coverage</div>
+      <h2 class="section-title">Licensed in 90+ Countries</h2>
+      <p class="section-sub">Our licensed brokers operate across every major trade corridor on earth.</p>
+    </div>
+    <div class="countries-wrap reveal">
+      <span class="country-tag">🇺🇸 United States</span><span class="country-tag">🇬🇧 United Kingdom</span>
+      <span class="country-tag">🇩🇪 Germany</span><span class="country-tag">🇨🇳 China</span>
+      <span class="country-tag">🇯🇵 Japan</span><span class="country-tag">🇸🇬 Singapore</span>
+      <span class="country-tag">🇦🇪 UAE</span><span class="country-tag">🇧🇷 Brazil</span>
+      <span class="country-tag">🇮🇳 India</span><span class="country-tag">🇦🇺 Australia</span>
+      <span class="country-tag">🇨🇦 Canada</span><span class="country-tag">🇫🇷 France</span>
+      <span class="country-tag">🇳🇱 Netherlands</span><span class="country-tag">🇿🇦 South Africa</span>
+      <span class="country-tag">🇳🇬 Nigeria</span><span class="country-tag">+75 More</span>
+    </div>
+  </div>
+</section>
+
+<div class="page-cta">
+  <h2>Ready to Clear Customs?</h2>
+  <p>Get a dedicated customs broker assigned to your account within 24 hours.</p>
+  <a href="contact.html" class="btn-primary">🚀 Request a Broker</a>
+</div>
+
+<footer class="atl-footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-logo">ATL<span>.</span></span><p>Premium global logistics solutions built on precision, technology, and trust.</p></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About ATL</a><a href="careers.html">Careers</a><a href="press.html">Press</a><a href="sustainability.html">Sustainability</a></div>
+    <div class="footer-col"><h4>Services</h4><a href="services.html">All Services</a><a href="warehousing.html">Warehousing</a><a href="customs.html">Customs</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="tracking.html">Track Shipment</a><a href="claim.html">File a Claim</a><a href="contact.html">Contact Us</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 ATL Logistics.</span><span><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></span></div>
+</footer>
+<div id="verifier-modal"><div class="verifier-box"><div class="verifier-icon">🛡️</div><h3>Confirm Action</h3><p id="verifier-message">Are you sure?</p><div class="verifier-actions"><button id="verifier-confirm">✅ Confirm</button><button id="verifier-cancel">Cancel</button></div></div></div>
+<script src="../js/navbar.js"></script><script src="../js/router.js"></script><script src="../js/verifier.js"></script>
+</body>
+</html>

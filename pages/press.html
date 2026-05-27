@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Press & News — ATL Logistics</title>
+<style>
+:root{--bg:#FAF9F6;--bg2:#F5F0EA;--accent:#DF7148;--navy:#1F2A44;--slate:#5F717C;--green:#4A6F56;--gold:#C7A06F;--glass:rgba(255,255,255,0.65);--glass-border:rgba(255,255,255,0.4);--shadow:0 8px 40px rgba(31,42,68,0.13);--shadow-lg:0 20px 60px rgba(31,42,68,0.18);--radius:20px;--radius-sm:12px;--font:'Segoe UI',system-ui,sans-serif;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+[data-theme="dark"]{--bg:#111827;--bg2:#1a2438;--glass:rgba(31,42,68,0.75);--glass-border:rgba(255,255,255,0.1);--navy:#E8EDF5;--slate:#9DB0BA}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;max-width:100vw}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(31,42,68,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.atl-navbar{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:68px;background:var(--glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+.atl-logo{font-size:1.6rem;font-weight:900;color:var(--accent);letter-spacing:-1px;text-decoration:none}.atl-logo span{color:var(--navy)}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{color:var(--navy);text-decoration:none;font-weight:500;font-size:.88rem;padding:8px 12px;border-radius:8px;transition:var(--transition);white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{background:rgba(223,113,72,.1);color:var(--accent)}
+.nav-cta{background:var(--accent)!important;color:#fff!important;padding:10px 18px!important;border-radius:50px!important;font-weight:700!important;border:none!important;cursor:pointer;font-family:var(--font)!important;font-size:.88rem!important}
+.nav-admin{background:var(--navy)!important;color:#fff!important;padding:10px 18px!important;border-radius:50px!important;font-weight:700!important;border:none!important;cursor:pointer;font-family:var(--font)!important;font-size:.88rem!important}
+.burger-btn{display:none;background:none;border:none;cursor:pointer;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;flex-direction:column;gap:5px}
+.burger-btn span{display:block;width:22px;height:2.5px;background:var(--navy);border-radius:2px}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:950;opacity:0;visibility:hidden;transition:var(--transition)}
+.drawer-overlay.visible{opacity:1;visibility:visible}
+.atl-drawer{position:fixed;top:0;right:-320px;width:300px;height:100dvh;background:var(--glass);backdrop-filter:blur(24px);border-left:1px solid var(--glass-border);z-index:960;transition:right .35s;display:flex;flex-direction:column;overflow-y:auto}
+.atl-drawer.open{right:0}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--glass-border)}
+.drawer-logo{font-size:1.4rem;font-weight:900;color:var(--accent)}.drawer-logo span{color:var(--navy)}
+.drawer-close{width:36px;height:36px;border:none;background:rgba(223,113,72,.1);border-radius:50%;cursor:pointer;color:var(--accent);display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.drawer-close:hover{background:var(--accent);color:#fff}
+.drawer-theme-row{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--glass-border);font-weight:600;font-size:.9rem;color:var(--navy)}
+.toggle-switch{position:relative;width:44px;height:24px}.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:var(--slate);border-radius:50px;cursor:pointer;transition:var(--transition)}
+.toggle-track::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:var(--transition)}
+.toggle-switch input:checked+.toggle-track{background:var(--accent)}
+.toggle-switch input:checked+.toggle-track::after{transform:translateX(20px)}
+.drawer-nav{flex:1;padding:8px 0}
+.drawer-nav a{display:flex;align-items:center;gap:12px;padding:15px 24px;font-weight:500;font-size:.95rem;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--glass-border);transition:var(--transition)}
+.drawer-nav a:hover{background:rgba(223,113,72,.08);color:var(--accent);padding-left:30px}
+.drawer-footer{padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.drawer-cta{display:block;width:100%;padding:14px;background:var(--green);color:#fff;text-align:center;border-radius:50px;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-family:var(--font)}
+.drawer-admin{display:block;width:100%;padding:12px;background:var(--navy);color:#fff;text-align:center;border-radius:50px;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-family:var(--font)}
+.page-hero{padding:130px 32px 60px;text-align:center;background:linear-gradient(135deg,var(--bg),var(--bg2));position:relative;z-index:2}
+.page-hero-tag{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;text-transform:uppercase;margin-bottom:16px}
+.page-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:900;color:var(--navy);margin-bottom:14px}
+.page-hero h1 span{color:var(--accent)}
+.page-hero p{font-size:1rem;color:var(--slate);max-width:500px;margin:0 auto;line-height:1.7}
+section{position:relative;z-index:2}
+.section-container{max-width:1100px;margin:0 auto;padding:70px 32px}
+.section-header{text-align:center;margin-bottom:48px}
+.section-tag{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:var(--navy);margin-bottom:12px}
+/* FEATURED PRESS RELEASE */
+.press-featured{background:linear-gradient(135deg,var(--navy),#2d3f5f);border-radius:var(--radius);padding:40px;margin-bottom:40px;position:relative;overflow:hidden;color:#fff}
+.press-featured::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(223,113,72,.12),transparent 60%)}
+.press-featured-inner{position:relative;z-index:1}
+.press-featured-tag{display:inline-block;background:var(--accent);color:#fff;padding:4px 14px;border-radius:50px;font-size:.75rem;font-weight:700;text-transform:uppercase;margin-bottom:16px}
+.press-featured-title{font-size:clamp(1.2rem,3vw,1.7rem);font-weight:900;color:#fff;margin-bottom:14px;line-height:1.3}
+.press-featured-excerpt{font-size:.92rem;color:rgba(255,255,255,.78);line-height:1.75;margin-bottom:24px;max-width:760px}
+.press-featured-meta{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.press-featured-date{font-size:.8rem;color:rgba(255,255,255,.55)}
+.press-featured-source{font-size:.8rem;font-weight:700;color:var(--gold)}
+.press-featured-read{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);color:#fff;padding:10px 20px;border-radius:50px;font-size:.85rem;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.2);transition:var(--transition)}
+.press-featured-read:hover{background:var(--accent)}
+/* NEWS GRID */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.news-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);opacity:0;transform:translateY(20px)}
+.news-card.revealed{opacity:1;transform:translateY(0)}
+.news-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.news-img{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy),#2d3f5f);display:flex;align-items:center;justify-content:center;font-size:3rem;overflow:hidden}
+.news-body{padding:22px}
+.news-tag{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.news-tag.green{background:rgba(74,111,86,.1);color:var(--green)}
+.news-tag.gold{background:rgba(199,160,111,.1);color:var(--gold)}
+.news-title{font-weight:800;color:var(--navy);font-size:.95rem;line-height:1.45;margin-bottom:10px}
+.news-excerpt{font-size:.84rem;color:var(--slate);line-height:1.65;margin-bottom:16px}
+.news-meta{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--slate);border-top:1px solid var(--glass-border);padding-top:12px}
+.news-date{opacity:.8}
+.news-source{font-weight:700;color:var(--accent)}
+/* MEDIA LOGOS */
+.media-logos{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:48px;padding:36px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius)}
+.media-logo{padding:10px 20px;background:rgba(255,255,255,.5);border:1px solid var(--glass-border);border-radius:10px;font-size:.82rem;font-weight:900;color:var(--slate);letter-spacing:.08em;text-transform:uppercase;opacity:.6;transition:var(--transition)}
+.media-logo:hover{opacity:1;border-color:var(--accent);color:var(--accent)}
+/* AWARDS */
+.awards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.award-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:24px;text-align:center;box-shadow:var(--shadow)}
+.award-icon{font-size:2.5rem;margin-bottom:12px}
+.award-title{font-weight:800;color:var(--navy);font-size:.9rem;margin-bottom:6px}
+.award-org{font-size:.78rem;color:var(--accent);font-weight:600;margin-bottom:6px}
+.award-year{font-size:.75rem;color:var(--slate)}
+/* PRESS CONTACT */
+.press-contact{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:36px;margin-top:48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;box-shadow:var(--shadow)}
+.press-contact-text h3{font-size:1.1rem;font-weight:800;color:var(--navy);margin-bottom:8px}
+.press-contact-text p{font-size:.88rem;color:var(--slate);line-height:1.6;max-width:480px}
+.press-contact-text .press-email{color:var(--accent);font-weight:700;font-size:.9rem;margin-top:8px;display:block}
+.btn-outline{background:transparent;color:var(--accent);padding:12px 24px;border-radius:50px;font-weight:700;font-size:.9rem;border:1.5px solid var(--accent);cursor:pointer;transition:var(--transition);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:var(--font)}
+.btn-outline:hover{background:var(--accent);color:#fff}
+/* FOOTER */
+.atl-footer{background:var(--navy);color:rgba(255,255,255,.8);position:relative;z-index:2}
+.footer-grid{max-width:1200px;margin:0 auto;padding:64px 32px 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand .footer-logo{font-size:1.8rem;font-weight:900;color:var(--accent);letter-spacing:-1px;margin-bottom:14px;display:block}
+.footer-brand .footer-logo span{color:#fff}
+.footer-brand p{font-size:.88rem;opacity:.7;line-height:1.7;max-width:280px}
+.footer-col h4{color:#fff;font-weight:700;margin-bottom:16px}
+.footer-col a{display:block;color:rgba(255,255,255,.65);text-decoration:none;font-size:.875rem;margin-bottom:10px;transition:var(--transition)}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:20px 32px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.82rem;opacity:.6}
+.footer-bottom a{color:inherit;text-decoration:none}.footer-bottom a:hover{color:var(--accent);opacity:1}
+#verifier-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:var(--transition)}
+#verifier-modal.active{opacity:1;visibility:visible}
+.verifier-box{background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:40px 36px;max-width:440px;width:90%;box-shadow:var(--shadow-lg);text-align:center}
+.verifier-icon{font-size:3rem;margin-bottom:16px}.verifier-box h3{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+#verifier-message{font-size:.95rem;color:var(--slate);margin-bottom:28px}
+.verifier-actions{display:flex;gap:12px;justify-content:center}
+#verifier-confirm{background:var(--accent);color:#fff;border:none;padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-family:var(--font)}
+#verifier-cancel{background:var(--glass);color:var(--navy);border:1.5px solid var(--glass-border);padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.nav-links{display:none}.burger-btn{display:flex}.footer-grid{grid-template-columns:1fr 1fr}.press-contact{flex-direction:column}.awards-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.news-grid{grid-template-columns:1fr}.section-container{padding:50px 16px}.page-hero{padding:100px 16px 50px}.footer-grid{grid-template-columns:1fr}.awards-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="atl-navbar">
+  <a href="../index.html" class="atl-logo">ATL<span>.</span></a>
+  <div class="nav-links">
+    <a href="../index.html">Home</a><a href="services.html">Services</a><a href="tracking.html">Track</a>
+    <a href="about.html">About</a><a href="press.html" class="active">Press</a><a href="contact.html">Contact</a>
+    <button class="nav-cta" onclick="openQuotePanel()">🚀 Get a Quote</button>
+    <button class="nav-admin" onclick="goAdmin()">⚙️ Admin</button>
+  </div>
+  <button class="burger-btn" id="atl-burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="drawer-overlay" id="atl-drawer-overlay"></div>
+<aside class="atl-drawer" id="atl-drawer">
+  <div class="drawer-header"><span class="drawer-logo">ATL<span>.</span></span><button class="drawer-close" id="atl-drawer-close">✕</button></div>
+  <div class="drawer-theme-row"><span>🌙 Dark Mode</span><label class="toggle-switch"><input type="checkbox" id="theme-toggle-drawer"/><div class="toggle-track"></div></label></div>
+  <nav class="drawer-nav">
+    <a href="../index.html" class="drawer-link"><span>🏠</span> Home</a>
+    <a href="services.html" class="drawer-link"><span>✈️</span> Services</a>
+    <a href="tracking.html" class="drawer-link"><span>📍</span> Track Shipment</a>
+    <a href="about.html" class="drawer-link"><span>🏢</span> About Us</a>
+    <a href="press.html" class="drawer-link"><span>📰</span> Press & News</a>
+    <a href="contact.html" class="drawer-link"><span>📞</span> Contact</a>
+  </nav>
+  <div class="drawer-footer">
+    <button class="drawer-cta" onclick="openQuotePanel()">🚀 Get a Free Quote</button>
+    <button class="drawer-admin" onclick="goAdmin()">⚙️ Admin Control Center</button>
+  </div>
+</aside>
+
+<div class="page-hero">
+  <div class="page-hero-tag">Press & News</div>
+  <h1>ATL in the <span>Headlines</span></h1>
+  <p>Corporate announcements, global expansion news, technology milestones, and media coverage from ATL Logistics worldwide.</p>
+</div>
+
+<section>
+  <div class="section-container">
+    <div class="section-header reveal"><div class="section-tag">Breaking</div><h2 class="section-title">Latest from ATL</h2></div>
+
+    <!-- Featured Press Release -->
+    <div class="press-featured reveal">
+      <div class="press-featured-inner">
+        <div class="press-featured-tag">📢 Major Announcement — May 2026</div>
+        <div class="press-featured-title">ATL Logistics Closes $650M Series D Round Led by Sequoia and Temasek — Targets 250-Country Global Coverage by 2028</div>
+        <div class="press-featured-excerpt">ATL Logistics today announced the closing of a $650 million Series D funding round co-led by Sequoia Capital and Temasek Holdings, with participation from GIC, Emirates Investment Authority, and existing investor Goldman Sachs Growth. The round values ATL at $8.4 billion post-money — making it the highest-valued independent logistics technology company outside the United States. Proceeds will fund expansion into 70 additional markets across Central Asia, South America, and Sub-Saharan Africa; the construction of three new robotics-enabled mega-hub warehouses in Dubai, São Paulo, and Nairobi; and the continued development of ATL Nexus v4.0 — the company's next-generation AI logistics operating system. "This round validates not just our financial performance but our vision: that premium, technology-led logistics should be accessible to every business on earth, regardless of geography," said CEO Alexandra Moore at the announcement in London.</div>
+        <div class="press-featured-meta">
+          <span class="press-featured-date">May 20, 2026</span>
+          <span class="press-featured-source">ATL Press Release</span>
+          <a href="contact.html" class="press-featured-read">Read Full Release →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-img">🤖</div>
+        <div class="news-body">
+          <div class="news-tag">Technology</div>
+          <div class="news-title">ATL Launches Nexus v4.0 — The World's First Fully Autonomous Customs Pre-Clearance Engine</div>
+          <div class="news-excerpt">ATL's new AI platform autonomously prepares, validates, and electronically files import declarations across 90+ countries before cargo departs origin — eliminating an average 6-hour delay at destination ports. The system processed its first 100,000 autonomous filings with a 99.97% accuracy rate, dramatically outperforming manual processing benchmarks set by the World Customs Organization.</div>
+          <div class="news-meta"><span class="news-date">May 12, 2026</span><span class="news-source">TechCrunch</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">🌱</div>
+        <div class="news-body">
+          <div class="news-tag green">Sustainability</div>
+          <div class="news-title">ATL Becomes First Logistics Company to Achieve SBTi Net-Zero Intermediate Milestone — 5 Years Ahead of Schedule</div>
+          <div class="news-excerpt">The Science Based Targets initiative has verified that ATL has reduced Scope 1 and 2 emissions by 47% against its 2022 baseline — the company's 2028 interim target, achieved in 2026. The milestone was driven by the company's transition to 100% renewable energy at all 14 owned warehouse facilities, deployment of 1,200 electric ground vehicles, and SAF uplift agreements covering 28% of all ATL-chartered air freight capacity.</div>
+          <div class="news-meta"><span class="news-date">Apr 30, 2026</span><span class="news-source">Financial Times</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">🏆</div>
+        <div class="news-body">
+          <div class="news-tag gold">Award</div>
+          <div class="news-title">ATL Named #1 Global Logistics Provider for Third Consecutive Year — Supply Chain Digest Annual Rankings</div>
+          <div class="news-excerpt">Supply Chain Digest's 2026 Global Logistics Excellence Awards placed ATL at the top of the overall ranking for an unprecedented third consecutive year, citing the company's 99.4% on-time rate, industry-leading NPS of 82, and its AI-driven autonomous customs pre-clearance system as the decisive differentiators against competitors including DHL, Kuehne+Nagel, and DB Schenker.</div>
+          <div class="news-meta"><span class="news-date">Mar 18, 2026</span><span class="news-source">Supply Chain Digest</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">🇳🇱</div>
+        <div class="news-body">
+          <div class="news-tag">Western Europe Gateway</div>
+          <div class="news-title">ATL Opens Western Europe Regional Hub at Rotterdam Maasvlakte — $120M Investment Creates 800 Direct Jobs in the Netherlands</div>
+          <div class="news-excerpt">ATL has inaugurated a 420,000 sq ft multimodal logistics hub within the Rotterdam Maasvlakte industrial park — the company's largest single infrastructure investment in Europe to date. The facility integrates bonded warehousing, an air cargo handling station, a customs brokerage operations centre, and cold chain storage for pharmaceutical and food-grade goods. The hub is expected to handle 280,000 tonnes of cargo annually by 2027.</div>
+          <div class="news-meta"><span class="news-date">Mar 4, 2026</span><span class="news-source">Financieele Dagblad / Bloomberg Europe</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">🤝</div>
+        <div class="news-body">
+          <div class="news-tag">Partnership</div>
+          <div class="news-title">ATL and Singapore Maritime & Port Authority Deploy Blockchain Customs Pre-Clearance at Tanjong Pagar Terminal</div>
+          <div class="news-excerpt">A joint pilot between ATL, the Maritime and Port Authority of Singapore, and Singapore Customs has reduced container dwell time at Tanjong Pagar from an average of 3.4 days to 14 hours using blockchain-validated documentation and ATL's Nexus v4.0 pre-arrival processing. The pilot handled 22,000 containers in its first 90 days with zero compliance incidents.</div>
+          <div class="news-meta"><span class="news-date">Feb 14, 2026</span><span class="news-source">Bloomberg</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">🚀</div>
+        <div class="news-body">
+          <div class="news-tag">Milestone</div>
+          <div class="news-title">ATL Processes 2 Millionth Annual Shipment — Celebrates With Global Staff Bonus and Client Recognition Programme</div>
+          <div class="news-excerpt">ATL crossed the 2 million annual shipment threshold in January 2026, a landmark that represents a 340% increase from 2020 levels. In recognition, the company distributed a one-time performance bonus to all 8,400 employees globally and launched its "Million Mile Club" client recognition programme, celebrating the 47 enterprise clients that have collectively shipped over one million items with ATL.</div>
+          <div class="news-meta"><span class="news-date">Jan 22, 2026</span><span class="news-source">ATL Press Release</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">🏗️</div>
+        <div class="news-body">
+          <div class="news-tag">Infrastructure</div>
+          <div class="news-title">ATL Dubai Mega-Hub Achieves LEED Platinum Certification — Sets New Sustainability Standard for Middle East Logistics</div>
+          <div class="news-excerpt">ATL's 500,000 sq ft Dubai Logistics City facility has received LEED Platinum certification from the US Green Building Council — the first logistics warehouse in the Middle East to achieve this designation. The facility generates 100% of its energy from rooftop solar, recycles 94% of operational waste, and uses AI-optimised lighting and HVAC systems that reduce energy consumption by 62% versus regional benchmarks.</div>
+          <div class="news-meta"><span class="news-date">Dec 11, 2025</span><span class="news-source">Gulf Business</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">💊</div>
+        <div class="news-body">
+          <div class="news-tag green">Healthcare</div>
+          <div class="news-title">ATL Pharma Division Receives WHO Prequalification for Temperature-Controlled Air Freight Across 22 Countries</div>
+          <div class="news-excerpt">ATL's pharmaceutical logistics division has received WHO Prequalification for its GDP-compliant temperature-controlled air freight services across 22 countries — a critical accreditation that enables the company to handle vaccines, biologics, and controlled substances for UN agencies and global health organisations. The qualification covers cold chain ranges of +2 to +8°C, -20°C, and -80°C (ultra-cold).</div>
+          <div class="news-meta"><span class="news-date">Nov 28, 2025</span><span class="news-source">Reuters Health</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">📡</div>
+        <div class="news-body">
+          <div class="news-tag">Technology</div>
+          <div class="news-title">ATL and Starlink Integrate Satellite Connectivity for Real-Time Tracking in Remote Ocean and Inland Freight Corridors</div>
+          <div class="news-excerpt">A technology partnership with SpaceX Starlink has enabled ATL to provide continuous GPS and IoT sensor telemetry for shipments travelling through previously untracked remote corridors — including ocean freight in the South Atlantic, road freight in Central Africa, and air cargo over Arctic routes. Coverage now extends to 99.8% of all active ATL shipments globally.</div>
+          <div class="news-meta"><span class="news-date">Oct 15, 2025</span><span class="news-source">Wired</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Awards -->
+    <div class="section-header reveal" style="text-align:center;margin:56px 0 32px">
+      <div class="section-tag">Recognition</div>
+      <h2 class="section-title">Awards & Accolades</h2>
+    </div>
+    <div class="awards-grid reveal">
+      <div class="award-card"><div class="award-icon">🥇</div><div class="award-title">#1 Global Logistics Provider</div><div class="award-org">Supply Chain Digest</div><div class="award-year">2024 · 2025 · 2026</div></div>
+      <div class="award-card"><div class="award-icon">🌿</div><div class="award-title">Sustainability Leader of the Year</div><div class="award-org">Global Freight Awards</div><div class="award-year">2025</div></div>
+      <div class="award-card"><div class="award-icon">💡</div><div class="award-title">Most Innovative Logistics Tech</div><div class="award-org">Gartner Supply Chain 25</div><div class="award-year">2025</div></div>
+      <div class="award-card"><div class="award-icon">🤝</div><div class="award-title">Best Air Cargo Operator</div><div class="award-org">IATA Excellence Awards</div><div class="award-year">2024</div></div>
+      <div class="award-card"><div class="award-icon">🏥</div><div class="award-title">GDP Pharmaceutical Carrier of the Year</div><div class="award-org">Pharma IQ</div><div class="award-year">2025</div></div>
+      <div class="award-card"><div class="award-icon">🌍</div><div class="award-title">The Global Recognition Badge</div><div class="award-org">Best North American Logistics Provider</div><div class="award-year">2025 · 2026</div></div>
+    </div>
+
+    <!-- Media logos -->
+    <div class="media-logos reveal">
+      <span class="media-logo">Forbes</span><span class="media-logo">Bloomberg</span>
+      <span class="media-logo">FT</span><span class="media-logo">Reuters</span>
+      <span class="media-logo">WSJ</span><span class="media-logo">TechCrunch</span>
+      <span class="media-logo">Wired</span><span class="media-logo">Supply Chain Digest</span>
+    </div>
+
+    <!-- Press Contact -->
+    <div class="press-contact reveal">
+      <div class="press-contact-text">
+        <h3>📰 Media & Press Enquiries</h3>
+        <p>For press interviews, executive quotes, high-resolution brand assets, financial data, or embargo briefings — please contact our Communications team directly. We respond to all verified media enquiries within 4 business hours.</p>
+        <span class="press-email">press@atllogistics.com &nbsp;|&nbsp; +44 20 7000 4900</span>
+      </div>
+      <a href="contact.html" class="btn-outline">Contact Press Team →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="atl-footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-logo">ATL<span>.</span></span><p>Premium global logistics solutions built on precision, technology, and trust.</p></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About ATL</a><a href="careers.html">Careers</a><a href="press.html">Press</a><a href="sustainability.html">Sustainability</a></div>
+    <div class="footer-col"><h4>Services</h4><a href="services.html">All Services</a><a href="warehousing.html">Warehousing</a><a href="customs.html">Customs</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="tracking.html">Track Shipment</a><a href="claim.html">File a Claim</a><a href="contact.html">Contact Us</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 ATL Logistics.</span><span><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></span></div>
+</footer>
+<div id="verifier-modal"><div class="verifier-box"><div class="verifier-icon">🛡️</div><h3>Confirm Action</h3><p id="verifier-message">Are you sure?</p><div class="verifier-actions"><button id="verifier-confirm">✅ Confirm</button><button id="verifier-cancel">Cancel</button></div></div></div>
+<script src="../js/navbar.js"></script><script src="../js/router.js"></script><script src="../js/verifier.js"></script>
+</body>
+</html>

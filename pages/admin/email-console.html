@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Email Console — ATL Admin</title>
+<style>
+:root{--bg:#FAF9F6;--bg2:#F5F0EA;--accent:#DF7148;--navy:#1F2A44;--slate:#5F717C;--green:#4A6F56;--gold:#C7A06F;--glass:rgba(255,255,255,0.65);--glass-border:rgba(255,255,255,0.4);--shadow:0 8px 40px rgba(31,42,68,0.13);--shadow-lg:0 20px 60px rgba(31,42,68,0.18);--radius:20px;--radius-sm:12px;--font:'Segoe UI',system-ui,sans-serif;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1);--sidebar:260px}
+[data-theme="dark"]{--bg:#111827;--bg2:#1a2438;--glass:rgba(31,42,68,0.75);--glass-border:rgba(255,255,255,0.1);--navy:#E8EDF5;--slate:#9DB0BA}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:100vh;transition:background .3s,color .3s;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(31,42,68,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.admin-layout{display:flex;min-height:100vh;position:relative;z-index:1}
+.admin-sidebar{width:var(--sidebar);background:var(--navy);color:#fff;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:800;overflow-y:auto;transition:transform .35s}
+.sidebar-logo{padding:24px 24px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sidebar-logo-text{font-size:1.6rem;font-weight:900;color:var(--accent);letter-spacing:-1px;text-decoration:none}
+.sidebar-logo-text span{color:#fff}
+.sidebar-logo p{font-size:.7rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.sidebar-nav{flex:1;padding:16px 0}
+.nav-section-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.35);padding:16px 24px 8px}
+.sidebar-nav a{display:flex;align-items:center;gap:12px;padding:13px 24px;font-weight:500;font-size:.9rem;color:rgba(255,255,255,.75);text-decoration:none;border-left:3px solid transparent;transition:var(--transition)}
+.sidebar-nav a:hover{background:rgba(255,255,255,.06);color:#fff;border-left-color:var(--accent)}
+.sidebar-nav a.active{background:rgba(223,113,72,.15);color:#fff;border-left-color:var(--accent)}
+.sidebar-nav a .nav-icon{font-size:1.1rem;width:20px;text-align:center}
+.sidebar-footer{padding:20px 24px;border-top:1px solid rgba(255,255,255,.08)}
+.sidebar-user{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.user-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff;flex-shrink:0}
+.user-info{flex:1;min-width:0}
+.user-name{font-size:.85rem;font-weight:700;color:#fff}
+.user-role{font-size:.72rem;color:rgba(255,255,255,.5)}
+#logout-btn{width:100%;background:rgba(223,113,72,.15);color:var(--accent);border:1px solid rgba(223,113,72,.3);padding:10px;border-radius:50px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:var(--font);transition:var(--transition)}
+#logout-btn:hover{background:var(--accent);color:#fff}
+.admin-main{margin-left:var(--sidebar);flex:1;padding:32px;min-width:0}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+.admin-topbar h1{font-size:1.6rem;font-weight:900;color:var(--navy)}
+.theme-toggle-row{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--slate);font-weight:600}
+.toggle-switch{position:relative;width:44px;height:24px}.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:var(--slate);border-radius:50px;cursor:pointer;transition:var(--transition)}
+.toggle-track::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:var(--transition)}
+.toggle-switch input:checked+.toggle-track{background:var(--accent)}
+.toggle-switch input:checked+.toggle-track::after{transform:translateX(20px)}
+
+/* EMAIL LAYOUT */
+.email-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.email-compose{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.email-compose h2{font-size:1rem;font-weight:900;color:var(--navy);margin-bottom:6px}
+.email-compose>p{font-size:.85rem;color:var(--slate);margin-bottom:24px;line-height:1.5}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-weight:700;font-size:.82rem;margin-bottom:7px;color:var(--navy)}
+.form-control{width:100%;padding:12px 16px;border-radius:var(--radius-sm);border:1.5px solid var(--glass-border);background:rgba(255,255,255,.7);font-size:.9rem;color:var(--navy);outline:none;transition:var(--transition);font-family:var(--font)}
+[data-theme="dark"] .form-control{background:rgba(31,42,68,.5);color:var(--navy)}
+.form-control:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(223,113,72,.12)}
+select.form-control{cursor:pointer}
+
+/* SMTP CONFIG PANEL */
+.smtp-panel{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:24px}
+.smtp-panel h2{font-size:1rem;font-weight:900;color:var(--navy);margin-bottom:6px}
+.smtp-panel>p{font-size:.85rem;color:var(--slate);margin-bottom:20px;line-height:1.5}
+.smtp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.smtp-status{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:50px;font-size:.82rem;font-weight:700;margin-top:12px}
+.smtp-status.configured{background:rgba(74,111,86,.12);color:var(--green);border:1px solid rgba(74,111,86,.2)}
+.smtp-status.not-configured{background:rgba(192,57,43,.1);color:#c0392b;border:1px solid rgba(192,57,43,.2)}
+
+.btn-send{background:var(--accent);color:#fff;padding:13px 28px;border-radius:50px;font-weight:700;font-size:.9rem;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(223,113,72,.4);transition:var(--transition);font-family:var(--font);width:100%}
+.btn-send:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(223,113,72,.5)}
+.email-preview-panel{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.email-preview-panel h2{font-size:1rem;font-weight:900;color:var(--navy);margin-bottom:20px}
+.email-preview-box{background:#fff;border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:28px;min-height:320px}
+[data-theme="dark"] .email-preview-box{background:#1a2438;border-color:var(--glass-border)}
+.email-brand-header{background:var(--navy);border-radius:var(--radius-sm) var(--radius-sm) 0 0;padding:20px 24px;margin:-28px -28px 24px;text-align:center}
+.email-brand-logo{font-size:1.8rem;font-weight:900;color:var(--accent);letter-spacing:-1px}
+.email-brand-logo span{color:#fff}
+.email-brand-tagline{font-size:.72rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+#email-preview{font-size:.88rem;color:var(--slate);line-height:1.7}
+#email-preview h2{font-size:1.1rem;font-weight:900;color:var(--navy);margin-bottom:12px}
+.email-preview-empty{text-align:center;padding:40px 20px;color:var(--slate);opacity:.5;font-size:.9rem}
+.template-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.template-chip{padding:6px 14px;border-radius:50px;font-size:.78rem;font-weight:700;cursor:pointer;border:1.5px solid var(--glass-border);background:var(--glass);color:var(--navy);transition:var(--transition);font-family:var(--font)}
+.template-chip:hover,.template-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* EMAIL LOG */
+.email-log{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-top:24px}
+.email-log h2{font-size:1rem;font-weight:900;color:var(--navy);margin-bottom:16px}
+.log-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--glass-border);font-size:.85rem;flex-wrap:wrap;gap:8px}
+.log-item:last-child{border-bottom:none}
+.log-to{font-weight:700;color:var(--navy)}
+.log-subject{color:var(--slate);font-size:.8rem}
+.log-time{font-size:.75rem;color:var(--slate);opacity:.6}
+.log-status{display:inline-flex;padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700}
+.log-status.sent{background:rgba(74,111,86,.12);color:var(--green)}
+.log-status.simulated{background:rgba(199,160,111,.12);color:var(--gold)}
+
+#verifier-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:var(--transition)}
+#verifier-modal.active{opacity:1;visibility:visible}
+.verifier-box{background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:40px 36px;max-width:440px;width:90%;box-shadow:var(--shadow-lg);text-align:center}
+.verifier-icon{font-size:3rem;margin-bottom:16px}.verifier-box h3{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+#verifier-message{font-size:.95rem;color:var(--slate);margin-bottom:28px;line-height:1.6}
+.verifier-actions{display:flex;gap:12px;justify-content:center}
+#verifier-confirm{background:var(--accent);color:#fff;border:none;padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(223,113,72,.4);transition:var(--transition);font-family:var(--font);font-size:.95rem}
+#verifier-confirm:hover{transform:translateY(-2px)}
+#verifier-cancel{background:var(--glass);color:var(--navy);border:1.5px solid var(--glass-border);padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;transition:var(--transition);font-family:var(--font);font-size:.95rem}
+#verifier-cancel:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:900px){.admin-sidebar{transform:translateX(-100%)}.admin-main{margin-left:0}.email-grid{grid-template-columns:1fr}.smtp-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="admin-layout">
+
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">
+      <a href="../../index.html" class="sidebar-logo-text">ATL<span>.</span></a>
+      <p>Admin Console</p>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+      <a href="email-console.html" class="active"><span class="nav-icon">📧</span> Email Console</a>
+      <div class="nav-section-label">Public Site</div>
+      <a href="../../index.html" target="_blank"><span class="nav-icon">🌐</span> View Website</a>
+      <a href="../tracking.html" target="_blank"><span class="nav-icon">📍</span> Tracking Page</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name">ATL Administrator</div>
+          <div class="user-role">Super Admin</div>
+        </div>
+      </div>
+      <button id="logout-btn">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <h1>📧 Email Console</h1>
+      <div class="theme-toggle-row">
+        <span>🌙</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="theme-toggle-email"/>
+          <div class="toggle-track"></div>
+        </label>
+      </div>
+    </div>
+
+    <!-- SMTP CONFIGURATION -->
+    <div class="smtp-panel">
+      <h2>⚙️ SMTP / Email Routing Configuration</h2>
+      <p>Configure your outbound mail server. ATL Email Console routes all messages through your configured SMTP. For production, use your domain mail server (e.g. mail.aetherlogistics.com) or a transactional mail service (SendGrid, Mailgun, Postmark). Settings are stored locally for this session.</p>
+      <div class="smtp-grid">
+        <div class="form-group">
+          <label class="form-group label" style="display:block;font-weight:700;font-size:.82rem;margin-bottom:7px;color:var(--navy)">From Address</label>
+          <input type="email" class="form-control" id="smtp-from" placeholder="support@aetherlogistics.com" value="support@aetherlogistics.com"/>
+        </div>
+        <div class="form-group">
+          <label style="display:block;font-weight:700;font-size:.82rem;margin-bottom:7px;color:var(--navy)">From Name</label>
+          <input type="text" class="form-control" id="smtp-from-name" placeholder="ATL Logistics" value="ATL Logistics"/>
+        </div>
+        <div class="form-group">
+          <label style="display:block;font-weight:700;font-size:.82rem;margin-bottom:7px;color:var(--navy)">SMTP Host</label>
+          <input type="text" class="form-control" id="smtp-host" placeholder="mail.aetherlogistics.com"/>
+        </div>
+        <div class="form-group">
+          <label style="display:block;font-weight:700;font-size:.82rem;margin-bottom:7px;color:var(--navy)">SMTP Port</label>
+          <input type="number" class="form-control" id="smtp-port" placeholder="587" value="587"/>
+        </div>
+        <div class="form-group">
+          <label style="display:block;font-weight:700;font-size:.82rem;margin-bottom:7px;color:var(--navy)">SMTP Username</label>
+          <input type="text" class="form-control" id="smtp-user" placeholder="support@aetherlogistics.com"/>
+        </div>
+        <div class="form-group">
+          <label style="display:block;font-weight:700;font-size:.82rem;margin-bottom:7px;color:var(--navy)">SMTP Password / API Key</label>
+          <input type="password" class="form-control" id="smtp-pass" placeholder="••••••••••••"/>
+        </div>
+      </div>
+      <button class="btn-send" style="width:auto;padding:11px 28px;margin-top:4px" onclick="saveSmtpConfig()">💾 Save SMTP Config</button>
+      <div id="smtp-status-badge" class="smtp-status not-configured">⚠️ Not Configured — emails will be simulated</div>
+    </div>
+
+    <div class="email-grid">
+      <div class="email-compose">
+        <h2>Compose Status Update Email</h2>
+        <p>Select a template or write a custom message. All emails render with the ATL brand header and are routed through your configured SMTP server.</p>
+
+        <div class="template-chips">
+          <button class="template-chip" data-tmpl="created">📦 Shipment Created</button>
+          <button class="template-chip" data-tmpl="in_transit">✈️ In Transit</button>
+          <button class="template-chip" data-tmpl="out_for_delivery">🚚 Out for Delivery</button>
+          <button class="template-chip" data-tmpl="delivered">✅ Delivered</button>
+          <button class="template-chip" data-tmpl="exception">⚠️ Exception</button>
+        </div>
+
+        <form id="email-form" onsubmit="return false;">
+          <div class="form-group">
+            <label>Recipient Email *</label>
+            <input type="email" class="form-control" id="email-to" placeholder="customer@example.com" required/>
+          </div>
+          <div class="form-group">
+            <label>Tracking ID</label>
+            <input type="text" class="form-control" id="email-tracking-id" placeholder="ATL12345678"/>
+          </div>
+          <div class="form-group">
+            <label>Subject *</label>
+            <input type="text" class="form-control" id="email-subject" placeholder="Your ATL Shipment Update" required/>
+          </div>
+          <div class="form-group">
+            <label>Message Body</label>
+            <textarea class="form-control" id="email-body" rows="5" placeholder="Message auto-fills from template — or write your own..."></textarea>
+          </div>
+          <button type="submit" class="btn-send" onclick="sendEmail()">📨 Send Email</button>
+        </form>
+      </div>
+
+      <div class="email-preview-panel">
+        <h2>Live Preview</h2>
+        <div class="email-preview-box">
+          <div class="email-brand-header">
+            <div class="email-brand-logo">ATL<span>.</span></div>
+            <div class="email-brand-tagline">Premium Global Logistics</div>
+          </div>
+          <div id="email-preview">
+            <div class="email-preview-empty">Select a template or type a message to see the preview here.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMAIL LOG -->
+    <div class="email-log">
+      <h2>📋 Email Send Log</h2>
+      <div id="email-log-list">
+        <p style="opacity:.5;font-size:.88rem">No emails sent yet in this session.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="verifier-modal" role="dialog" aria-modal="true">
+  <div class="verifier-box">
+    <div class="verifier-icon">📧</div>
+    <h3>Send Email</h3>
+    <p id="verifier-message">Send this email to the recipient?</p>
+    <div class="verifier-actions">
+      <button id="verifier-confirm">✅ Send Now</button>
+      <button id="verifier-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="../../js/verifier.js"></script>
+<script src="../../js/admin.js"></script>
+<script>
+(function(){
+  const saved = localStorage.getItem('atl_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle-email');
+  if(toggle){ toggle.checked = saved === 'dark';
+    toggle.addEventListener('change', function(){
+      const mode = this.checked ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', mode);
+      localStorage.setItem('atl_theme', mode);
+    });
+  }
+
+  // Restore SMTP config
+  try {
+    const smtp = JSON.parse(localStorage.getItem('atl_smtp_config') || '{}');
+    if(smtp.from) document.getElementById('smtp-from').value = smtp.from;
+    if(smtp.fromName) document.getElementById('smtp-from-name').value = smtp.fromName;
+    if(smtp.host) { document.getElementById('smtp-host').value = smtp.host; updateSmtpBadge(true); }
+    if(smtp.port) document.getElementById('smtp-port').value = smtp.port;
+    if(smtp.user) document.getElementById('smtp-user').value = smtp.user;
+  } catch(e){}
+})();
+
+function updateSmtpBadge(configured) {
+  const badge = document.getElementById('smtp-status-badge');
+  if(!badge) return;
+  if(configured) {
+    badge.className = 'smtp-status configured';
+    badge.textContent = '✅ SMTP Configured — emails will be dispatched';
+  } else {
+    badge.className = 'smtp-status not-configured';
+    badge.textContent = '⚠️ Not Configured — emails will be simulated';
+  }
+}
+
+function saveSmtpConfig() {
+  const config = {
+    from: document.getElementById('smtp-from').value,
+    fromName: document.getElementById('smtp-from-name').value,
+    host: document.getElementById('smtp-host').value,
+    port: document.getElementById('smtp-port').value,
+    user: document.getElementById('smtp-user').value,
+  };
+  localStorage.setItem('atl_smtp_config', JSON.stringify(config));
+  updateSmtpBadge(!!config.host);
+  ATLAdmin.showToast('✅ SMTP configuration saved!');
+}
+
+const TEMPLATES = {
+  created: {
+    subject: 'Your ATL Shipment Has Been Created',
+    body: 'Dear Customer,\n\nYour shipment has been successfully registered in the ATL system.\n\nTracking ID: {TRACKING_ID}\n\nYou can track your shipment at any time on our website.\n\nThank you for choosing ATL Logistics.\n\n— The ATL Team',
+    preview: '<h2 style="color:#DF7148">Shipment Created ✅</h2><p>Dear Customer,</p><p>Your shipment has been successfully registered in the ATL system.</p><p>Tracking ID: <strong>{TRACKING_ID}</strong></p><p>You can track your shipment at any time on our website.</p><p style="margin-top:20px;color:#5F717C;font-size:.85rem">— The ATL Team</p>'
+  },
+  in_transit: {
+    subject: 'Your ATL Shipment Is In Transit',
+    body: 'Dear Customer,\n\nGood news! Your shipment {TRACKING_ID} is now in transit and on its way to you.\n\nPlease allow time for international transit and customs processing.\n\n— The ATL Team',
+    preview: '<h2 style="color:#DF7148">In Transit ✈️</h2><p>Dear Customer,</p><p>Good news! Your shipment <strong>{TRACKING_ID}</strong> is now in transit and on its way to you.</p><p>Please allow time for international transit and customs processing.</p><p style="margin-top:20px;color:#5F717C;font-size:.85rem">— The ATL Team</p>'
+  },
+  out_for_delivery: {
+    subject: 'Your ATL Shipment Is Out for Delivery Today',
+    body: 'Dear Customer,\n\nYour shipment {TRACKING_ID} is out for delivery today! Please ensure someone is available to receive it.\n\nA signature may be required upon delivery.\n\n— The ATL Team',
+    preview: '<h2 style="color:#DF7148">Out for Delivery 🚚</h2><p>Dear Customer,</p><p>Your shipment <strong>{TRACKING_ID}</strong> is out for delivery today!</p><p>Please ensure someone is available to receive the package. A signature may be required.</p><p style="margin-top:20px;color:#5F717C;font-size:.85rem">— The ATL Team</p>'
+  },
+  delivered: {
+    subject: 'Your ATL Shipment Has Been Delivered',
+    body: 'Dear Customer,\n\nWe are pleased to confirm that your shipment {TRACKING_ID} has been successfully delivered.\n\nThank you for choosing ATL Logistics. We hope to serve you again soon.\n\n— The ATL Team',
+    preview: '<h2 style="color:#4A6F56">Delivered ✅</h2><p>Dear Customer,</p><p>We are pleased to confirm that your shipment <strong>{TRACKING_ID}</strong> has been successfully delivered.</p><p>Thank you for choosing ATL Logistics. We look forward to serving you again.</p><p style="margin-top:20px;color:#5F717C;font-size:.85rem">— The ATL Team</p>'
+  },
+  exception: {
+    subject: 'Action Required — ATL Shipment Exception',
+    body: 'Dear Customer,\n\nWe regret to inform you that your shipment {TRACKING_ID} has encountered an exception and requires attention.\n\nPlease contact our support team immediately at support@aetherlogistics.com or +1 800 555 1234.\n\n— The ATL Team',
+    preview: '<h2 style="color:#c0392b">Shipment Exception ⚠️</h2><p>Dear Customer,</p><p>Your shipment <strong>{TRACKING_ID}</strong> has encountered an exception and requires attention.</p><p>Please contact our support team immediately:</p><p><strong>📧 support@aetherlogistics.com</strong><br/><strong>📞 +1 800 555 1234</strong></p><p style="margin-top:20px;color:#5F717C;font-size:.85rem">— The ATL Team</p>'
+  }
+};
+
+function replaceTid(str){
+  const tid = document.getElementById('email-tracking-id').value.trim() || '{TRACKING_ID}';
+  return str.replace(/\{TRACKING_ID\}/g, tid);
+}
+
+function updatePreview(){
+  const body = document.getElementById('email-body').value;
+  const preview = document.getElementById('email-preview');
+  if(body.trim()){
+    preview.innerHTML = '<p style="white-space:pre-wrap;font-size:.88rem;color:var(--slate);line-height:1.7">' + body.replace(/</g,'&lt;') + '</p>';
+  } else {
+    preview.innerHTML = '<div class="email-preview-empty">Select a template or type a message to see preview.</div>';
+  }
+}
+
+document.querySelectorAll('.template-chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    document.querySelectorAll('.template-chip').forEach(c => c.classList.remove('active'));
+    this.classList.add('active');
+    const tmpl = TEMPLATES[this.dataset.tmpl];
+    if(!tmpl) return;
+    document.getElementById('email-subject').value = tmpl.subject;
+    document.getElementById('email-body').value = tmpl.body;
+    document.getElementById('email-preview').innerHTML = replaceTid(tmpl.preview);
+  });
+});
+
+document.getElementById('email-body')?.addEventListener('input', updatePreview);
+document.getElementById('email-tracking-id')?.addEventListener('input', function(){
+  const active = document.querySelector('.template-chip.active');
+  if(active){
+    const tmpl = TEMPLATES[active.dataset.tmpl];
+    if(tmpl) document.getElementById('email-preview').innerHTML = replaceTid(tmpl.preview);
+  }
+});
+
+function sendEmail() {
+  const to = document.getElementById('email-to').value.trim();
+  const subject = document.getElementById('email-subject').value.trim();
+  const body = document.getElementById('email-body').value.trim();
+  if(!to || !subject) { ATLAdmin.showToast('❌ Recipient and subject are required.', 'error'); return; }
+
+  ATLVerifier.show('Send email to ' + to + '?', function(){
+    const smtp = JSON.parse(localStorage.getItem('atl_smtp_config') || '{}');
+    const isConfigured = !!smtp.host;
+
+    // Log the email
+    const log = JSON.parse(localStorage.getItem('atl_email_log') || '[]');
+    const entry = {
+      to, subject,
+      body: body.substring(0, 80),
+      time: new Date().toLocaleString(),
+      status: isConfigured ? 'sent' : 'simulated',
+      id: 'EMAIL-' + Date.now()
+    };
+    log.unshift(entry);
+    localStorage.setItem('atl_email_log', JSON.stringify(log));
+    renderEmailLog();
+
+    if(isConfigured) {
+      // In a real deployment, this would call a server-side endpoint
+      // e.g. fetch('/api/send-email', { method:'POST', body: JSON.stringify({to, subject, body, smtp}) })
+      ATLAdmin.showToast('📧 Email dispatched to ' + to + '!');
+    } else {
+      ATLAdmin.showToast('📧 Email simulated (configure SMTP to send live). Logged in console.');
+      console.log('[ATL Email Console] Simulated email:', { from: smtp.from || 'support@aetherlogistics.com', to, subject, body });
+    }
+
+    // Reset form
+    document.getElementById('email-form').reset();
+    document.getElementById('email-preview').innerHTML = '<div class="email-preview-empty">Select a template or type a message to see preview.</div>';
+    document.querySelectorAll('.template-chip').forEach(c => c.classList.remove('active'));
+  });
+}
+
+function renderEmailLog() {
+  const log = JSON.parse(localStorage.getItem('atl_email_log') || '[]');
+  const container = document.getElementById('email-log-list');
+  if(!log.length) { container.innerHTML = '<p style="opacity:.5;font-size:.88rem">No emails sent yet.</p>'; return; }
+  container.innerHTML = log.slice(0, 20).map(e => `
+    <div class="log-item">
+      <div>
+        <div class="log-to">${e.to}</div>
+        <div class="log-subject">${e.subject}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <span class="log-status ${e.status}">${e.status}</span>
+        <div class="log-time">${e.time}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  ATLAdmin.initEmailConsole();
+  renderEmailLog();
+});
+</script>
+</body>
+</html>

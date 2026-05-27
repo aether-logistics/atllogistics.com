@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Developer API — ATL Logistics</title>
+<style>
+:root{--bg:#FAF9F6;--bg2:#F5F0EA;--accent:#DF7148;--navy:#1F2A44;--slate:#5F717C;--green:#4A6F56;--gold:#C7A06F;--glass:rgba(255,255,255,0.65);--glass-border:rgba(255,255,255,0.4);--shadow:0 8px 40px rgba(31,42,68,0.13);--shadow-lg:0 20px 60px rgba(31,42,68,0.18);--radius:20px;--radius-sm:12px;--font:'Segoe UI',system-ui,sans-serif;--mono:'Courier New',monospace;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+[data-theme="dark"]{--bg:#111827;--bg2:#1a2438;--glass:rgba(31,42,68,0.75);--glass-border:rgba(255,255,255,0.1);--navy:#E8EDF5;--slate:#9DB0BA}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(31,42,68,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.atl-navbar{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:68px;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);box-shadow:0 2px 24px rgba(31,42,68,.08)}
+.atl-logo{font-size:1.6rem;font-weight:900;color:var(--accent);letter-spacing:-1px;text-decoration:none}.atl-logo span{color:var(--navy)}
+.nav-links{display:flex;gap:8px;align-items:center}
+.nav-links a{color:var(--navy);text-decoration:none;font-weight:500;font-size:.9rem;padding:8px 14px;border-radius:8px;transition:var(--transition)}
+.nav-links a:hover{background:rgba(223,113,72,.1);color:var(--accent)}
+.nav-cta{background:var(--accent)!important;color:#fff!important;padding:10px 20px!important;border-radius:50px!important;font-weight:700!important;box-shadow:0 4px 16px rgba(223,113,72,.35)!important}
+.burger-btn{display:none;background:none;border:none;cursor:pointer;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;transition:var(--transition);flex-direction:column;gap:5px}
+.burger-btn span{display:block;width:22px;height:2.5px;background:var(--navy);border-radius:2px;transition:var(--transition)}
+.burger-btn:hover{background:rgba(223,113,72,.1)}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:950;opacity:0;visibility:hidden;transition:var(--transition)}
+.drawer-overlay.visible{opacity:1;visibility:visible}
+.atl-drawer{position:fixed;top:0;right:-320px;width:300px;height:100dvh;background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-left:1px solid var(--glass-border);box-shadow:-8px 0 40px rgba(0,0,0,.15);z-index:960;transition:right .35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;overflow-y:auto}
+.atl-drawer.open{right:0}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--glass-border)}
+.drawer-logo{font-size:1.4rem;font-weight:900;color:var(--accent)}.drawer-logo span{color:var(--navy)}
+.drawer-close{width:36px;height:36px;border:none;background:rgba(223,113,72,.1);border-radius:50%;cursor:pointer;font-size:1.1rem;color:var(--accent);display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.drawer-close:hover{background:var(--accent);color:#fff}
+.drawer-theme-row{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--glass-border);font-weight:600;font-size:.9rem;color:var(--navy)}
+.toggle-switch{position:relative;width:44px;height:24px}.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:var(--slate);border-radius:50px;cursor:pointer;transition:var(--transition)}
+.toggle-track::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:var(--transition)}
+.toggle-switch input:checked+.toggle-track{background:var(--accent)}
+.toggle-switch input:checked+.toggle-track::after{transform:translateX(20px)}
+.drawer-nav{flex:1;padding:8px 0}
+.drawer-nav a{display:flex;align-items:center;gap:12px;padding:15px 24px;font-weight:500;font-size:.95rem;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--glass-border);transition:var(--transition)}
+.drawer-nav a:hover{background:rgba(223,113,72,.08);color:var(--accent);padding-left:30px}
+.drawer-footer{padding:20px 24px}
+.drawer-cta{display:block;width:100%;padding:14px;background:var(--green);color:#fff;text-align:center;border-radius:50px;font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 4px 16px rgba(74,111,86,.35);transition:var(--transition)}
+.drawer-cta:hover{transform:translateY(-2px)}
+.page-hero{padding:130px 32px 60px;text-align:center;background:linear-gradient(135deg,var(--bg),var(--bg2));position:relative;z-index:2}
+.page-hero-tag{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;text-transform:uppercase;margin-bottom:16px}
+.page-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:900;color:var(--navy);margin-bottom:14px}
+.page-hero h1 span{color:var(--accent)}
+.page-hero p{font-size:1rem;color:var(--slate);max-width:560px;margin:0 auto;line-height:1.7}
+section{position:relative;z-index:2}
+.section-container{max-width:1100px;margin:0 auto;padding:70px 32px}
+.api-layout{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start}
+.api-sidebar{position:sticky;top:88px}
+.api-sidebar-inner{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.api-sidebar h4{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--glass-border)}
+.api-sidebar a{display:block;font-size:.875rem;color:var(--slate);text-decoration:none;padding:7px 10px;border-radius:8px;transition:var(--transition);font-weight:500}
+.api-sidebar a:hover{background:rgba(223,113,72,.08);color:var(--accent)}
+.api-content{display:flex;flex-direction:column;gap:32px}
+.api-card{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.api-card.revealed{opacity:1;transform:translateY(0)}
+.api-card h2{font-size:1.15rem;font-weight:900;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.api-card>p{font-size:.9rem;color:var(--slate);line-height:1.7;margin-bottom:20px}
+.endpoint-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.method-badge{padding:5px 12px;border-radius:50px;font-size:.75rem;font-weight:800;letter-spacing:.04em;font-family:var(--mono)}
+.method-get{background:rgba(74,111,86,.15);color:var(--green)}
+.method-post{background:rgba(223,113,72,.15);color:var(--accent)}
+.method-delete{background:rgba(192,57,43,.15);color:#c0392b}
+.endpoint-url{font-family:var(--mono);font-size:.85rem;color:var(--navy);background:rgba(31,42,68,.06);padding:6px 14px;border-radius:8px;flex:1;word-break:break-all}
+[data-theme="dark"] .endpoint-url{background:rgba(255,255,255,.06)}
+.code-block{background:#1F2A44;border-radius:var(--radius-sm);padding:20px 24px;font-family:var(--mono);font-size:.82rem;color:#E8EDF5;overflow-x:auto;margin-top:16px;line-height:1.7;position:relative}
+.code-block .comment{color:#5F717C}
+.code-block .key{color:#C7A06F}
+.code-block .val{color:#4A6F56}
+.code-block .str{color:#DF7148}
+.copy-btn{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#E8EDF5;padding:5px 12px;border-radius:8px;font-size:.75rem;font-weight:600;cursor:pointer;transition:var(--transition);font-family:var(--font)}
+.copy-btn:hover{background:var(--accent);border-color:var(--accent)}
+.params-table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:16px}
+.params-table th{text-align:left;padding:10px 14px;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border-bottom:1px solid var(--glass-border)}
+.params-table td{padding:10px 14px;border-bottom:1px solid var(--glass-border);color:var(--slate);vertical-align:top}
+.params-table td:first-child{color:var(--navy);font-weight:600;font-family:var(--mono)}
+.param-required{display:inline-block;background:rgba(223,113,72,.15);color:var(--accent);padding:2px 8px;border-radius:50px;font-size:.7rem;font-weight:700;margin-left:6px}
+.param-optional{display:inline-block;background:rgba(95,113,124,.12);color:var(--slate);padding:2px 8px;border-radius:50px;font-size:.7rem;font-weight:700;margin-left:6px}
+.status-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.status-chip{padding:6px 14px;border-radius:50px;font-size:.78rem;font-weight:700;font-family:var(--mono)}
+.chip-200{background:rgba(74,111,86,.15);color:var(--green)}
+.chip-400{background:rgba(199,160,111,.15);color:var(--gold)}
+.chip-401{background:rgba(223,113,72,.15);color:var(--accent)}
+.chip-404{background:rgba(95,113,124,.15);color:var(--slate)}
+.chip-500{background:rgba(192,57,43,.15);color:#c0392b}
+.auth-box{background:rgba(223,113,72,.06);border:1px solid rgba(223,113,72,.2);border-radius:var(--radius-sm);padding:18px 20px;margin-top:16px;font-size:.88rem;color:var(--slate);line-height:1.6}
+.auth-box strong{color:var(--accent)}
+.atl-footer{background:var(--navy);color:rgba(255,255,255,.8);position:relative;z-index:2}
+.footer-grid{max-width:1200px;margin:0 auto;padding:64px 32px 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand .footer-logo{font-size:1.8rem;font-weight:900;color:var(--accent);letter-spacing:-1px;margin-bottom:14px;display:block}
+.footer-brand .footer-logo span{color:#fff}
+.footer-brand p{font-size:.88rem;opacity:.7;line-height:1.7;max-width:280px}
+.footer-social{display:flex;gap:10px;margin-top:20px}
+.social-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:var(--transition);text-decoration:none}
+.social-btn:hover{background:var(--accent);transform:translateY(-2px)}
+.footer-col h4{color:#fff;font-weight:700;margin-bottom:16px;font-size:.95rem}
+.footer-col a{display:block;color:rgba(255,255,255,.65);text-decoration:none;font-size:.875rem;margin-bottom:10px;transition:var(--transition)}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:20px 32px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.82rem;opacity:.6}
+.footer-bottom a{color:inherit;text-decoration:none}.footer-bottom a:hover{color:var(--accent);opacity:1}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.nav-links{display:none}.burger-btn{display:flex}.api-layout{grid-template-columns:1fr}.api-sidebar{position:static}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.section-container{padding:50px 20px}.footer-grid{grid-template-columns:1fr}.atl-navbar{padding:0 20px}.endpoint-row{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<nav class="atl-navbar" role="navigation">
+  <a href="../index.html" class="atl-logo">ATL<span>.</span></a>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="tracking.html">Track</a>
+    <a href="about.html">About</a>
+    <a href="press.html">Press</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="nav-cta">Get a Quote</a>
+  </div>
+  <button class="burger-btn" id="atl-burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="drawer-overlay" id="atl-drawer-overlay"></div>
+<aside class="atl-drawer" id="atl-drawer">
+  <div class="drawer-header"><span class="drawer-logo">ATL<span>.</span></span><button class="drawer-close" id="atl-drawer-close">✕</button></div>
+  <div class="drawer-theme-row"><span>🌙 Dark Mode</span><label class="toggle-switch"><input type="checkbox" id="theme-toggle-drawer"/><div class="toggle-track"></div></label></div>
+  <nav class="drawer-nav">
+    <a href="../index.html"><span>🏠</span> Home</a>
+    <a href="services.html"><span>✈️</span> Services</a>
+    <a href="tracking.html"><span>📍</span> Track Shipment</a>
+    <a href="about.html"><span>🏢</span> About Us</a>
+    <a href="press.html"><span>📰</span> Press & News</a>
+    <a href="contact.html"><span>📞</span> Contact</a>
+  </nav>
+  <div class="drawer-footer"><a href="contact.html" class="drawer-cta">🚀 Get a Free Quote</a></div>
+</aside>
+
+<div class="page-hero">
+  <div class="page-hero-tag">Developer API</div>
+  <h1>ATL <span>REST API</span> Reference</h1>
+  <p>Integrate ATL's shipment creation, live tracking, and quote generation directly into your applications via our secure REST API.</p>
+</div>
+
+<section>
+  <div class="section-container">
+    <div class="api-layout">
+      <div class="api-sidebar">
+        <div class="api-sidebar-inner">
+          <h4>Endpoints</h4>
+          <a href="#auth">🔐 Authentication</a>
+          <a href="#track">📍 Track Shipment</a>
+          <a href="#create">📦 Create Shipment</a>
+          <a href="#quote">💰 Get Quote</a>
+          <a href="#webhooks">🔔 Webhooks</a>
+          <a href="#errors">⚠️ Error Codes</a>
+        </div>
+      </div>
+      <div class="api-content">
+
+        <div class="api-card api-card reveal" id="auth">
+          <h2>🔐 Authentication</h2>
+          <p>All ATL API requests must be authenticated using a Bearer token in the Authorization header. Generate your API key from the ATL Admin Console.</p>
+          <div class="auth-box">Include your key as: <strong>Authorization: Bearer YOUR_API_KEY</strong> on every request. Keys are scoped per environment (sandbox / production).</div>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<span class="comment">// Example authenticated request</span>
+fetch(<span class="str">'https://api.atl-logistics.com/v1/shipments'</span>, {
+  headers: {
+    <span class="key">'Authorization'</span>: <span class="str">'Bearer atl_live_xxxxxxxxxxx'</span>,
+    <span class="key">'Content-Type'</span>: <span class="str">'application/json'</span>
+  }
+});
+          </div>
+        </div>
+
+        <div class="api-card reveal" id="track">
+          <h2>📍 Track Shipment</h2>
+          <p>Retrieve real-time tracking data, milestone timeline, and current status for any ATL shipment by its tracking ID.</p>
+          <div class="endpoint-row">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-url">/v1/shipments/{trackingId}</span>
+          </div>
+          <table class="params-table">
+            <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+            <tr><td>trackingId<span class="param-required">required</span></td><td>string</td><td>ATL shipment tracking ID e.g. ATL12345678</td></tr>
+            <tr><td>expand<span class="param-optional">optional</span></td><td>string</td><td>Comma-separated fields: timeline, documents, notifications</td></tr>
+          </table>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<span class="comment">// Response 200 OK</span>
+{
+  <span class="key">"id"</span>: <span class="str">"ATL12345678"</span>,
+  <span class="key">"status"</span>: <span class="str">"in_transit"</span>,
+  <span class="key">"origin"</span>: <span class="str">"London, UK"</span>,
+  <span class="key">"destination"</span>: <span class="str">"Tokyo, JP"</span>,
+  <span class="key">"eta"</span>: <span class="str">"2026-05-28"</span>,
+  <span class="key">"weight"</span>: <span class="val">2.4</span>,
+  <span class="key">"timeline"</span>: {
+    <span class="key">"created"</span>: <span class="str">"2026-05-23"</span>,
+    <span class="key">"collected"</span>: <span class="str">"2026-05-24"</span>,
+    <span class="key">"in_transit"</span>: <span class="str">"2026-05-25"</span>
+  }
+}
+          </div>
+          <div class="status-chips">
+            <span class="status-chip chip-200">200 OK</span>
+            <span class="status-chip chip-404">404 Not Found</span>
+            <span class="status-chip chip-401">401 Unauthorized</span>
+          </div>
+        </div>
+
+        <div class="api-card reveal" id="create">
+          <h2>📦 Create Shipment</h2>
+          <p>Programmatically create a new ATL shipment. Returns a tracking ID and confirmation details immediately on success.</p>
+          <div class="endpoint-row">
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-url">/v1/shipments</span>
+          </div>
+          <table class="params-table">
+            <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+            <tr><td>origin<span class="param-required">required</span></td><td>string</td><td>Origin city and country</td></tr>
+            <tr><td>destination<span class="param-required">required</span></td><td>string</td><td>Destination city and country</td></tr>
+            <tr><td>weight<span class="param-required">required</span></td><td>number</td><td>Weight in kilograms</td></tr>
+            <tr><td>service<span class="param-required">required</span></td><td>string</td><td>air | ocean | ground | express</td></tr>
+            <tr><td>notes<span class="param-optional">optional</span></td><td>string</td><td>Special handling instructions</td></tr>
+          </table>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<span class="comment">// Request body</span>
+{
+  <span class="key">"origin"</span>: <span class="str">"New York, US"</span>,
+  <span class="key">"destination"</span>: <span class="str">"Berlin, DE"</span>,
+  <span class="key">"weight"</span>: <span class="val">5.2</span>,
+  <span class="key">"service"</span>: <span class="str">"air"</span>,
+  <span class="key">"notes"</span>: <span class="str">"Fragile — handle with care"</span>
+}
+
+<span class="comment">// Response 201 Created</span>
+{
+  <span class="key">"id"</span>: <span class="str">"ATL98765432"</span>,
+  <span class="key">"status"</span>: <span class="str">"created"</span>,
+  <span class="key">"eta"</span>: <span class="str">"2026-05-30"</span>,
+  <span class="key">"label_url"</span>: <span class="str">"https://api.atl-logistics.com/labels/ATL98765432.pdf"</span>
+}
+          </div>
+          <div class="status-chips">
+            <span class="status-chip chip-200">201 Created</span>
+            <span class="status-chip chip-400">400 Bad Request</span>
+            <span class="status-chip chip-401">401 Unauthorized</span>
+          </div>
+        </div>
+
+        <div class="api-card reveal" id="quote">
+          <h2>💰 Get Quote</h2>
+          <p>Calculate an instant shipping quote based on origin, destination, weight, and service type.</p>
+          <div class="endpoint-row">
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-url">/v1/quotes</span>
+          </div>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<span class="comment">// Request body</span>
+{
+  <span class="key">"origin"</span>: <span class="str">"Lagos, NG"</span>,
+  <span class="key">"destination"</span>: <span class="str">"London, UK"</span>,
+  <span class="key">"weight"</span>: <span class="val">10</span>,
+  <span class="key">"service"</span>: <span class="str">"ocean"</span>
+}
+
+<span class="comment">// Response 200 OK</span>
+{
+  <span class="key">"currency"</span>: <span class="str">"USD"</span>,
+  <span class="key">"price"</span>: <span class="val">348.00</span>,
+  <span class="key">"transit_days"</span>: <span class="val">21</span>,
+  <span class="key">"service"</span>: <span class="str">"ocean"</span>,
+  <span class="key">"valid_until"</span>: <span class="str">"2026-05-30T23:59:59Z"</span>
+}
+          </div>
+        </div>
+
+        <div class="api-card reveal" id="webhooks">
+          <h2>🔔 Webhooks</h2>
+          <p>Subscribe to real-time shipment status change events. ATL will POST a JSON payload to your endpoint URL whenever a milestone is reached.</p>
+          <div class="endpoint-row">
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-url">/v1/webhooks</span>
+          </div>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<span class="comment">// Register webhook</span>
+{
+  <span class="key">"url"</span>: <span class="str">"https://yourapp.com/atl-webhook"</span>,
+  <span class="key">"events"</span>: [<span class="str">"shipment.created"</span>, <span class="str">"shipment.in_transit"</span>,
+             <span class="str">"shipment.out_for_delivery"</span>, <span class="str">"shipment.delivered"</span>],
+  <span class="key">"secret"</span>: <span class="str">"your_webhook_signing_secret"</span>
+}
+
+<span class="comment">// Payload sent to your URL</span>
+{
+  <span class="key">"event"</span>: <span class="str">"shipment.in_transit"</span>,
+  <span class="key">"shipment_id"</span>: <span class="str">"ATL12345678"</span>,
+  <span class="key">"timestamp"</span>: <span class="str">"2026-05-25T14:30:00Z"</span>,
+  <span class="key">"data"</span>: { <span class="key">"status"</span>: <span class="str">"in_transit"</span>, <span class="key">"location"</span>: <span class="str">"Dubai, AE"</span> }
+}
+          </div>
+        </div>
+
+        <div class="api-card reveal" id="errors">
+          <h2>⚠️ Error Codes</h2>
+          <p>All ATL API errors return a consistent JSON error object. Use the code field to programmatically handle errors.</p>
+          <div class="status-chips" style="margin-bottom:16px">
+            <span class="status-chip chip-200">200 OK</span>
+            <span class="status-chip chip-200" style="background:rgba(74,111,86,.15);color:var(--green)">201 Created</span>
+            <span class="status-chip chip-400">400 Bad Request</span>
+            <span class="status-chip chip-401">401 Unauthorized</span>
+            <span class="status-chip chip-404">404 Not Found</span>
+            <span class="status-chip chip-500">500 Server Error</span>
+          </div>
+          <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<span class="comment">// Standard error response</span>
+{
+  <span class="key">"error"</span>: {
+    <span class="key">"code"</span>: <span class="str">"SHIPMENT_NOT_FOUND"</span>,
+    <span class="key">"message"</span>: <span class="str">"No shipment found with ID ATL00000000"</span>,
+    <span class="key">"status"</span>: <span class="val">404</span>
+  }
+}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="atl-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">ATL<span>.</span></span>
+      <p>Premium global logistics solutions built on precision, technology, and trust. Delivering excellence across 180+ countries.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">𝕏</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">f</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About ATL</a>
+      <a href="careers.html">Careers</a>
+      <a href="press.html">Press & News</a>
+      <a href="sustainability.html">Sustainability</a>
+      <a href="partners.html">Partner Network</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="services.html">Air Freight</a>
+      <a href="services.html">Ocean Freight</a>
+      <a href="services.html">Ground Logistics</a>
+      <a href="warehousing.html">Warehousing</a>
+      <a href="customs.html">Customs Brokerage</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="tracking.html">Track Shipment</a>
+      <a href="claim.html">File a Claim</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="devapi.html">Developer API</a>
+      <a href="admin/login.html">Admin Console</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ATL Logistics. All rights reserved.</span>
+    <span><a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html">Terms of Service</a></span>
+  </div>
+</footer>
+
+<script src="../js/navbar.js"></script>
+<script>
+function copyCode(btn) {
+  const block = btn.parentElement;
+  const text = block.innerText.replace('Copy','').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  });
+}
+document.querySelectorAll('.reveal, .api-card').forEach(el => {
+  new IntersectionObserver(([e]) => { if(e.isIntersecting) el.classList.add('revealed'); }, { threshold: 0.1 }).observe(el);
+});
+</script>
+</body>
+</html>

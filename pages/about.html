@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>About ATL — Global Logistics Leader</title>
+<style>
+:root{--bg:#FAF9F6;--bg2:#F5F0EA;--accent:#DF7148;--navy:#1F2A44;--slate:#5F717C;--green:#4A6F56;--gold:#C7A06F;--glass:rgba(255,255,255,0.65);--glass-border:rgba(255,255,255,0.4);--shadow:0 8px 40px rgba(31,42,68,0.13);--shadow-lg:0 20px 60px rgba(31,42,68,0.18);--radius:20px;--radius-sm:12px;--font:'Segoe UI',system-ui,sans-serif;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+[data-theme="dark"]{--bg:#111827;--bg2:#1a2438;--glass:rgba(31,42,68,0.75);--glass-border:rgba(255,255,255,0.1);--navy:#E8EDF5;--slate:#9DB0BA}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;max-width:100vw}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(31,42,68,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.atl-navbar{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:68px;background:var(--glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+.atl-logo{font-size:1.6rem;font-weight:900;color:var(--accent);letter-spacing:-1px;text-decoration:none}
+.atl-logo span{color:var(--navy)}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{color:var(--navy);text-decoration:none;font-weight:500;font-size:.88rem;padding:8px 12px;border-radius:8px;transition:var(--transition);white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{background:rgba(223,113,72,.1);color:var(--accent)}
+.nav-cta{background:var(--accent)!important;color:#fff!important;padding:10px 18px!important;border-radius:50px!important;font-weight:700!important;border:none!important;cursor:pointer;font-family:var(--font)!important;font-size:.88rem!important}
+.nav-admin{background:var(--navy)!important;color:#fff!important;padding:10px 18px!important;border-radius:50px!important;font-weight:700!important;border:none!important;cursor:pointer;font-family:var(--font)!important;font-size:.88rem!important}
+.burger-btn{display:none;background:none;border:none;cursor:pointer;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;flex-direction:column;gap:5px}
+.burger-btn span{display:block;width:22px;height:2.5px;background:var(--navy);border-radius:2px}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:950;opacity:0;visibility:hidden;transition:var(--transition)}
+.drawer-overlay.visible{opacity:1;visibility:visible}
+.atl-drawer{position:fixed;top:0;right:-320px;width:300px;height:100dvh;background:var(--glass);backdrop-filter:blur(24px);border-left:1px solid var(--glass-border);box-shadow:-8px 0 40px rgba(0,0,0,.15);z-index:960;transition:right .35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;overflow-y:auto}
+.atl-drawer.open{right:0}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--glass-border)}
+.drawer-logo{font-size:1.4rem;font-weight:900;color:var(--accent)}
+.drawer-logo span{color:var(--navy)}
+.drawer-close{width:36px;height:36px;border:none;background:rgba(223,113,72,.1);border-radius:50%;cursor:pointer;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:var(--transition)}
+.drawer-close:hover{background:var(--accent);color:#fff}
+.drawer-theme-row{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--glass-border);font-weight:600;font-size:.9rem;color:var(--navy)}
+.toggle-switch{position:relative;width:44px;height:24px}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:var(--slate);border-radius:50px;cursor:pointer;transition:var(--transition)}
+.toggle-track::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:var(--transition)}
+.toggle-switch input:checked+.toggle-track{background:var(--accent)}
+.toggle-switch input:checked+.toggle-track::after{transform:translateX(20px)}
+.drawer-nav{flex:1;padding:8px 0}
+.drawer-nav a{display:flex;align-items:center;gap:12px;padding:15px 24px;font-weight:500;font-size:.95rem;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--glass-border);transition:var(--transition)}
+.drawer-nav a:hover{background:rgba(223,113,72,.08);color:var(--accent);padding-left:30px}
+.drawer-footer{padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.drawer-cta{display:block;width:100%;padding:14px;background:var(--green);color:#fff;text-align:center;border-radius:50px;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-family:var(--font)}
+.drawer-admin{display:block;width:100%;padding:12px;background:var(--navy);color:#fff;text-align:center;border-radius:50px;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-family:var(--font)}
+/* PAGE */
+.page-hero{padding:130px 32px 70px;position:relative;z-index:2;overflow:hidden}
+.page-hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-badge{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;text-transform:uppercase;margin-bottom:16px}
+.page-hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:var(--navy);line-height:1.1;margin-bottom:16px}
+.page-hero h1 span{color:var(--accent)}
+.page-hero p{font-size:.97rem;color:var(--slate);line-height:1.75;margin-bottom:16px}
+.about-visual{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-lg)}
+.about-year{font-size:4rem;font-weight:900;color:var(--accent);line-height:1}
+.about-year-label{font-size:.85rem;color:var(--slate);margin-bottom:20px}
+.about-metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-metric{background:rgba(255,255,255,.5);border-radius:var(--radius-sm);padding:16px;text-align:center;border:1px solid var(--glass-border)}
+.about-metric-val{font-size:1.5rem;font-weight:900;color:var(--accent)}
+.about-metric-lbl{font-size:.75rem;color:var(--slate);margin-top:4px}
+section{position:relative;z-index:2}
+.section-container{max-width:1100px;margin:0 auto;padding:70px 32px}
+.section-header{text-align:center;margin-bottom:48px}
+.section-tag{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:var(--navy);margin-bottom:12px;line-height:1.2}
+.section-sub{font-size:.95rem;color:var(--slate);max-width:520px;margin:0 auto;line-height:1.7}
+/* VALUES */
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.value-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:28px 20px;box-shadow:var(--shadow);text-align:center;opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;border-top:4px solid var(--accent)}
+.value-card.revealed{opacity:1;transform:translateY(0)}
+.value-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.value-icon{font-size:2.5rem;margin-bottom:16px}
+.value-title{font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+.value-text{font-size:.85rem;color:var(--slate);line-height:1.65}
+/* MARKET STANDING */
+.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.market-panel{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+.market-panel h3{font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:16px;display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.market-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--glass-border);font-size:.88rem}
+.market-row:last-child{border-bottom:none}
+.market-label{color:var(--slate)}
+.market-value{font-weight:700;color:var(--navy)}
+.market-badge{background:rgba(74,111,86,.1);color:var(--green);padding:3px 10px;border-radius:50px;font-size:.75rem;font-weight:700}
+/* TIMELINE */
+.history-timeline{position:relative;max-width:760px;margin:0 auto}
+.history-timeline::before{content:'';position:absolute;left:28px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--gold))}
+.history-item{display:flex;gap:28px;margin-bottom:36px;opacity:0;transform:translateX(-20px);transition:opacity .6s ease,transform .6s ease}
+.history-item.revealed{opacity:1;transform:translateX(0)}
+.history-dot{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.8rem;color:#fff;position:relative;z-index:1;box-shadow:0 4px 16px rgba(223,113,72,.4)}
+.history-content{padding-top:12px;flex:1}
+.history-year{font-size:.78rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.history-title{font-weight:800;color:var(--navy);margin-bottom:8px;font-size:1rem}
+.history-text{font-size:.88rem;color:var(--slate);line-height:1.7}
+/* LEADERSHIP */
+.leadership-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.leader-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:28px 18px;text-align:center;box-shadow:var(--shadow);opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.leader-card.revealed{opacity:1;transform:translateY(0)}
+.leader-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.leader-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;color:#fff;margin:0 auto 14px;box-shadow:0 6px 20px rgba(223,113,72,.35)}
+.leader-name{font-weight:800;font-size:.95rem;color:var(--navy);margin-bottom:4px}
+.leader-role{font-size:.78rem;color:var(--accent);font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.leader-region{font-size:.75rem;color:var(--slate);margin-bottom:10px}
+.leader-bio{font-size:.8rem;color:var(--slate);line-height:1.55}
+/* BOARD */
+.board-section{background:var(--navy);padding:70px 32px;position:relative;z-index:2}
+.board-grid{max-width:900px;margin:32px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.board-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:24px;text-align:center;transition:var(--transition)}
+.board-card:hover{background:rgba(255,255,255,.08);transform:translateY(-3px)}
+.board-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;color:#fff;margin:0 auto 12px}
+.board-name{font-weight:800;color:#fff;font-size:.92rem;margin-bottom:4px}
+.board-title{font-size:.78rem;color:rgba(255,255,255,.6);margin-bottom:6px}
+.board-org{font-size:.75rem;color:var(--accent);font-weight:600}
+/* FOOTER */
+.atl-footer{background:var(--navy);color:rgba(255,255,255,.8);position:relative;z-index:2}
+.footer-grid{max-width:1200px;margin:0 auto;padding:64px 32px 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand .footer-logo{font-size:1.8rem;font-weight:900;color:var(--accent);letter-spacing:-1px;margin-bottom:14px;display:block}
+.footer-brand .footer-logo span{color:#fff}
+.footer-brand p{font-size:.88rem;opacity:.7;line-height:1.7;max-width:280px}
+.footer-col h4{color:#fff;font-weight:700;margin-bottom:16px;font-size:.95rem}
+.footer-col a{display:block;color:rgba(255,255,255,.65);text-decoration:none;font-size:.875rem;margin-bottom:10px;transition:var(--transition)}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:20px 32px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.82rem;opacity:.6}
+.footer-bottom a{color:inherit;text-decoration:none}
+#verifier-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:var(--transition)}
+#verifier-modal.active{opacity:1;visibility:visible}
+.verifier-box{background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:40px 36px;max-width:440px;width:90%;box-shadow:var(--shadow-lg);text-align:center}
+.verifier-icon{font-size:3rem;margin-bottom:16px}
+.verifier-box h3{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+#verifier-message{font-size:.95rem;color:var(--slate);margin-bottom:28px;line-height:1.6}
+.verifier-actions{display:flex;gap:12px;justify-content:center}
+#verifier-confirm{background:var(--accent);color:#fff;border:none;padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-family:var(--font);font-size:.95rem}
+#verifier-cancel{background:var(--glass);color:var(--navy);border:1.5px solid var(--glass-border);padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-family:var(--font);font-size:.95rem}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.nav-links{display:none}.burger-btn{display:flex}.page-hero-inner{grid-template-columns:1fr}.about-visual{display:none}.values-grid{grid-template-columns:1fr 1fr}.leadership-grid{grid-template-columns:1fr 1fr}.board-grid{grid-template-columns:1fr 1fr}.market-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.values-grid{grid-template-columns:1fr}.leadership-grid{grid-template-columns:1fr 1fr}.board-grid{grid-template-columns:1fr}.section-container{padding:50px 16px}.page-hero{padding:100px 16px 60px}.footer-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="atl-navbar">
+  <a href="../index.html" class="atl-logo">ATL<span>.</span></a>
+  <div class="nav-links">
+    <a href="../index.html">Home</a><a href="services.html">Services</a><a href="tracking.html">Track</a>
+    <a href="about.html" class="active">About</a><a href="press.html">Press</a><a href="contact.html">Contact</a>
+    <button class="nav-cta" onclick="openQuotePanel()">🚀 Get a Quote</button>
+    <button class="nav-admin" onclick="goAdmin()">⚙️ Admin</button>
+  </div>
+  <button class="burger-btn" id="atl-burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="drawer-overlay" id="atl-drawer-overlay"></div>
+<aside class="atl-drawer" id="atl-drawer">
+  <div class="drawer-header"><span class="drawer-logo">ATL<span>.</span></span><button class="drawer-close" id="atl-drawer-close">✕</button></div>
+  <div class="drawer-theme-row"><span>🌙 Dark Mode</span><label class="toggle-switch"><input type="checkbox" id="theme-toggle-drawer"/><div class="toggle-track"></div></label></div>
+  <nav class="drawer-nav">
+    <a href="../index.html" class="drawer-link"><span>🏠</span> Home</a>
+    <a href="services.html" class="drawer-link"><span>✈️</span> Services</a>
+    <a href="tracking.html" class="drawer-link"><span>📍</span> Track Shipment</a>
+    <a href="about.html" class="drawer-link"><span>🏢</span> About Us</a>
+    <a href="press.html" class="drawer-link"><span>📰</span> Press & News</a>
+    <a href="contact.html" class="drawer-link"><span>📞</span> Contact</a>
+  </nav>
+  <div class="drawer-footer">
+    <button class="drawer-cta" onclick="openQuotePanel()">🚀 Get a Free Quote</button>
+    <button class="drawer-admin" onclick="goAdmin()">⚙️ Admin Control Center</button>
+  </div>
+</aside>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <div class="hero-badge">About ATL</div>
+      <h1>Moving the World.<br/><span>One Shipment</span><br/>at a Time.</h1>
+      <p>Founded in 2008 on the belief that global logistics should be transparent, reliable, and genuinely human — ATL has grown from a 12-person courier startup in East London into one of the world's most trusted freight and delivery networks, with a physical presence in 180+ countries and a technology stack that processes over 50,000 live tracking events every single day.</p>
+      <p>Our market position is unambiguous: ranked #1 by Supply Chain Digest for three consecutive years, certified by IATA, ISO 9001, GDP, and AEO programmes, and trusted by Fortune 500 companies, growing e-commerce brands, and life-science organisations that cannot afford a single delivery failure. We have maintained a 99.4% on-time rate across 2.4 million annual shipments — a performance benchmark that no competitor in our tier has matched for five consecutive years.</p>
+    </div>
+    <div class="about-visual">
+      <div class="about-year">2008</div>
+      <div class="about-year-label">Year Founded — London, UK</div>
+      <div class="about-metrics">
+        <div class="about-metric"><div class="about-metric-val">180+</div><div class="about-metric-lbl">Countries Active</div></div>
+        <div class="about-metric"><div class="about-metric-val">2.4M+</div><div class="about-metric-lbl">Shipments / Year</div></div>
+        <div class="about-metric"><div class="about-metric-val">10k+</div><div class="about-metric-lbl">Business Clients</div></div>
+        <div class="about-metric"><div class="about-metric-val">99.4%</div><div class="about-metric-lbl">On-Time Rate</div></div>
+        <div class="about-metric"><div class="about-metric-val">$2.1B</div><div class="about-metric-lbl">Revenue 2025</div></div>
+        <div class="about-metric"><div class="about-metric-val">8,400+</div><div class="about-metric-lbl">Employees Global</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARKET STANDING -->
+<section style="background:var(--bg2)">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-tag">Market Position</div>
+      <h2 class="section-title">An Industry-Leading Operation</h2>
+      <p class="section-sub">ATL's capabilities are benchmarked against the world's most demanding logistics standards.</p>
+    </div>
+    <div class="market-grid reveal">
+      <div class="market-panel">
+        <h3>🏆 Certifications & Accreditations</h3>
+        <div class="market-row"><span class="market-label">Air Cargo</span><span class="market-value">IATA Cargo Agent — Certified</span></div>
+        <div class="market-row"><span class="market-label">Quality Management</span><span class="market-value">ISO 9001:2015 Certified</span></div>
+        <div class="market-row"><span class="market-label">Pharmaceutical</span><span class="market-value">WHO-GDP Good Distribution Practice</span></div>
+        <div class="market-row"><span class="market-label">Customs</span><span class="market-value">AEO Full Approval — EU & UK</span></div>
+        <div class="market-row"><span class="market-label">Food Safety</span><span class="market-value">HACCP & BRC Storage Certified</span></div>
+        <div class="market-row"><span class="market-label">Security</span><span class="market-value">TAPA FSR Level A — Cargo Security</span></div>
+        <div class="market-row"><span class="market-label">Environment</span><span class="market-value">ISO 14001 — Environmental Management</span></div>
+      </div>
+      <div class="market-panel">
+        <h3>📊 2025 Performance Snapshot</h3>
+        <div class="market-row"><span class="market-label">Global On-Time Rate</span><span class="market-value">99.4% <span class="market-badge">+2.1% YoY</span></span></div>
+        <div class="market-row"><span class="market-label">Customer Satisfaction (NPS)</span><span class="market-value">82 <span class="market-badge">Industry Top 5%</span></span></div>
+        <div class="market-row"><span class="market-label">Average Customs Clearance</span><span class="market-value">4.2 hours</span></div>
+        <div class="market-row"><span class="market-label">Temperature Excursion Rate</span><span class="market-value">0.08% (Cold Chain)</span></div>
+        <div class="market-row"><span class="market-label">Claims Ratio</span><span class="market-value">0.003% of shipment value</span></div>
+        <div class="market-row"><span class="market-label">Carbon Intensity</span><span class="market-value">-18% vs 2022 baseline</span></div>
+        <div class="market-row"><span class="market-label">Global Industry Ranking</span><span class="market-value">#1 — Supply Chain Digest 2026</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section>
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-tag">Our Values</div>
+      <h2 class="section-title">Four Principles That Define Everything We Do</h2>
+      <p class="section-sub">These are not aspirations. They are operational commitments embedded in every process, every hire, and every shipment.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🎯</div>
+        <div class="value-title">Precision</div>
+        <div class="value-text">Every detail matters. We obsess over timing, routing, documentation, and handling so your shipment arrives exactly as promised — every single time. Our 99.4% on-time benchmark is not a statistic; it is a daily operational standard enforced across 8,400+ team members worldwide.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">💡</div>
+        <div class="value-title">Innovation</div>
+        <div class="value-text">We invest 11% of revenue annually into technology — AI route optimisation, blockchain documentation, predictive customs pre-clearance, and IoT-enabled cold chain monitoring. Innovation is not a department at ATL; it is the operating principle by which we outperform every legacy carrier in our competitive set.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <div class="value-title">Integrity</div>
+        <div class="value-text">We operate with radical transparency. If a shipment faces a delay, we tell you before you ask. If an issue arises in customs, we solve it and explain it. Our clients trust us with their most critical operations because we have never once falsified a delivery record or fabricated a tracking update in our 18-year history.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🔐</div>
+        <div class="value-title">Uncompromising Security</div>
+        <div class="value-text">TAPA FSR Level A certified. Biometric facility access. End-to-end tamper-evident packaging. Continuous OFAC, EU, and UN sanctions screening on every shipment and every counterparty. Security at ATL is not a feature — it is the non-negotiable foundation upon which every logistics operation we run is built.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section style="background:var(--bg2)">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">A Journey of Growth — 2008 to Today</h2>
+      <p class="section-sub">From a single van in East London to a $2.1B global network — every milestone shaped by an unwavering commitment to excellence.</p>
+    </div>
+    <div class="history-timeline">
+      <div class="history-item">
+        <div class="history-dot">08</div>
+        <div class="history-content">
+          <div class="history-year">2008 — London, UK</div>
+          <div class="history-title">ATL Founded: The First Van, the First Client</div>
+          <div class="history-text">Alexandra Moore and co-founder Daniel Osei launched ATL with £40,000 in seed capital, a single Sprinter van, and one commercial contract — a weekly document courier run between City of London law firms. Within six months, the operation had grown to 12 staff and secured its first international air freight partnership with a Heathrow freight handler. The founding thesis was simple: logistics companies consistently overpromised and underdelivered. ATL would do neither.</div>
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="history-dot">10</div>
+        <div class="history-content">
+          <div class="history-year">2010 — Pan-European Expansion</div>
+          <div class="history-title">Crossing the Channel: First International Office</div>
+          <div class="history-text">ATL opened its first non-UK office in Rotterdam — chosen deliberately for its position as Europe's largest port. The Dutch operation enabled direct FCL and LCL ocean freight offerings to APAC and Americas for the first time, complementing the existing UK domestic and European air courier services. By end of 2010, ATL had 85 employees and annual revenue of £4.2M — a 700% increase from founding year.</div>
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="history-dot">12</div>
+        <div class="history-content">
+          <div class="history-year">2012 — Asia Pacific Entry</div>
+          <div class="history-title">Singapore Hub: The Gateway to APAC Trade Lanes</div>
+          <div class="history-text">ATL established its Asia Pacific headquarters in Singapore's Jurong Lake District, gaining direct access to the world's busiest transhipment hub. A formal partnership with Emirates SkyCargo for priority belly freight capacity on daily LHR-DXB-SIN routes gave ATL sub-24-hour transit times from London to Singapore — a capability that immediately attracted pharmaceutical and technology sector clients. Staff headcount crossed 300.</div>
+        </div>
+        </div>
+       <div class="history-item">
+        <div class="history-dot">16</div>
+        <div class="history-content">
+          <div class="history-year">2016 — Technology Platform</div>
+          <div class="history-title">ATL Nexus: The Proprietary Tracking & Operations Engine</div>
+          <div class="history-text">After 18 months of internal development, ATL launched Nexus — its proprietary logistics management and customer tracking platform. Built by a 40-person engineering team, Nexus processed 50,000+ live tracking events per day at launch, offered API integration for enterprise clients, and introduced milestone-based SMS and email notifications in 12 languages. The platform rendered third-party TMS providers redundant and became the operational backbone for all ATL services globally.</div>
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="history-dot">20</div>
+        <div class="history-content">
+          <div class="history-year">2020 — Pandemic Response</div>
+          <div class="history-title">Critical Infrastructure: PPE & Vaccine Supply Chain Command</div>
+          <div class="history-text">When global passenger aviation collapsed in March 2020, ATL converted its entire charter fleet to pure freighter operations within 96 hours — one of the fastest operational pivots in modern logistics. Over the following 18 months, ATL delivered 480 million units of PPE, 22 million vaccine doses, and critical medical device shipments across 63 countries. The operation ran continuously, 24 hours a day, seven days a week, and ATL did not furlough a single operational employee throughout the pandemic.</div>
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="history-dot">23</div>
+        <div class="history-content">
+          <div class="history-year">2023 — AI & Automation</div>
+          <div class="history-title">Project Meridian: Machine Learning at Scale</div>
+          <div class="history-text">ATL's data science team — now 120 engineers strong — deployed Project Meridian: an ML-powered route optimisation engine trained on 14 years of historical shipment data, real-time weather feeds, live customs delay signals, and port congestion indices. Meridian reduced average transit times by 23%, lowered fuel consumption across the ground fleet by 18%, and pushed the overall on-time rate from 96.8% to 99.4% within eight months of full deployment.</div>
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="history-dot">26</div>
+        <div class="history-content">
+          <div class="history-year">2026 — Today</div>
+          <div class="history-title">180+ Countries, 2.4M Annual Shipments, $2.1B Revenue</div>
+          <div class="history-text">ATL today operates across 180+ countries with 8,400+ employees, 14 owned warehousing facilities totalling 2.4 million square feet, and a proprietary technology stack serving 10,000+ business clients. The company's net-zero commitment targets 100% electric ground fleet by 2030 and carbon-neutral air operations by 2035 through SAF partnerships and offset programmes. The journey from a single East London van to a global logistics powerhouse has taken 18 years — and the most ambitious chapter is still ahead.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section>
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-tag">Executive Leadership</div>
+      <h2 class="section-title">The Team Behind ATL's Global Operation</h2>
+      <p class="section-sub">A leadership team combining 200+ collective years of logistics, technology, finance, and operational excellence.</p>
+    </div>
+    <div class="leadership-grid">
+      <div class="leader-card">
+        <div class="leader-avatar">AM</div>
+        <div class="leader-name">Alexandra Moore</div>
+        <div class="leader-role">CEO & Co-Founder</div>
+        <div class="leader-region">London, UK</div>
+        <div class="leader-bio">18-year logistics industry veteran. Former Head of Cargo at British Airways. MBA (INSEAD). World Economic Forum Young Global Leader 2019. Leads ATL's global strategic vision and enterprise client relationships.</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">DO</div>
+        <div class="leader-name">Daniel Osei</div>
+        <div class="leader-role">President & Co-Founder</div>
+        <div class="leader-region">Los Angeles USA</div>
+        <div class="leader-bio">Architect of ATL's strategy and co-founder. Developed the company's Unted Kingdom  port relationships that transformed import clearance across West Anerica. Oversees all emerging market operations across 45 countries.</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">JT</div>
+        <div class="leader-name">James Tran</div>
+        <div class="leader-role">Chief Technology Officer</div>
+        <div class="leader-region">Singapore</div>
+        <div class="leader-bio">Former Senior Principal Engineer at Google Waymo. Led development of ATL Nexus platform and Project Meridian ML engine. Holds 6 patents in route optimisation. Leads a 450-person global engineering organisation.</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">SK</div>
+        <div class="leader-name">Sarah Kim</div>
+        <div class="leader-role">Chief Operating Officer</div>
+        <div class="leader-region">Dubai, UAE</div>
+        <div class="leader-bio">Operations excellence specialist. Formerly SVP Network Operations at Kuehne+Nagel. Oversees all ATL freight operations, customs, warehousing, and fleet across 180+ countries. Engineered the 48-hour COVID freight pivot in 2020.</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">RP</div>
+        <div class="leader-name">Ricardo Pereira</div>
+        <div class="leader-role">Chief Financial Officer</div>
+        <div class="leader-region">Amsterdam, Netherlands</div>
+        <div class="leader-bio">Former VP at Goldman Sachs Investment Banking (Transport & Logistics vertical). CPA, CFA. Architected ATL's $400M Series C round in 2022 and two structured debt facilities. Leads financial strategy, M&A, and investor relations.</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">FN</div>
+        <div class="leader-name">Fatima Nakamura</div>
+        <div class="leader-role">Chief Commercial Officer</div>
+        <div class="leader-region">New York, USA</div>
+        <div class="leader-bio">20+ years in enterprise logistics sales. Former Global Head of Sales at Panalpina (now DSV). Holds an MBA from Wharton. Leads ATL's 600-person commercial team and is responsible for all enterprise contract negotiations.</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">ML</div>
+        <div class="leader-name">Marie Laurent</div>
+        <div class="leader-role">Chief People Officer</div>
+        <div class="leader-region">Paris, France</div>
+        <div class="leader-bio">Former CHRO at Geodis. Leads ATL's global HR function across 8,400+ employees in 60+ countries. Architect of ATL's four-day work week pilot (2024), employee equity programme, and the ATL Leadership Academy currently running in 12 cities.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOARD -->
+<div class="board-section">
+  <div style="max-width:900px;margin:0 auto;text-align:center">
+    <div class="section-tag" style="background:rgba(255,255,255,.1);color:var(--gold)">Board of Directors</div>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;color:#fff;margin:14px 0 12px">Independent Governance at the Highest Level</h2>
+    <p style="color:rgba(255,255,255,.65);font-size:.95rem;line-height:1.7;max-width:600px;margin:0 auto">ATL's Board brings deep expertise in global trade, institutional finance, regulatory affairs, and international governance.</p>
+    <div class="board-grid">
+      <div class="board-card"><div class="board-avatar">RW</div><div class="board-name">Sir Robert Walsh</div><div class="board-title">Independent Non-Executive Chairman</div><div class="board-org">Former CEO, DHL Express</div></div>
+      <div class="board-card"><div class="board-avatar">LC</div><div class="board-name">Lena Christodoulou</div><div class="board-title">Non-Executive Director</div><div class="board-org">Partner, Sequoia Capital</div></div>
+      <div class="board-card"><div class="board-avatar">PO</div><div class="board-name">Prof. Peter Williams</div><div class="board-title">Non-Executive Director</div><div class="board-org">WTO Advisory Panel</div></div>
+      <div class="board-card"><div class="board-avatar">YS</div><div class="board-name">Yuki Suzuki</div><div class="board-title">Non-Executive Director</div><div class="board-org">Former CFO, Japan Post HD</div></div>
+      <div class="board-card"><div class="board-avatar">MB</div><div class="board-name">Maria Beaumont</div><div class="board-title">Audit Committee Chair</div><div class="board-org">Former PWC Global Partner</div></div>
+      <div class="board-card"><div class="board-avatar">TA</div><div class="board-name">Tariq Al-Rashidi</div><div class="board-title">Non-Executive Director</div><div class="board-org">Emirates Investment Authority</div></div>
+    </div>
+  </div>
+</div>
+
+<footer class="atl-footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-logo">ATL<span>.</span></span><p>Premium global logistics solutions built on precision, technology, and trust. Delivering excellence since 2008.</p></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About ATL</a><a href="careers.html">Careers</a><a href="press.html">Press</a><a href="sustainability.html">Sustainability</a></div>
+    <div class="footer-col"><h4>Services</h4><a href="services.html">All Services</a><a href="warehousing.html">Warehousing</a><a href="customs.html">Customs</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="tracking.html">Track Shipment</a><a href="claim.html">File a Claim</a><a href="contact.html">Contact Us</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 ATL Logistics.</span><span><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></span></div>
+</footer>
+<div id="verifier-modal"><div class="verifier-box"><div class="verifier-icon">🛡️</div><h3>Confirm Action</h3><p id="verifier-message">Are you sure?</p><div class="verifier-actions"><button id="verifier-confirm">✅ Confirm</button><button id="verifier-cancel">Cancel</button></div></div></div>
+<script src="../js/navbar.js"></script><script src="../js/router.js"></script><script src="../js/verifier.js"></script>
+</body>
+</html>

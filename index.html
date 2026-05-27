@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ATL— Premium Global Logistics</title>
+<style>
+/* ════════════════════════════════════════════════════════════
+   ATL DESIGN SYSTEM — index.html
+════════════════════════════════════════════════════════════ */
+:root{--bg:#FAF9F6;--bg2:#F5F0EA;--accent:#DF7148;--navy:#1F2A44;--slate:#5F717C;--green:#4A6F56;--gold:#C7A06F;--white:#FFFFFF;--glass:rgba(255,255,255,0.65);--glass-border:rgba(255,255,255,0.4);--shadow:0 8px 40px rgba(31,42,68,0.13);--shadow-lg:0 20px 60px rgba(31,42,68,0.18);--radius:20px;--radius-sm:12px;--font:'Segoe UI',system-ui,-apple-system,sans-serif;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+[data-theme="dark"]{--bg:#111827;--bg2:#1a2438;--glass:rgba(31,42,68,0.75);--glass-border:rgba(255,255,255,0.1);--navy:#E8EDF5;--slate:#9DB0BA;--shadow:0 8px 40px rgba(0,0,0,0.4);--shadow-lg:0 20px 60px rgba(0,0,0,0.5)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:100vh;transition:background .3s,color .3s;overflow-x:hidden;max-width:100vw}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(31,42,68,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+
+/* ══ NAVBAR ═══════════════════════════════════════════════════════════════ */
+.atl-navbar{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:68px;background:var(--glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+.atl-logo{font-size:1.6rem;font-weight:900;color:var(--accent);letter-spacing:-1px;text-decoration:none}
+.atl-logo span{color:var(--navy)}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{color:var(--navy);text-decoration:none;font-weight:500;font-size:.88rem;padding:8px 12px;border-radius:8px;transition:var(--transition);white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{background:rgba(223,113,72,.1);color:var(--accent)}
+.nav-cta{background:var(--accent)!important;color:#fff!important;padding:10px 18px!important;border-radius:50px!important;font-weight:700!important;border:none!important;cursor:pointer;font-family:var(--font)!important;font-size:.88rem!important}
+.nav-admin{background:var(--navy)!important;color:#fff!important;padding:10px 18px!important;border-radius:50px!important;font-weight:700!important;border:none!important;cursor:pointer;font-family:var(--font)!important;font-size:.88rem!important}
+.burger-btn{display:none;background:none;border:none;cursor:pointer;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;flex-direction:column;gap:5px}
+.burger-btn span{display:block;width:22px;height:2.5px;background:var(--navy);border-radius:2px}
+
+/* ══ DRAWER ══════════════════════════════════════════════════════════════ */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:950;opacity:0;visibility:hidden;transition:var(--transition)}
+.drawer-overlay.visible{opacity:1;visibility:visible}
+.atl-drawer{position:fixed;top:0;right:-320px;width:300px;height:100dvh;background:var(--glass);backdrop-filter:blur(24px);border-left:1px solid var(--glass-border);z-index:960;transition:right .35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;overflow-y:auto}
+.atl-drawer.open{right:0}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--glass-border)}
+.drawer-logo{font-size:1.4rem;font-weight:900;color:var(--accent)}
+.drawer-logo span{color:var(--navy)}
+.drawer-close{width:36px;height:36px;border:none;background:rgba(223,113,72,.1);border-radius:50%;cursor:pointer;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:var(--transition)}
+.drawer-close:hover{background:var(--accent);color:#fff}
+.drawer-theme-row{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--glass-border);font-weight:600;font-size:.9rem;color:var(--navy)}
+.toggle-switch{position:relative;width:44px;height:24px}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:var(--slate);border-radius:50px;cursor:pointer;transition:var(--transition)}
+.toggle-track::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:var(--transition)}
+.toggle-switch input:checked+.toggle-track{background:var(--accent)}
+.toggle-switch input:checked+.toggle-track::after{transform:translateX(20px)}
+.drawer-nav{flex:1;padding:8px 0}
+.drawer-nav a{display:flex;align-items:center;gap:12px;padding:15px 24px;font-weight:500;font-size:.95rem;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--glass-border);transition:var(--transition)}
+.drawer-nav a:hover{background:rgba(223,113,72,.08);color:var(--accent);padding-left:30px}
+.drawer-footer{padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.drawer-cta{display:block;width:100%;padding:14px;background:var(--green);color:#fff;text-align:center;border-radius:50px;font-weight:700;font-size:.95rem;text-decoration:none;border:none;cursor:pointer;font-family:var(--font)}
+.drawer-admin{display:block;width:100%;padding:12px;background:var(--navy);color:#fff;text-align:center;border-radius:50px;font-weight:700;font-size:.9rem;text-decoration:none;border:none;cursor:pointer;font-family:var(--font)}
+/* ══ HERO ════════════════════════════════════════════════════════════════ */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:flex-end;
+  position:relative;
+  overflow:hidden;
+  padding:0;
+}
+.hero-bg{
+  position:absolute;
+  inset:0;
+  background-image:url('https://i.postimg.cc/c44LCyHS/46ca52daf579866a8e62713d29c8adcc.jpg');
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  z-index:0;
+}
+.hero-bg::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    rgba(0,0,0,0.60) 0%,
+    rgba(0,0,0,0.20) 35%,
+    rgba(0,0,0,0.25) 60%,
+    rgba(0,0,0,0.88) 100%
+  );
+  z-index:1;
+}
+.hero-orb{display:none}
+.hero-content{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  padding:160px 48px 90px;
+  display:block;
+}
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(223,113,72,0.22);
+  border:1px solid rgba(223,113,72,0.50);
+  padding:8px 20px;
+  border-radius:50px;
+  font-size:.85rem;
+  font-weight:600;
+  color:#fff;
+  margin-bottom:32px;
+  backdrop-filter:blur(12px);
+  letter-spacing:.02em;
+}
+.hero h1{
+  font-size:clamp(3.8rem,10vw,7.5rem);
+  font-weight:900;
+  line-height:0.93;
+  color:#fff;
+  margin-bottom:0;
+  letter-spacing:-3px;
+  text-transform:uppercase;
+}
+.hero h1 .line-accent{
+  color:var(--accent);
+  display:block;
+}
+.hero h1 .line-white{
+  color:#fff;
+  display:block;
+}
+.hero-service-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:28px;
+  margin-bottom:28px;
+}
+.hero-service-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:rgba(255,255,255,0.10);
+  border:1px solid rgba(255,255,255,0.22);
+  padding:8px 16px;
+  border-radius:50px;
+  font-size:.82rem;
+  font-weight:600;
+  color:rgba(255,255,255,0.90);
+  backdrop-filter:blur(8px);
+  transition:var(--transition);
+}
+.hero-service-tag:hover{
+  background:rgba(223,113,72,0.25);
+  border-color:rgba(223,113,72,0.55);
+  color:#fff;
+}
+.hero p{
+  font-size:1.1rem;
+  color:rgba(255,255,255,0.78);
+  max-width:600px;
+  margin-bottom:36px;
+  line-height:1.75;
+  font-weight:400;
+}
+.hero-actions{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:44px;
+}
+.hero .btn-primary{
+  background:var(--accent);
+  color:#fff;
+  padding:16px 36px;
+  border-radius:50px;
+  font-weight:700;
+  font-size:1rem;
+  border:none;
+  cursor:pointer;
+  box-shadow:0 8px 28px rgba(223,113,72,0.50);
+  transition:var(--transition);
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.hero .btn-primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 36px rgba(223,113,72,0.60);
+}
+.hero .btn-outline{
+  background:rgba(255,255,255,0.10);
+  color:#fff;
+  padding:16px 36px;
+  border-radius:50px;
+  font-weight:700;
+  font-size:1rem;
+  border:1.5px solid rgba(255,255,255,0.38);
+  cursor:pointer;
+  backdrop-filter:blur(12px);
+  transition:var(--transition);
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.hero .btn-outline:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+  background:rgba(223,113,72,0.12);
+  transform:translateY(-3px);
+}
+
+/* ══ TRACKER WIDGET ══════════════════════════════════════════════════════ */
+.tracker-widget{
+  background:rgba(0,0,0,0.42);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,0.16);
+  border-radius:var(--radius);
+  padding:28px 32px;
+  box-shadow:0 24px 64px rgba(0,0,0,0.40);
+  max-width:640px;
+}
+.tracker-widget h3{
+  font-size:1rem;
+  font-weight:700;
+  margin-bottom:16px;
+  color:#fff;
+  letter-spacing:.01em;
+}
+.tracker-form{display:flex;gap:12px}
+.tracker-input{
+  flex:1;
+  padding:14px 20px;
+  border-radius:50px;
+  border:1.5px solid rgba(255,255,255,0.22);
+  background:rgba(255,255,255,0.10);
+  font-size:.95rem;
+  color:#fff;
+  outline:none;
+  transition:var(--transition);
+  font-family:var(--font);
+  min-width:0;
+}
+.tracker-input::placeholder{color:rgba(255,255,255,0.45)}
+.tracker-input:focus{
+  border-color:var(--accent);
+  background:rgba(255,255,255,0.15);
+  box-shadow:0 0 0 3px rgba(223,113,72,0.22);
+}
+.hero-visual{display:none !important}
+
+/* ══ STATS BAR ═══════════════════════════════════════════════════════════ */
+.stats-bar{background:var(--navy);color:#fff;position:relative;z-index:2;padding:48px 32px}
+.stats-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat-item{padding:20px;opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.stat-item.revealed{opacity:1;transform:translateY(0)}
+.stat-number{font-size:2.8rem;font-weight:900;color:var(--accent);display:block}
+.stat-label{font-size:.85rem;opacity:.7;margin-top:6px}
+
+/* ══ SECTIONS ════════════════════════════════════════════════════════════ */
+section{position:relative;z-index:2}
+.section-container{max-width:1200px;margin:0 auto;padding:80px 32px}
+.section-header{text-align:center;margin-bottom:56px}
+.section-tag{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;color:var(--navy);line-height:1.2;margin-bottom:14px}
+.section-sub{font-size:1rem;color:var(--slate);max-width:560px;margin:0 auto;line-height:1.7}
+
+/* ══ SERVICE CARDS ════════════════════════════════════════════════════════ */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.service-card{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);opacity:0;transform:translateY(30px);position:relative;--mx:50%;--my:50%}
+.service-card.revealed{opacity:1;transform:translateY(0)}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.service-card.glowing::before{content:'';position:absolute;inset:0;border-radius:var(--radius);background:radial-gradient(circle at var(--mx) var(--my),rgba(223,113,72,.18),transparent 60%);pointer-events:none;z-index:0}
+.card-image-wrap{width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;display:block;background:linear-gradient(135deg,var(--bg2) 0%,rgba(95,113,124,.25) 100%);border-bottom:1px solid var(--glass-border)}
+.card-image-wrap::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.08) 50%,transparent 100%);background-size:200% 100%;animation:img-shimmer 1.8s infinite;pointer-events:none;z-index:0}
+@keyframes img-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.card-image-wrap img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s cubic-bezier(0.4,0,0.2,1),opacity .4s ease;opacity:1;position:relative;z-index:1}
+.card-image-wrap img.hidden{opacity:0;position:absolute}
+.service-card:hover .card-image-wrap img{transform:scale(1.07)}
+.card-image-wrap .card-img-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.5rem;opacity:.28;pointer-events:none;z-index:1;background:linear-gradient(160deg,rgba(31,42,68,.08) 0%,rgba(223,113,72,.06) 100%)}
+.service-card::after{content:'';position:absolute;top:0;left:0;right:0;height:200px;background:linear-gradient(180deg,rgba(223,113,72,.0) 0%,transparent 100%);border-radius:var(--radius) var(--radius) 0 0;pointer-events:none;opacity:0;transition:opacity .4s ease;z-index:2}
+.service-card:hover::after{opacity:1}
+.card-body{padding:24px;position:relative;z-index:1}
+.card-icon{font-size:1.6rem;margin-bottom:10px}
+.card-title{font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:8px}
+.card-text{font-size:.88rem;color:var(--slate);line-height:1.6;margin-bottom:18px}
+.card-btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;padding:10px 22px;border-radius:50px;font-weight:700;font-size:.85rem;text-decoration:none;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(223,113,72,.35);transition:var(--transition)}
+.card-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(223,113,72,.45)}
+
+/* ══ FEATURES STRIP ══════════════════════════════════════════════════════ */
+.features-strip{background:var(--bg2);padding:80px 32px;position:relative;z-index:2}
+.features-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.feature-item{text-align:center;padding:32px 24px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);box-shadow:var(--shadow);opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.feature-item.revealed{opacity:1;transform:translateY(0)}
+.feature-icon{font-size:2.5rem;margin-bottom:16px;display:block}
+.feature-title{font-size:1.1rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+.feature-text{font-size:.88rem;color:var(--slate);line-height:1.6}
+
+/* ══ PROCESS ══════════════════════════════════════════════════════════════ */
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.process-steps::before{content:'';position:absolute;top:32px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--accent),var(--gold));opacity:.3;z-index:0}
+.process-step{text-align:center;position:relative;z-index:1;opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.process-step.revealed{opacity:1;transform:translateY(0)}
+.step-num{width:64px;height:64px;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:900;margin:0 auto 16px;box-shadow:0 8px 24px rgba(223,113,72,.4)}
+.step-title{font-weight:800;color:var(--navy);margin-bottom:8px;font-size:.95rem}
+.step-desc{font-size:.83rem;color:var(--slate);line-height:1.5}
+
+/* ══ TESTIMONIALS ════════════════════════════════════════════════════════ */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.testimonial-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;position:relative;overflow:hidden}
+.testimonial-card::before{content:'❝';position:absolute;top:16px;right:20px;font-size:4rem;color:var(--accent);opacity:.08;font-family:Georgia,serif;line-height:1}
+.testimonial-card.revealed{opacity:1;transform:translateY(0)}
+.testimonial-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.stars{color:var(--gold);font-size:1rem;margin-bottom:14px;letter-spacing:2px}
+.testimonial-text{font-size:.92rem;color:var(--slate);line-height:1.75;margin-bottom:20px;font-style:italic}
+.testimonial-metric{display:inline-flex;align-items:center;gap:6px;background:rgba(74,111,86,.1);color:var(--green);padding:6px 14px;border-radius:50px;font-size:.78rem;font-weight:700;margin-bottom:20px;border:1px solid rgba(74,111,86,.2)}
+.testimonial-author{display:flex;align-items:center;gap:14px;border-top:1px solid var(--glass-border);padding-top:18px}
+.author-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;flex-shrink:0}
+.author-name{font-weight:700;font-size:.92rem;color:var(--navy)}
+.author-role{font-size:.78rem;color:var(--slate)}
+.author-company{font-size:.75rem;color:var(--accent);font-weight:600}
+.testimonials-featured{background:linear-gradient(135deg,var(--navy),#2d3f5f);border-radius:var(--radius);padding:40px;margin-bottom:32px;color:#fff;position:relative;overflow:hidden}
+.testimonials-featured::before{content:'❝';position:absolute;top:20px;right:32px;font-size:8rem;color:rgba(255,255,255,.06);font-family:Georgia,serif;line-height:1}
+.featured-quote{font-size:1.1rem;line-height:1.8;font-style:italic;color:rgba(255,255,255,.9);margin-bottom:24px;position:relative;z-index:1}
+.featured-author{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.featured-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem}
+.featured-metric-row{display:flex;gap:16px;margin-top:24px;flex-wrap:wrap;position:relative;z-index:1}
+.featured-metric{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 20px;text-align:center}
+.featured-metric-val{font-size:1.4rem;font-weight:900;color:var(--accent)}
+.featured-metric-lbl{font-size:.72rem;color:rgba(255,255,255,.6);margin-top:2px}
+
+/* ══ LOGO WALL ═══════════════════════════════════════════════════════════ */
+.logo-wall{display:flex;gap:0;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:48px;padding:40px 32px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);backdrop-filter:blur(16px)}
+.logo-wall-title{width:100%;text-align:center;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);opacity:.7;margin-bottom:28px}
+.logo-wall-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;width:100%}
+.client-logo-item{display:flex;align-items:center;justify-content:center;padding:14px 24px;background:rgba(255,255,255,.6);border:1px solid var(--glass-border);border-radius:14px;transition:var(--transition);min-width:110px;min-height:60px}
+[data-theme="dark"] .client-logo-item{background:rgba(255,255,255,.06)}
+.client-logo-item:hover{border-color:var(--accent);background:#fff;transform:translateY(-3px);box-shadow:0 8px 24px rgba(31,42,68,.12)}
+.client-logo-item img{width:auto;height:28px;max-width:100px;object-fit:contain;display:block;filter:grayscale(100%) opacity(0.55);transition:var(--transition)}
+.client-logo-item:hover img{filter:grayscale(0%) opacity(1)}
+.client-logo-item .logo-text-fallback{font-size:.78rem;font-weight:900;color:var(--slate);letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+
+/* ══ CTA ══════════════════════════════════════════════════════════════════ */
+.cta-section{background:linear-gradient(135deg,var(--navy) 0%,#2d3f5f 100%);padding:80px 32px;text-align:center;position:relative;z-index:2;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(223,113,72,.15),transparent 70%)}
+.cta-content{position:relative;z-index:1}
+.cta-section h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;color:#fff;margin-bottom:14px}
+.cta-section p{color:rgba(255,255,255,.7);margin-bottom:32px;font-size:1.05rem;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cta-btn-primary{background:var(--accent);color:#fff;padding:16px 36px;border-radius:50px;font-weight:700;font-size:1rem;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(223,113,72,0.50);transition:var(--transition);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:var(--font)}
+.cta-btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(223,113,72,0.60)}
+.cta-btn-ghost{background:transparent;color:#fff;padding:16px 36px;border-radius:50px;font-weight:700;font-size:1rem;border:1.5px solid rgba(255,255,255,0.38);cursor:pointer;backdrop-filter:blur(12px);transition:var(--transition);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:var(--font)}
+.cta-btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:rgba(223,113,72,0.12);transform:translateY(-3px)}
+
+/* ══ FOOTER ═══════════════════════════════════════════════════════════════ */
+.atl-footer{background:var(--navy);color:rgba(255,255,255,.8);position:relative;z-index:2}
+.footer-grid{max-width:1200px;margin:0 auto;padding:64px 32px 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand .footer-logo{font-size:1.8rem;font-weight:900;color:var(--accent);letter-spacing:-1px;margin-bottom:14px;display:block}
+.footer-brand .footer-logo span{color:#fff}
+.footer-brand p{font-size:.88rem;opacity:.7;line-height:1.7;max-width:280px}
+.footer-social{display:flex;gap:10px;margin-top:20px}
+.social-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:var(--transition);text-decoration:none;color:#fff}
+.social-btn:hover{background:var(--accent);transform:translateY(-2px)}
+.footer-col h4{color:#fff;font-weight:700;margin-bottom:16px;font-size:.95rem}
+.footer-col a{display:block;color:rgba(255,255,255,.65);text-decoration:none;font-size:.875rem;margin-bottom:10px;transition:var(--transition)}
+.footer-col a:hover{color:var(--accent);transform:translateX(4px);display:block}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:20px 32px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.82rem;opacity:.6}
+.footer-bottom a{color:inherit;text-decoration:none}
+.footer-bottom a:hover{color:var(--accent);opacity:1}
+
+/* ══ REVEAL ═══════════════════════════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+
+/* ══ QUOTE MODAL ══════════════════════════════════════════════════════════ */
+#quote-modal{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;background:rgba(15,20,40,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .35s cubic-bezier(0.4,0,0.2,1),visibility .35s}
+#quote-modal.active{opacity:1;visibility:visible}
+.quote-modal-inner{background:var(--glass);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);border:1px solid var(--glass-border);border-radius:24px;box-shadow:0 32px 80px rgba(31,42,68,.28);width:100%;max-width:880px;max-height:90vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;animation:modal-in .4s cubic-bezier(0.4,0,0.2,1)}
+@keyframes modal-in{from{opacity:0;transform:scale(.94) translateY(24px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.quote-modal-left{background:linear-gradient(145deg,var(--navy) 0%,#2d3f5f 100%);border-radius:24px 0 0 24px;padding:44px 36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.quote-modal-left::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(223,113,72,.2),transparent 60%);pointer-events:none}
+.qml-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(223,113,72,.2);border:1px solid rgba(223,113,72,.3);padding:7px 16px;border-radius:50px;font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:24px;width:fit-content}
+.qml-title{font-size:1.9rem;font-weight:900;color:#fff;line-height:1.15;margin-bottom:16px;position:relative;z-index:1}
+.qml-title span{color:var(--accent)}
+.qml-sub{font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:32px;position:relative;z-index:1}
+.qml-features{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.qml-feature{display:flex;align-items:center;gap:10px;font-size:.85rem;color:rgba(255,255,255,.8);font-weight:500}
+.qml-feature-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;flex-shrink:0}
+.qml-trust{display:flex;align-items:center;gap:10px;margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);position:relative;z-index:1}
+.qml-trust-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:#fff}
+.qml-trust-text{font-size:.78rem;color:rgba(255,255,255,.55);line-height:1.4}
+.quote-modal-right{padding:44px 40px;position:relative}
+.quote-close-btn{position:absolute;top:20px;right:20px;width:36px;height:36px;border:none;background:rgba(223,113,72,.1);border-radius:50%;cursor:pointer;font-size:1rem;color:var(--accent);display:flex;align-items:center;justify-content:center;transition:var(--transition);z-index:10}
+.quote-close-btn:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+.qmr-title{font-size:1.1rem;font-weight:900;color:var(--navy);margin-bottom:6px}
+.qmr-sub{font-size:.84rem;color:var(--slate);margin-bottom:28px;line-height:1.5}
+.quote-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.quote-form .form-row.full{grid-template-columns:1fr}
+.quote-form .form-group{display:flex;flex-direction:column;gap:6px}
+.quote-form label{font-size:.78rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.05em}
+.quote-form input,.quote-form select,.quote-form textarea{padding:12px 16px;border-radius:12px;border:1.5px solid var(--glass-border);background:rgba(255,255,255,.7);font-size:.9rem;color:var(--navy);outline:none;transition:var(--transition);font-family:var(--font);width:100%}
+[data-theme="dark"] .quote-form input,[data-theme="dark"] .quote-form select,[data-theme="dark"] .quote-form textarea{background:rgba(31,42,68,.6);color:var(--navy)}
+.quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(223,113,72,.12)}
+.quote-form textarea{resize:vertical;min-height:80px}
+.quote-form select{cursor:pointer}
+.btn-quote-submit{width:100%;background:var(--accent);color:#fff;padding:16px;border-radius:50px;font-weight:700;font-size:1rem;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(223,113,72,.4);transition:var(--transition);font-family:var(--font);margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-quote-submit:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(223,113,72,.5)}
+.quote-success{display:none;text-align:center;padding:40px 20px}
+.quote-success.visible{display:block}
+.quote-success-icon{font-size:3.5rem;margin-bottom:16px;animation:pop-in .5s cubic-bezier(0.4,0,0.2,1)}
+@keyframes pop-in{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.quote-success h3{font-size:1.3rem;font-weight:900;color:var(--navy);margin-bottom:10px}
+.quote-success p{font-size:.9rem;color:var(--slate);line-height:1.6}
+@media(max-width:700px){
+  #quote-modal{align-items:flex-end}
+  .quote-modal-inner{grid-template-columns:1fr;max-width:100%;border-radius:24px 24px 0 0;max-height:92vh;animation:sheet-in .4s cubic-bezier(0.4,0,0.2,1)}
+  @keyframes sheet-in{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
+  .quote-modal-left{border-radius:24px 24px 0 0;padding:28px 24px 20px}
+  .qml-title{font-size:1.4rem}
+  .qml-features{display:none}
+  .qml-trust{margin-top:16px;padding-top:16px}
+  .quote-modal-right{padding:24px 20px 32px}
+}
+
+/* ══ VERIFIER MODAL ═══════════════════════════════════════════════════════ */
+#verifier-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:var(--transition)}
+#verifier-modal.active{opacity:1;visibility:visible}
+.verifier-box{background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:40px 36px;max-width:440px;width:90%;box-shadow:var(--shadow-lg);text-align:center}
+.verifier-icon{font-size:3rem;margin-bottom:16px}
+.verifier-box h3{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+#verifier-message{font-size:.95rem;color:var(--slate);margin-bottom:28px;line-height:1.6}
+.verifier-actions{display:flex;gap:12px;justify-content:center}
+#verifier-confirm{background:var(--accent);color:#fff;border:none;padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(223,113,72,.4);transition:var(--transition);font-family:var(--font);font-size:.95rem}
+#verifier-confirm:hover{transform:translateY(-2px)}
+#verifier-cancel{background:var(--glass);color:var(--navy);border:1.5px solid var(--glass-border);padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;transition:var(--transition);font-family:var(--font);font-size:.95rem}
+#verifier-cancel:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ══ COOKIE BANNER ════════════════════════════════════════════════════════ */
+#cookie-banner{position:fixed;bottom:24px;left:24px;right:24px;max-width:560px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:24px 28px;box-shadow:var(--shadow-lg);z-index:8000;display:flex;align-items:center;justify-content:space-between;gap:16px;opacity:0;transform:translateY(20px);transition:var(--transition)}
+#cookie-banner.visible{opacity:1;transform:translateY(0)}
+#cookie-banner p{font-size:.88rem;color:var(--slate);flex:1;line-height:1.5}
+#cookie-banner a{color:var(--accent)}
+.cookie-btns{display:flex;gap:10px;flex-shrink:0}
+#cookie-accept{background:var(--green);color:#fff;border:none;padding:10px 20px;border-radius:50px;font-weight:700;font-size:.85rem;cursor:pointer;transition:var(--transition);font-family:var(--font)}
+#cookie-accept:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(74,111,86,.4)}
+#cookie-decline{background:none;border:1.5px solid var(--glass-border);color:var(--slate);padding:10px 18px;border-radius:50px;font-weight:600;font-size:.85rem;cursor:pointer;transition:var(--transition);font-family:var(--font)}
+
+/* ══ RESPONSIVE ═══════════════════════════════════════════════════════════ */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .burger-btn{display:flex}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-content{padding:140px 28px 70px}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .process-steps{grid-template-columns:1fr 1fr}
+  .process-steps::before{display:none}
+  .testimonials-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .hero{padding:0}
+  .hero-content{padding:120px 20px 60px}
+  .hero h1{font-size:3rem;letter-spacing:-1.5px}
+  .section-container{padding:60px 16px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .tracker-form{flex-direction:column}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn-primary,.hero-actions .btn-outline{text-align:center;justify-content:center}
+  .atl-navbar{padding:0 16px}
+  #cookie-banner{flex-direction:column;bottom:12px;left:12px;right:12px}
+  .cookie-btns{width:100%;flex-direction:column}
+  .features-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr}
+  .cards-grid{grid-template-columns:1fr}
+  .stat-number{font-size:2rem}
+  .cta-btns{flex-direction:column;align-items:center}
+  .logo-wall{padding:24px 16px}
+  .logo-wall-grid{gap:6px}
+  .client-logo-item{min-width:90px;padding:10px 14px}
+  .client-logo-item img{height:22px;max-width:80px}
+  .featured-metric-row{gap:10px}
+  .hero-service-tags{gap:7px}
+  .hero-service-tag{font-size:.75rem;padding:6px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ═════════════════════════════════════════════════════════════ -->
+<nav class="atl-navbar" role="navigation" aria-label="Main navigation">
+  <a href="index.html" class="atl-logo">ATL<span>.</span></a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="pages/services.html">Services</a>
+    <a href="pages/tracking.html">Track</a>
+    <a href="pages/about.html">About</a>
+    <a href="pages/press.html">Press</a>
+    <a href="pages/contact.html">Contact</a>
+    <button class="nav-cta" onclick="openQuotePanel()">🚀 Get a Quote</button>
+    <button class="nav-admin" onclick="goAdmin()">⚙️ Admin</button>
+  </div>
+  <button class="burger-btn" id="atl-burger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ DRAWER ═════════════════════════════════════════════════════════════ -->
+<div class="drawer-overlay" id="atl-drawer-overlay"></div>
+<aside class="atl-drawer" id="atl-drawer" aria-label="Mobile navigation">
+  <div class="drawer-header">
+    <span class="drawer-logo">ATL<span>.</span></span>
+    <button class="drawer-close" id="atl-drawer-close" aria-label="Close menu">✕</button>
+  </div>
+  <div class="drawer-theme-row">
+    <span>🌙 Dark Mode</span>
+    <label class="toggle-switch">
+      <input type="checkbox" id="theme-toggle-drawer"/>
+      <div class="toggle-track"></div>
+    </label>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" class="drawer-link"><span>🏠</span> Home</a>
+    <a href="pages/services.html" class="drawer-link"><span>✈️</span> Services</a>
+    <a href="pages/tracking.html" class="drawer-link"><span>📍</span> Track Shipment</a>
+    <a href="pages/about.html" class="drawer-link"><span>🏢</span> About Us</a>
+    <a href="pages/press.html" class="drawer-link"><span>📰</span> Press & News</a>
+    <a href="pages/contact.html" class="drawer-link"><span>📞</span> Contact</a>
+  </nav>
+  <div class="drawer-footer">
+    <button class="drawer-cta">🚀 Get a Free Quote</button>
+    <button class="drawer-admin">⚙️ Admin Control Center</button>
+  </div>
+</aside>
+
+<!-- ══ HERO ════════════════════════════════════════════════════════════════ -->
+<section class="hero" aria-label="Hero section">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">⚡ Lightning-Fast Delivery Worldwide</div>
+    <h1>
+      <span class="line-white">MOVE ANYTHING</span>
+      <span class="line-accent">ANYWHERE</span>
+      <span class="line-white">ANYTIME</span>
+    </h1>
+    <div class="hero-service-tags">
+      <span class="hero-service-tag">✈️ Air Freight</span>
+      <span class="hero-service-tag">🚢 Sea Freight</span>
+      <span class="hero-service-tag">🚛 Land Transport</span>
+      <span class="hero-service-tag">🏭 Warehousing</span>
+    </div>
+    <p>Premium logistics solutions for businesses and individuals. Real-time tracking, guaranteed delivery, world-class service across air, sea, land and warehousing.</p>
+    <div class="hero-actions">
+      <button onclick="openQuotePanel()" class="btn-primary">🚀 Start Shipping</button>
+      <a href="pages/tracking.html" class="btn-outline">🔍 Track Package</a>
+    </div>
+    <div class="tracker-widget">
+      <h3>📦 Quick Track</h3>
+      <form class="tracker-form" onsubmit="quickTrack(event)">
+        <input type="text" id="hero-track-input" class="tracker-input" placeholder="Enter tracking number e.g. ATL12345678"/>
+        <button type="submit" class="btn-primary" style="white-space:nowrap;padding:14px 24px">Track →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS BAR ══════════════════════════════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <span class="stat-number" data-count="180" data-suffix="+">0+</span>
+      <div class="stat-label">Countries Served</div>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number" data-count="2.4" data-suffix="M+">0M+</span>
+      <div class="stat-label">Packages Delivered Annually</div>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number" data-count="99.4" data-suffix="%">0%</span>
+      <div class="stat-label">On-Time Delivery Rate</div>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number" data-count="500" data-suffix="+">0+</span>
+      <div class="stat-label">Enterprise & Fortune 500 Clients</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SERVICES SECTION ══════════════════════════════════════════════════ -->
+<section>
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-tag">Our Services</div>
+      <h2 class="section-title">Logistics Solutions Built for<br/>Every Need</h2>
+      <p class="section-sub">From express parcels to heavy freight — ATL delivers with precision and care.</p>
+    </div>
+    <div class="cards-grid">
+
+      <div class="service-card glow-card">
+        <div class="card-image-wrap air-freight-bg">
+          <img class="svc img" src="https://i.postimg.cc/Kz75syPw/20260527-120816-passy.jpg" alt="Air Freight"/>
+        </div>
+        <div class="card-body">
+          <div class="card-icon">✈️</div>
+          <div class="card-title">Air Freight</div>
+          <div class="card-text">Priority air cargo services with real-time tracking across all major global hubs.</div>
+          <a href="pages/services.html" class="card-btn">Learn More →</a>
+        </div>
+      </div>
+
+      <div class="service-card glow-card">
+        <div class="card-image-wrap ocean-freight-bg">
+          <img class="svc img" src="https://i.postimg.cc/3wF1LbVK/venti-views-FPKn-AO-CF6M-unsplash.jpg" alt="Ocean Freight"/>
+        </div>
+        <div class="card-body">
+          <div class="card-icon">🚢</div>
+          <div class="card-title">Ocean Freight</div>
+          <div class="card-text">Full container and LCL sea shipping solutions optimized for cost and timing.</div>
+          <a href="pages/services.html" class="card-btn">Learn More →</a>
+        </div>
+      </div>
+
+      <div class="service-card glow-card">
+        <div class="card-image-wrap ground-bg">
+          <img class="svc img" src="https://i.postimg.cc/t4CS877n/ff7597fa9995c6428c876969c4e63e6e.jpg" alt="Ground Logistics"/>
+        </div>
+        <div class="card-body">
+          <div class="card-icon">🚛</div>
+          <div class="card-title">Ground Logistics</div>
+          <div class="card-text">Nationwide and cross-border road freight with dedicated fleet management.</div>
+          <a href="pages/services.html" class="card-btn">Learn More →</a>
+        </div>
+      </div>
+
+      <div class="service-card glow-card">
+        <div class="card-image-wrap warehousing-bg">
+          <img class="svc img" src="https://i.postimg.cc/W3PMLfSx/ac3e6cd7abce1719932aa53878ccab29.jpg" alt="Warehousing"/>
+        </div>
+        <div class="card-body">
+          <div class="card-icon">🏭</div>
+          <div class="card-title">Warehousing</div>
+          <div class="card-text">Climate-controlled, secure storage facilities with inventory management systems.</div>
+          <button class="card-btn" onclick="openQuotePanel()">Book Storage →</button>
+        </div>
+      </div>
+
+      <div class="service-card glow-card">
+        <div class="card-image-wrap customs-bg">
+          <img class="svc img" src="https://i.postimg.cc/7Lyz04qs/715d7c971d200258b6b09904b1d24fa3.jpg" alt="Customs Brokerage"/>
+        </div>
+        <div class="card-body">
+          <div class="card-icon">📋</div>
+          <div class="card-title">Customs Brokerage</div>
+          <div class="card-text">Expert customs clearance, compliance, and documentation handling worldwide.</div>
+          <a href="pages/customs.html" class="card-btn">Learn More →</a>
+        </div>
+      </div>
+
+      <div class="service-card glow-card">
+        <div class="card-image-wrap courier-bg">
+          <img class="svc img" src="https://i.postimg.cc/brz4mgtC/20260527-122018-passy.jpg" alt="Express Courier"/>
+        </div>
+        <div class="card-body">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Express Courier</div>
+          <div class="card-text">Same-day and next-day guaranteed delivery for urgent, time-critical shipments.</div>
+          <a href="pages/services.html" class="card-btn">Learn More →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES STRIP ════════════════════════════════════════════════════ -->
+<div class="features-strip">
+  <div class="features-grid">
+    <div class="feature-item">
+      <span class="feature-icon">🛰️</span>
+      <div class="feature-title">Real-Time GPS Tracking</div>
+      <div class="feature-text">Live shipment visibility at every milestone with push notifications and ETA predictions.</div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🔒</span>
+      <div class="feature-title">Secure & Insured</div>
+      <div class="feature-text">Every shipment is fully insured with tamper-evident packaging and biometric facility access.</div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🤖</span>
+      <div class="feature-title">AI Route Optimization</div>
+      <div class="feature-text">ML models continuously optimize transit routes — reducing average transit times by 23%.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HOW IT WORKS ══════════════════════════════════════════════════════ -->
+<section>
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">Shipping in 4 Simple Steps</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <div class="step-title">Get a Quote</div>
+        <div class="step-desc">Submit your shipment details and receive instant intelligent pricing.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <div class="step-title">Book & Schedule</div>
+        <div class="step-desc">Confirm your booking and schedule a convenient pickup time.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <div class="step-title">We Handle It</div>
+        <div class="step-desc">ATL manages transit, customs, and every logistical detail end-to-end.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <div class="step-title">Delivered & Confirmed</div>
+        <div class="step-desc">Real-time proof of delivery with photos, GPS stamp, and signature.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ═══════════════════════════════════════════════════════ -->
+<section style="background:var(--bg2);position:relative;z-index:2">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-tag">Client Stories</div>
+      <h2 class="section-title">Trusted by Global Leaders</h2>
+      <p class="section-sub">From Fortune 500 enterprises to the world's most demanding luxury brands — ATL delivers results that transform supply chains.</p>
+    </div>
+    <div class="testimonials-featured reveal">
+      <div class="featured-quote">"Switching to ATL was the single best operational decision we made in 2024. Their AI-powered routing and proactive customs team eliminated the 72-hour delays we were routinely experiencing at Asian ports. We went from an 81% on-time rate to 98.6% within a single quarter — a transformation that directly added $4.2M to our bottom line through reduced penalty clauses and faster inventory turns."</div>
+      <div class="featured-author">
+        <div class="featured-avatar">ST</div>
+        <div>
+          <div style="font-weight:800;color:#fff;font-size:1rem">Scott Temple</div>
+          <div style="color:rgba(255,255,255,.7);font-size:.85rem">Chief Supply Chain Officer, FedEx</div>
+          <div style="color:var(--gold);font-size:.78rem;margin-top:2px">★★★★★ &nbsp; FedEx Supply Chain 50 Member</div>
+        </div>
+      </div>
+      <div class="featured-metric-row">
+        <div class="featured-metric"><div class="featured-metric-val">+40%</div><div class="featured-metric-lbl">On-Time Improvement</div></div>
+        <div class="featured-metric"><div class="featured-metric-val">$4.2M</div><div class="featured-metric-lbl">Annual Savings</div></div>
+        <div class="featured-metric"><div class="featured-metric-val">98.6%</div><div class="featured-metric-lbl">Current Delivery Rate</div></div>
+        <div class="featured-metric"><div class="featured-metric-val">3 yrs</div><div class="featured-metric-lbl">Partnership Duration</div></div>
+      </div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-metric">↑ 40% On-Time Improvement, Q1 2025</div>
+        <p class="testimonial-text">"ATL completely transformed our supply chain operations. From the first consultation to our first live shipment, the team demonstrated a level of professionalism and technical depth we simply hadn't seen from other logistics providers. On-time deliveries improved by 40% within the first quarter — directly attributable to their ML routing engine."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SC</div>
+          <div>
+            <div class="author-name">Stephanie Collett</div>
+            <div class="author-role">VP Supply Chain</div>
+            <div class="author-company">AMAZON</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-metric">$280K Duty Savings in Year One</div>
+        <p class="testimonial-text">"The ATL customs brokerage team is exceptional. They identified HS classification errors our previous broker had been making for years and immediately corrected them, saving us over $280,000 in unnecessary duties in our first year alone. Their AEO facilitation also cut our clearance times at Rotterdam from 4 days to under 6 hours."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SA</div>
+          <div>
+            <div class="author-name">Sam Walton</div>
+            <div class="author-role">CEO & Founder</div>
+            <div class="author-company">WALMART</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-metric">Zero Critical Delays — 18 Consecutive Months</div>
+        <p class="testimonial-text">"We ship precision manufacturing components under strict just-in-time contracts. A single delayed shipment costs us production line shutdowns worth hundreds of thousands. ATL has maintained a perfect record — zero critical delays across 18 consecutive months and 2,400+ shipments. Their proactive communication culture is genuinely world-class."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RE</div>
+          <div>
+            <div class="author-name">Rachel Ecklin</div>
+            <div class="author-role">Director of Operations</div>
+            <div class="author-company">TARGET</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-metric">Scaled from 5 to 38 Countries in 90 Days</div>
+        <p class="testimonial-text">"When we decided to expand our e-commerce brand internationally, ATL built our entire cross-border logistics infrastructure in under 90 days. We launched into 38 countries simultaneously — something our previous 3PL said would take over a year. The API integration with our Shopify stack was seamless and the tracking experience our customers see is beautiful."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JB</div>
+          <div>
+            <div class="author-name">Jim Barber</div>
+            <div class="author-role">COO</div>
+            <div class="author-company">UPS</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-metric">Cold Chain Integrity — 99.9% Temp Compliance</div>
+        <p class="testimonial-text">"ATL manages our pharmaceutical cold chain across 22 countries. The stakes couldn't be higher — temperature excursions mean product write-offs and regulatory consequences. Their monitoring systems, contingency protocols, and GDP-certified handling have delivered 99.9% temperature compliance across every single consignment in two years of partnership."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">GS</div>
+          <div>
+            <div class="author-name">Greg Smith</div>
+            <div class="author-role">Head of Global Distribution</div>
+            <div class="author-company">WALGREENS</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-metric">$1M in Imports Cleared</div>
+        <p class="testimonial-text">"As the world's largest pure-play contract logistics provider, GXO demands absolute precision and zero downtime. Partnering with ATL Logistics has redefined our high-velocity freight management. Their state-of-the-art secure infrastructure, real-time end-to-end tracking transparency, and exceptional operational execution have made them an indispensable premium tier-1 partner in our global supply chain network."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MJ</div>
+          <div>
+            <div class="author-name">Michael Jacobs</div>
+            <div class="author-role">Vice President of Global Supply Chain Operations</div>
+            <div class="author-company">GXO LOGISTICS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="logo-wall reveal">
+      <div class="logo-wall-title">Trusted by the world's most demanding enterprises</div>
+      <div class="logo-wall-grid">
+        <div class="client-logo-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Walmart_Spark.svg/200px-Walmart_Spark.svg.png" alt="Walmart" title="Walmart" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <span class="logo-text-fallback" style="display:none">Walmart</span>
+        </div>
+        <div class="client-logo-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Target_Corporation_logo_%28vector%29.svg/200px-Target_Corporation_logo_%28vector%29.svg.png" alt="Target Corporation" title="Target Corporation" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <span class="logo-text-fallback" style="display:none">Target</span>
+        </div>
+        <div class="client-logo-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/GXO_Logistics_logo.svg/200px-GXO_Logistics_logo.svg.png" alt="GXO Logistics" title="GXO Logistics" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <span class="logo-text-fallback" style="display:none">GXO</span>
+        </div>
+        <div class="client-logo-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/UPS_Logo_Shield_2017.svg/160px-UPS_Logo_Shield_2017.svg.png" alt="UPS" title="UPS" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <span class="logo-text-fallback" style="display:none">UPS</span>
+        </div>
+        <div class="client-logo-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Tesla_Motors.svg/200px-Tesla_Motors.svg.png" alt="Tesla" title="Tesla" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <span class="logo-text-fallback" style="display:none">Tesla</span>
+        </div>
+        <div class="client-logo-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Mansory_logo.svg/200px-Mansory_logo.svg.png" alt="Mansory" title="Mansory" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <span class="logo-text-fallback" style="display:none">MANSORY</span>
+        </div>
+        <div class="client-logo-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/FedEx_Corporation_-_2016_Logo.svg/200px-FedEx_Corporation_-_2016_Logo.svg.png" alt="FedEx" title="FedEx Corporation" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <span class="logo-text-fallback" style="display:none">FedEx</span>
+        </div>
+        <div class="client-logo-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/200px-Amazon_logo.svg.png" alt="Amazon" title="Amazon" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <span class="logo-text-fallback" style="display:none">Amazon</span>
+        </div>
+        <div class="client-logo-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/DHL_Logo.svg/200px-DHL_Logo.svg.png" alt="DHL" title="DHL" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <span class="logo-text-fallback" style="display:none">DHL</span>
+        </div>
+        <div class="client-logo-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/160px-Apple_logo_black.svg.png" alt="Apple Inc." title="Apple Inc." onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <span class="logo-text-fallback" style="display:none">Apple</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA SECTION ════════════════════════════════════════════════════════ -->
+<div class="cta-section">
+  <div class="cta-content reveal">
+    <h2>Ready to Ship Smarter?</h2>
+    <p>Join the world's leading enterprises who trust ATL for their most critical deliveries worldwide.</p>
+    <div class="cta-btns">
+      <button onclick="openQuotePanel()" class="cta-btn-primary">🚀 Get a Free Quote</button>
+      <a href="pages/tracking.html" class="cta-btn-ghost">📍 Track a Shipment</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════════════════ -->
+<footer class="atl-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">ATL<span>.</span></span>
+      <p>Premium global logistics solutions built on precision, technology, and trust. Delivering excellence across 180+ countries since 2008.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">𝕏</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">f</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="pages/about.html">About ATL</a>
+      <a href="pages/careers.html">Careers</a>
+      <a href="pages/press.html">Press & News</a>
+      <a href="pages/sustainability.html">Sustainability</a>
+      <a href="pages/partners.html">Partner Network</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="pages/services.html">Air Freight</a>
+      <a href="pages/services.html">Ocean Freight</a>
+      <a href="pages/services.html">Ground Logistics</a>
+      <a href="pages/warehousing.html">Warehousing</a>
+      <a href="pages/customs.html">Customs Brokerage</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="pages/tracking.html">Track Shipment</a>
+      <a href="pages/claim.html">File a Claim</a>
+      <a href="pages/contact.html">Contact Us</a>
+      <a href="pages/devapi.html">Developer API</a>
+      <a href="pages/admin/login.html" onclick="event.preventDefault(); goAdmin();">Admin Console</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ATL Logistics. All rights reserved.</span>
+    <span>
+      <a href="pages/privacy.html">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="pages/terms.html">Terms of Service</a>
+    </span>
+  </div>
+</footer>
+
+<!-- ══ QUOTE MODAL ════════════════════════════════════════════════════════ -->
+<div id="quote-modal" role="dialog" aria-modal="true" aria-label="Get a Quote">
+  <div class="quote-modal-inner">
+    <div class="quote-modal-left">
+      <div>
+        <div class="qml-tag">🚀 Instant Quote</div>
+        <h2 class="qml-title">Ship Smarter<br/>with <span>ATL</span>.</h2>
+        <p class="qml-sub">Tell us about your shipment and our logistics experts will respond within 2 hours with a competitive, all-inclusive quote.</p>
+        <div class="qml-features">
+          <div class="qml-feature"><div class="qml-feature-dot"></div>No hidden fees — transparent pricing</div>
+          <div class="qml-feature"><div class="qml-feature-dot"></div>Air, Sea, and Ground options</div>
+          <div class="qml-feature"><div class="qml-feature-dot"></div>Door-to-door customs included</div>
+          <div class="qml-feature"><div class="qml-feature-dot"></div>Live tracking from day one</div>
+          <div class="qml-feature"><div class="qml-feature-dot"></div>180+ countries covered</div>
+        </div>
+      </div>
+      <div class="qml-trust">
+        <div class="qml-trust-avatar">✅</div>
+        <div class="qml-trust-text">Trusted by 500+ Fortune 500 & enterprise clients<br/>across 180+ countries</div>
+      </div>
+    </div>
+    <div class="quote-modal-right">
+      <button class="quote-close-btn" onclick="closeQuoteModal()" aria-label="Close">✕</button>
+      <div id="quote-form-wrap">
+        <div class="qmr-title">Request a Quote</div>
+        <div class="qmr-sub">Fill in your details below — we respond within 2 business hours.</div>
+        <form class="quote-form" id="quote-form" onsubmit="submitQuote(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" name="name" id="q-name" placeholder="Jane Smith" required/>
+            </div>
+            <div class="form-group">
+              <label>Company</label>
+              <input type="text" name="company" id="q-company" placeholder="Acme Corp"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" name="email" id="q-email" placeholder="jane@company.com" required/>
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" name="phone" id="q-phone" placeholder="+1 555 000 0000"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Origin *</label>
+              <input type="text" name="origin" id="q-origin" placeholder="City, Country" required/>
+            </div>
+            <div class="form-group">
+              <label>Destination *</label>
+              <input type="text" name="destination" id="q-destination" placeholder="City, Country" required/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Shipping Mode</label>
+              <select name="mode" id="q-mode">
+                <option value="">Select mode...</option>
+                <option value="air">✈️ Air Freight</option>
+                <option value="sea">🚢 Ocean Freight</option>
+                <option value="ground">🚛 Ground Logistics</option>
+                <option value="express">⚡ Express Courier</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Estimated Weight</label>
+              <input type="text" name="weight" id="q-weight" placeholder="e.g. 500 kg"/>
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label>Additional Notes</label>
+              <textarea name="notes" id="q-notes" placeholder="Special handling, hazardous materials, temperature control, customs requirements..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-quote-submit">🚀 Submit Quote Request</button>
+        </form>
+      </div>
+      <div class="quote-success" id="quote-success">
+        <div class="quote-success-icon">🎉</div>
+        <h3>Quote Request Sent!</h3>
+        <p>Thank you! Our logistics team will review your requirements and respond to your email within 2 business hours with a full, transparent quote.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VERIFIER MODAL ════════════════════════════════════════════════════ -->
+<div id="verifier-modal" role="dialog" aria-modal="true">
+  <div class="verifier-box">
+    <div class="verifier-icon">🛡️</div>
+    <h3>Confirm Action</h3>
+    <p id="verifier-message">Are you sure you want to proceed?</p>
+    <div class="verifier-actions">
+      <button id="verifier-confirm">✅ Confirm</button>
+      <button id="verifier-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COOKIE BANNER ══════════════════════════════════════════════════════ -->
+<div id="cookie-banner" role="alert">
+  <p>🍪 ATL uses cookies to enhance your experience. See our <a href="pages/privacy.html">Privacy Policy</a>.</p>
+  <div class="cookie-btns">
+    <button id="cookie-accept">Accept</button>
+    <button id="cookie-decline">Decline</button>
+  </div>
+</div>
+
+<!-- ══ SCRIPTS ════════════════════════════════════════════════════════════ -->
+<script src="js/navbar.js"></script>
+<script src="js/router.js"></script>
+<script src="js/verifier.js"></script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBv-tk7ibRb89ItxvhYkESsG28xGjmULu4",
+  authDomain: "atl-logistics2.firebaseapp.com",
+  projectId: "atl-logistics2",
+  storageBucket: "atl-logistics2.firebasestorage.app",
+  messagingSenderId: "653673408819",
+  appId: "1:653673408819:web:9495ef9da88efa5b117646",
+  measurementId: "G-XZSCJ4W6LS"
+};
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+/* ── Quick Track (Firestore) ── */
+async function quickTrack(e) {
+  e.preventDefault();
+  const val = document.getElementById('hero-track-input')?.value?.trim();
+  if (!val) return;
+  window.location.href = 'pages/tracking.html?id=' + encodeURIComponent(val.toUpperCase());
+}
+window.quickTrack = quickTrack;
+
+/* ── Quote Panel ── */
+function openQuotePanel() {
+  const m = document.getElementById('quote-modal');
+  if (!m) return;
+  m.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('quote-form-wrap').style.display = '';
+  document.getElementById('quote-success').classList.remove('visible');
+}
+function closeQuoteModal() {
+  const m = document.getElementById('quote-modal');
+  if (!m) return;
+  m.classList.remove('active');
+  document.body.style.overflow = '';
+}
+window.openQuotePanel = openQuotePanel;
+window.closeQuoteModal = closeQuoteModal;
+
+document.getElementById('quote-modal')?.addEventListener('click', function(e) {
+  if (e.target === this) closeQuoteModal();
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeQuoteModal();
+});
+
+/* ── Quote Form Submit ── */
+function submitQuote(e) {
+  e.preventDefault();
+  const lead = {
+    name:        document.getElementById('q-name').value,
+    company:     document.getElementById('q-company').value,
+    email:       document.getElementById('q-email').value,
+    phone:       document.getElementById('q-phone').value,
+    origin:      document.getElementById('q-origin').value,
+    destination: document.getElementById('q-destination').value,
+    mode:        document.getElementById('q-mode').value,
+    weight:      document.getElementById('q-weight').value,
+    notes:       document.getElementById('q-notes').value,
+    service:     document.getElementById('q-mode').value || 'General',
+    timestamp:   new Date().toISOString(),
+    id:          'LEAD-' + Date.now()
+  };
+  try {
+    const leads = JSON.parse(localStorage.getItem('atl_leads') || '[]');
+    leads.unshift(lead);
+    localStorage.setItem('atl_leads', JSON.stringify(leads));
+  } catch(err) { console.warn('Could not save lead:', err); }
+  document.getElementById('quote-form-wrap').style.display = 'none';
+  document.getElementById('quote-success').classList.add('visible');
+  setTimeout(closeQuoteModal, 3500);
+}
+window.submitQuote = submitQuote;
+
+/* ── Cookie Banner ── */
+(function() {
+  const banner  = document.getElementById('cookie-banner');
+  const consent = document.cookie.split(';').find(c => c.trim().startsWith('atl_cookie_consent='));
+  if (!consent) setTimeout(() => banner?.classList.add('visible'), 1200);
+  document.getElementById('cookie-accept')?.addEventListener('click', () => {
+    const d = new Date(); d.setFullYear(d.getFullYear() + 1);
+    document.cookie = 'atl_cookie_consent=true; expires=' + d.toUTCString() + '; path=/; SameSite=Strict';
+    banner.classList.remove('visible');
+  });
+  document.getElementById('cookie-decline')?.addEventListener('click', () => banner.classList.remove('visible'));
+})();
+
+/* ── Reveal on scroll ── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('revealed');
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .stat-item, .service-card, .feature-item, .process-step, .testimonial-card').forEach(el => revealObserver.observe(el));
+
+/* ── Count-up animation ── */
+document.querySelectorAll('.stat-number[data-count]').forEach(el => {
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1800;
+      const start = performance.now();
+      const isDecimal = target % 1 !== 0;
+      function update(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const val = target * ease;
+        el.textContent = (isDecimal ? val.toFixed(1) : Math.floor(val)) + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+      observer.disconnect();
+    }
+  }, { threshold: 0.5 });
+  observer.observe(el);
+});
+
+/* ── Service card glow effect ── */
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + '%';
+    const y = ((e.clientY - rect.top)  / rect.height * 100).toFixed(1) + '%';
+    card.style.setProperty('--mx', x);
+    card.style.setProperty('--my', y);
+    card.classList.add('glowing');
+  });
+  card.addEventListener('mouseleave', () => card.classList.remove('glowing'));
+});
+</script>
+</body>
+</html>

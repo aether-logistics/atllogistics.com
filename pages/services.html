@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Services — ATL Logistics</title>
+<style>
+:root{--bg:#FAF9F6;--bg2:#F5F0EA;--accent:#DF7148;--navy:#1F2A44;--slate:#5F717C;--green:#4A6F56;--gold:#C7A06F;--glass:rgba(255,255,255,0.65);--glass-border:rgba(255,255,255,0.4);--shadow:0 8px 40px rgba(31,42,68,0.13);--shadow-lg:0 20px 60px rgba(31,42,68,0.18);--radius:20px;--radius-sm:12px;--font:'Segoe UI',system-ui,sans-serif;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+[data-theme="dark"]{--bg:#111827;--bg2:#1a2438;--glass:rgba(31,42,68,0.75);--glass-border:rgba(255,255,255,0.1);--navy:#E8EDF5;--slate:#9DB0BA;--shadow:0 8px 40px rgba(0,0,0,0.4)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;max-width:100vw}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(31,42,68,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.atl-navbar{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:68px;background:var(--glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+.atl-logo{font-size:1.6rem;font-weight:900;color:var(--accent);letter-spacing:-1px;text-decoration:none}
+.atl-logo span{color:var(--navy)}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{color:var(--navy);text-decoration:none;font-weight:500;font-size:.88rem;padding:8px 12px;border-radius:8px;transition:var(--transition);white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{background:rgba(223,113,72,.1);color:var(--accent)}
+.nav-cta{background:var(--accent)!important;color:#fff!important;padding:10px 18px!important;border-radius:50px!important;font-weight:700!important;border:none!important;cursor:pointer;font-family:var(--font)!important;font-size:.88rem!important}
+.nav-admin{background:var(--navy)!important;color:#fff!important;padding:10px 18px!important;border-radius:50px!important;font-weight:700!important;border:none!important;cursor:pointer;font-family:var(--font)!important;font-size:.88rem!important}
+.burger-btn{display:none;background:none;border:none;cursor:pointer;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;flex-direction:column;gap:5px}
+.burger-btn span{display:block;width:22px;height:2.5px;background:var(--navy);border-radius:2px}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:950;opacity:0;visibility:hidden;transition:var(--transition)}
+.drawer-overlay.visible{opacity:1;visibility:visible}
+.atl-drawer{position:fixed;top:0;right:-320px;width:300px;height:100dvh;background:var(--glass);backdrop-filter:blur(24px);border-left:1px solid var(--glass-border);z-index:960;transition:right .35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;overflow-y:auto}
+.atl-drawer.open{right:0}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--glass-border)}
+.drawer-logo{font-size:1.4rem;font-weight:900;color:var(--accent)}
+.drawer-logo span{color:var(--navy)}
+.drawer-close{width:36px;height:36px;border:none;background:rgba(223,113,72,.1);border-radius:50%;cursor:pointer;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:var(--transition)}
+.drawer-close:hover{background:var(--accent);color:#fff}
+.drawer-theme-row{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--glass-border);font-weight:600;font-size:.9rem;color:var(--navy)}
+.toggle-switch{position:relative;width:44px;height:24px}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:var(--slate);border-radius:50px;cursor:pointer;transition:var(--transition)}
+.toggle-track::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:var(--transition)}
+.toggle-switch input:checked+.toggle-track{background:var(--accent)}
+.toggle-switch input:checked+.toggle-track::after{transform:translateX(20px)}
+.drawer-nav{flex:1;padding:8px 0}
+.drawer-nav a{display:flex;align-items:center;gap:12px;padding:15px 24px;font-weight:500;font-size:.95rem;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--glass-border);transition:var(--transition)}
+.drawer-nav a:hover{background:rgba(223,113,72,.08);color:var(--accent);padding-left:30px}
+.drawer-footer{padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.drawer-cta{display:block;width:100%;padding:14px;background:var(--green);color:#fff;text-align:center;border-radius:50px;font-weight:700;font-size:.95rem;text-decoration:none;border:none;cursor:pointer;font-family:var(--font)}
+.drawer-admin{display:block;width:100%;padding:12px;background:var(--navy);color:#fff;text-align:center;border-radius:50px;font-weight:700;font-size:.9rem;text-decoration:none;border:none;cursor:pointer;font-family:var(--font)}
+/* PAGE HERO */
+.page-hero{padding:120px 32px 60px;background:linear-gradient(135deg,var(--bg),var(--bg2));position:relative;z-index:2;text-align:center}
+.page-hero-tag{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:16px}
+.page-hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:var(--navy);margin-bottom:14px}
+.page-hero h1 span{color:var(--accent)}
+.page-hero p{font-size:1rem;color:var(--slate);max-width:540px;margin:0 auto;line-height:1.7}
+section{position:relative;z-index:2}
+.section-container{max-width:1200px;margin:0 auto;padding:70px 32px}
+.section-header{text-align:center;margin-bottom:48px}
+.section-tag{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:var(--navy);line-height:1.2;margin-bottom:12px}
+.section-sub{font-size:.95rem;color:var(--slate);max-width:520px;margin:0 auto;line-height:1.7}
+/* CARDS GRID — MOBILE STACK */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.service-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);opacity:0;transform:translateY(30px);position:relative;--mx:50%;--my:50%}
+.service-card.revealed{opacity:1;transform:translateY(0)}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.service-card.glowing::before{content:'';position:absolute;inset:0;border-radius:var(--radius);background:radial-gradient(circle at var(--mx) var(--my),rgba(223,113,72,.18),transparent 60%);pointer-events:none;z-index:0}
+.card-image-wrap{width:100%;height:200px;overflow:hidden;background:linear-gradient(135deg,var(--bg2),rgba(95,113,124,.3));display:block;position:relative;border-radius:16px 16px 0 0}
+.card-image-wrap img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s cubic-bezier(0.4,0,0.2,1);border-radius:16px 16px 0 0}
+.service-card:hover .card-image-wrap img{transform:scale(1.07)}
+.card-image-placeholder{font-size:3.5rem;opacity:.35;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.card-body{padding:24px;position:relative;z-index:1}
+.card-icon{font-size:1.6rem;margin-bottom:10px}
+.card-title{font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:8px}
+.card-text{font-size:.88rem;color:var(--slate);line-height:1.6;margin-bottom:14px}
+.card-features{list-style:none;margin-bottom:18px}
+.card-features li{font-size:.83rem;color:var(--slate);padding:4px 0;display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.card-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:1px}
+.card-btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;padding:10px 22px;border-radius:50px;font-weight:700;font-size:.85rem;text-decoration:none;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(223,113,72,.35);transition:var(--transition);font-family:var(--font)}
+.card-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(223,113,72,.45)}
+/* COMPARISON TABLE */
+.comparison-section{background:var(--bg2);position:relative;z-index:2;padding:70px 32px}
+.table-wrap{max-width:960px;margin:0 auto;overflow-x:auto;border-radius:var(--radius);box-shadow:var(--shadow)}
+.compare-table{width:100%;border-collapse:collapse;background:var(--glass);backdrop-filter:blur(16px);min-width:600px}
+.compare-table th{background:var(--navy);color:#fff;padding:16px 20px;text-align:left;font-size:.9rem;font-weight:700}
+.compare-table th:first-child{border-radius:var(--radius) 0 0 0}
+.compare-table th:last-child{border-radius:0 var(--radius) 0 0}
+.compare-table td{padding:14px 20px;border-bottom:1px solid var(--glass-border);font-size:.88rem;color:var(--navy)}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table tr:hover td{background:rgba(223,113,72,.04)}
+.check{color:var(--green);font-weight:700}
+.cross{color:#c0392b;font-weight:700}
+/* FOOTER */
+.atl-footer{background:var(--navy);color:rgba(255,255,255,.8);position:relative;z-index:2}
+.footer-grid{max-width:1200px;margin:0 auto;padding:64px 32px 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand .footer-logo{font-size:1.8rem;font-weight:900;color:var(--accent);letter-spacing:-1px;margin-bottom:14px;display:block}
+.footer-brand .footer-logo span{color:#fff}
+.footer-brand p{font-size:.88rem;opacity:.7;line-height:1.7;max-width:280px}
+.footer-col h4{color:#fff;font-weight:700;margin-bottom:16px}
+.footer-col a{display:block;color:rgba(255,255,255,.65);text-decoration:none;font-size:.875rem;margin-bottom:10px;transition:var(--transition)}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:20px 32px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.82rem;opacity:.6}
+.footer-bottom a{color:inherit;text-decoration:none}
+#verifier-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:var(--transition)}
+#verifier-modal.active{opacity:1;visibility:visible}
+.verifier-box{background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:40px 36px;max-width:440px;width:90%;box-shadow:var(--shadow-lg);text-align:center}
+.verifier-icon{font-size:3rem;margin-bottom:16px}
+.verifier-box h3{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+#verifier-message{font-size:.95rem;color:var(--slate);margin-bottom:28px;line-height:1.6}
+.verifier-actions{display:flex;gap:12px;justify-content:center}
+#verifier-confirm{background:var(--accent);color:#fff;border:none;padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-family:var(--font);font-size:.95rem}
+#verifier-cancel{background:var(--glass);color:var(--navy);border:1.5px solid var(--glass-border);padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-family:var(--font);font-size:.95rem}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.nav-links{display:none}.burger-btn{display:flex}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){
+  .section-container{padding:50px 16px}
+  .page-hero{padding:100px 16px 50px}
+  .comparison-section{padding:50px 16px}
+  .footer-grid{grid-template-columns:1fr}
+  .cards-grid{grid-template-columns:1fr}
+  .card-image-wrap{height:180px}
+}
+</style>
+</head>
+<body>
+<nav class="atl-navbar">
+  <a href="../index.html" class="atl-logo">ATL<span>.</span></a>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="services.html" class="active">Services</a>
+    <a href="tracking.html">Track</a>
+    <a href="about.html">About</a>
+    <a href="press.html">Press</a>
+    <a href="contact.html">Contact</a>
+    <button class="nav-cta" onclick="openQuotePanel()">🚀 Get a Quote</button>
+    <button class="nav-admin" onclick="goAdmin()">⚙️ Admin</button>
+  </div>
+  <button class="burger-btn" id="atl-burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="drawer-overlay" id="atl-drawer-overlay"></div>
+<aside class="atl-drawer" id="atl-drawer">
+  <div class="drawer-header">
+    <span class="drawer-logo">ATL<span>.</span></span>
+    <button class="drawer-close" id="atl-drawer-close">✕</button>
+  </div>
+  <div class="drawer-theme-row">
+    <span>🌙 Dark Mode</span>
+    <label class="toggle-switch"><input type="checkbox" id="theme-toggle-drawer"/><div class="toggle-track"></div></label>
+  </div>
+  <nav class="drawer-nav">
+    <a href="../index.html" class="drawer-link"><span>🏠</span> Home</a>
+    <a href="services.html" class="drawer-link"><span>✈️</span> Services</a>
+    <a href="tracking.html" class="drawer-link"><span>📍</span> Track Shipment</a>
+    <a href="about.html" class="drawer-link"><span>🏢</span> About Us</a>
+    <a href="press.html" class="drawer-link"><span>📰</span> Press & News</a>
+    <a href="contact.html" class="drawer-link"><span>📞</span> Contact</a>
+  </nav>
+  <div class="drawer-footer">
+    <button class="drawer-cta" onclick="openQuotePanel()">🚀 Get a Free Quote</button>
+    <button class="drawer-admin" onclick="goAdmin()">⚙️ Admin Control Center</button>
+  </div>
+</aside>
+
+<div class="page-hero">
+  <div class="page-hero-tag">Our Services</div>
+  <h1>World-Class <span>Logistics</span> Solutions</h1>
+  <p>Every service engineered for reliability, speed, and complete transparency at every step of the journey.</p>
+</div>
+
+<section>
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-tag">All Services</div>
+      <h2 class="section-title">Comprehensive Shipping Portfolio</h2>
+      <p class="section-sub">Tailored solutions for businesses of every size, across every industry.</p>
+    </div>
+    <div class="cards-grid">
+
+      <!-- Air Freight -->
+      <div class="service-card glow-card">
+        <div class="card-image-wrap">
+          <img src="https://i.postimg.cc/Kz75syPw/20260527-120816-passy.jpg" alt="Air Freight" />
+        </div>
+        <div class="card-body">
+          <div class="card-icon">✈️</div>
+          <div class="card-title">Air Freight</div>
+          <div class="card-text">The fastest point-to-point delivery across 180+ countries with priority cargo handling and guaranteed departure slots.</div>
+          <ul class="card-features">
+            <li>Express & economy options with flexible SLAs</li>
+            <li>Charter flights for oversized or urgent cargo</li>
+            <li>Dangerous goods (IATA) certified handlers</li>
+            <li>Temperature-controlled ULD containers</li>
+            <li>Pre-clearance documentation filing</li>
+          </ul>
+          <button class="card-btn" onclick="openQuotePanel()">Get Air Quote →</button>
+        </div>
+      </div>
+
+      <!-- Ocean Freight -->
+      <div class="service-card glow-card">
+        <div class="card-image-wrap">
+          <img src="https://i.postimg.cc/3wF1LbVK/venti-views-FPKn-AO-CF6M-unsplash.jpg" alt="Ocean Freight" />
+        </div>
+        <div class="card-body">
+          <div class="card-icon">🚢</div>
+          <div class="card-title">Ocean Freight</div>
+          <div class="card-text">Cost-effective FCL and LCL sea solutions for bulk, standard, and project cargo across every major trade lane globally.</div>
+          <ul class="card-features">
+            <li>FCL & LCL with flexible loading</li>
+            <li>Port-to-door & door-to-door delivery</li>
+            <li>Refrigerated (reefer) container management</li>
+            <li>Project cargo & heavy lift specialists</li>
+            <li>Rolling cargo & RoRo services</li>
+          </ul>
+          <button class="card-btn" onclick="openQuotePanel()">Get Ocean Quote →</button>
+        </div>
+      </div>
+
+      <!-- Ground Logistics -->
+      <div class="service-card glow-card">
+        <div class="card-image-wrap">
+          <img src="https://i.postimg.cc/t4CS877n/ff7597fa9995c6428c876969c4e63e6e.jpg" alt="Ground Logistics" />
+        </div>
+        <div class="card-body">
+          <div class="card-icon">🚛</div>
+          <div class="card-title">Ground Logistics</div>
+          <div class="card-text">Nationwide and cross-border road freight with GPS-tracked dedicated fleets and real-time driver communication.</div>
+          <ul class="card-features">
+            <li>FTL & LTL with dynamic consolidation</li>
+            <li>Cross-dock transfer facilities</li>
+            <li>Residential last-mile delivery</li>
+            <li>White-glove furniture & art handling</li>
+            <li>Hazardous materials (ADR) transport</li>
+          </ul>
+          <button class="card-btn" onclick="openQuotePanel()">Get Ground Quote →</button>
+        </div>
+      </div>
+
+      <!-- Warehousing -->
+      <div class="service-card glow-card">
+        <div class="card-image-wrap">
+          <img src="https://i.postimg.cc/W3PMLfSx/ac3e6cd7abce1719932aa53878ccab29.jpg" alt="Warehousing & Fulfillment" />
+        </div>
+        <div class="card-body">
+          <div class="card-icon">🏭</div>
+          <div class="card-title">Warehousing & Fulfillment</div>
+          <div class="card-text">State-of-the-art storage with real-time inventory management, robotics-assisted fulfillment, and bonded storage options.</div>
+          <ul class="card-features">
+            <li>Ambient, chilled, and frozen zones</li>
+            <li>24/7 biometric security monitoring</li>
+            <li>Pick, pack & same-day fulfillment</li>
+            <li>Customs bonded & AEO-certified facilities</li>
+            <li>SAP-integrated WMS with live dashboards</li>
+          </ul>
+          <button class="card-btn" onclick="openWarehouseForm()">🏭 Book Storage →</button>
+        </div>
+      </div>
+
+      <!-- Customs Brokerage -->
+      <div class="service-card glow-card">
+        <div class="card-image-wrap">
+          <img src="https://i.postimg.cc/7Lyz04qs/715d7c971d200258b6b09904b1d24fa3.jpg" alt="Customs Brokerage" />
+        </div>
+        <div class="card-body">
+          <div class="card-icon">📋</div>
+          <div class="card-title">Customs Brokerage</div>
+          <div class="card-text">Expert compliance, documentation, and duty optimization across all trade lanes and commodity types worldwide.</div>
+          <ul class="card-features">
+            <li>Import & export electronic filing</li>
+            <li>Duty drawback & FTA optimization programs</li>
+            <li>Trade compliance audits & AEO facilitation</li>
+            <li>OFAC, EU & UN sanctions screening</li>
+            <li>HS code classification advisory</li>
+          </ul>
+          <a href="customs.html" class="card-btn">Learn More →</a>
+        </div>
+      </div>
+
+      <!-- Express Courier -->
+      <div class="service-card glow-card">
+        <div class="card-image-wrap">
+          <img src="https://i.postimg.cc/brz4mgtC/20260527-122018-passy.jpg" alt="Express Courier" />
+        </div>
+        <div class="card-body">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Express Courier</div>
+          <div class="card-text">Same-day and next-day guaranteed delivery for documents, high-value parcels, and time-critical commercial cargo.</div>
+          <ul class="card-features">
+            <li>Same-day pickup within 2 hours</li>
+            <li>Real-time GPS tracking per parcel</li>
+            <li>Digital signature & photo confirmation</li>
+            <li>Full-value insurance included</li>
+            <li>Dedicated courier assignment for VIP cargo</li>
+          </ul>
+          <button class="card-btn" onclick="openQuotePanel()">Get Express Quote →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<div class="comparison-section">
+  <div class="section-header reveal" style="text-align:center;margin-bottom:36px">
+    <div class="section-tag">Compare</div>
+    <h2 class="section-title">Service Comparison</h2>
+    <p class="section-sub">Choose the right service for your cargo profile and timeline.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>✈️ Air Freight</th>
+          <th>🚢 Ocean Freight</th>
+          <th>🚛 Ground</th>
+          <th>⚡ Express</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Transit Speed</strong></td><td>1–5 days</td><td>15–45 days</td><td>2–10 days</td><td>Same / Next Day</td></tr>
+        <tr><td><strong>Cost Index</strong></td><td>💰💰💰</td><td>💰</td><td>💰💰</td><td>💰💰💰💰</td></tr>
+        <tr><td><strong>Live GPS Tracking</strong></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td><strong>Temperature Control</strong></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="cross">✗</td></tr>
+        <tr><td><strong>Bulk Cargo (&gt;5,000 kg)</strong></td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td><td class="cross">✗</td></tr>
+        <tr><td><strong>Door-to-Door</strong></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td><strong>Insurance Included</strong></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td><strong>Customs Assistance</strong></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td><strong>Charter Available</strong></td><td class="check">✓</td><td class="check">✓</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+        <tr><td><strong>API Integration</strong></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<footer class="atl-footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-logo">ATL<span>.</span></span><p>Premium global logistics solutions built on precision, technology, and trust.</p></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About ATL</a><a href="careers.html">Careers</a><a href="press.html">Press</a><a href="sustainability.html">Sustainability</a><a href="partners.html">Partners</a></div>
+    <div class="footer-col"><h4>Services</h4><a href="services.html">Air Freight</a><a href="services.html">Ocean Freight</a><a href="warehousing.html">Warehousing</a><a href="customs.html">Customs</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="tracking.html">Track Shipment</a><a href="claim.html">File a Claim</a><a href="contact.html">Contact Us</a><a href="devapi.html">Developer API</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 ATL Logistics.</span><span><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></span></div>
+</footer>
+
+<div id="verifier-modal"><div class="verifier-box"><div class="verifier-icon">🛡️</div><h3>Confirm Action</h3><p id="verifier-message">Are you sure?</p><div class="verifier-actions"><button id="verifier-confirm">✅ Confirm</button><button id="verifier-cancel">Cancel</button></div></div></div>
+
+<script src="../js/navbar.js"></script>
+<script src="../js/router.js"></script>
+<script src="../js/verifier.js"></script>
+
+<script>
+/* Reveal on scroll */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('revealed');
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .service-card').forEach(el => revealObserver.observe(el));
+
+/* Service card glow effect */
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + '%';
+    const y = ((e.clientY - rect.top)  / rect.height * 100).toFixed(1) + '%';
+    card.style.setProperty('--mx', x);
+    card.style.setProperty('--my', y);
+    card.classList.add('glowing');
+  });
+  card.addEventListener('mouseleave', () => card.classList.remove('glowing'));
+});
+</script>
+</body>
+</html>

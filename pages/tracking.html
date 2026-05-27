@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Track Shipment — ATL Logistics</title>
+<style>
+:root{--bg:#FAF9F6;--bg2:#F5F0EA;--accent:#DF7148;--navy:#1F2A44;--slate:#5F717C;--green:#4A6F56;--gold:#C7A06F;--glass:rgba(255,255,255,0.65);--glass-border:rgba(255,255,255,0.4);--shadow:0 8px 40px rgba(31,42,68,0.13);--shadow-lg:0 20px 60px rgba(31,42,68,0.18);--radius:20px;--radius-sm:12px;--font:'Segoe UI',system-ui,sans-serif;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+[data-theme="dark"]{--bg:#111827;--bg2:#1a2438;--glass:rgba(31,42,68,0.75);--glass-border:rgba(255,255,255,0.1);--navy:#E8EDF5;--slate:#9DB0BA}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(31,42,68,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.atl-navbar{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:68px;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+.atl-logo{font-size:1.6rem;font-weight:900;color:var(--accent);letter-spacing:-1px;text-decoration:none}
+.atl-logo span{color:var(--navy)}
+.nav-links{display:flex;gap:8px;align-items:center}
+.nav-links a{color:var(--navy);text-decoration:none;font-weight:500;font-size:.9rem;padding:8px 14px;border-radius:8px;transition:var(--transition)}
+.nav-links a:hover,.nav-links a.active{background:rgba(223,113,72,.1);color:var(--accent)}
+.nav-cta{background:var(--accent)!important;color:#fff!important;padding:10px 20px!important;border-radius:50px!important;font-weight:700!important;border:none!important;cursor:pointer;font-family:var(--font)!important}
+.nav-admin{background:var(--navy)!important;color:#fff!important;padding:10px 18px!important;border-radius:50px!important;font-weight:700!important;border:none!important;text-decoration:none!important;display:inline-flex!important;align-items:center!important;font-size:.88rem!important}
+.burger-btn{display:none;background:none;border:none;cursor:pointer;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;flex-direction:column;gap:5px}
+.burger-btn span{display:block;width:22px;height:2.5px;background:var(--navy);border-radius:2px}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:950;opacity:0;visibility:hidden;transition:var(--transition)}
+.drawer-overlay.visible{opacity:1;visibility:visible}
+.atl-drawer{position:fixed;top:0;right:-320px;width:300px;height:100dvh;background:var(--glass);backdrop-filter:blur(24px);border-left:1px solid var(--glass-border);box-shadow:-8px 0 40px rgba(0,0,0,.15);z-index:960;transition:right .35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;overflow-y:auto}
+.atl-drawer.open{right:0}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--glass-border)}
+.drawer-logo{font-size:1.4rem;font-weight:900;color:var(--accent)}
+.drawer-logo span{color:var(--navy)}
+.drawer-close{width:36px;height:36px;border:none;background:rgba(223,113,72,.1);border-radius:50%;cursor:pointer;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:var(--transition)}
+.drawer-close:hover{background:var(--accent);color:#fff}
+.drawer-theme-row{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--glass-border);font-weight:600;font-size:.9rem;color:var(--navy)}
+.toggle-switch{position:relative;width:44px;height:24px}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:var(--slate);border-radius:50px;cursor:pointer;transition:var(--transition)}
+.toggle-track::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:var(--transition)}
+.toggle-switch input:checked+.toggle-track{background:var(--accent)}
+.toggle-switch input:checked+.toggle-track::after{transform:translateX(20px)}
+.drawer-nav{flex:1;padding:8px 0}
+.drawer-nav a{display:flex;align-items:center;gap:12px;padding:15px 24px;font-weight:500;font-size:.95rem;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--glass-border);transition:var(--transition)}
+.drawer-nav a:hover{background:rgba(223,113,72,.08);color:var(--accent);padding-left:30px}
+.drawer-footer{padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.drawer-cta{display:block;width:100%;padding:14px;background:var(--green);color:#fff;text-align:center;border-radius:50px;font-weight:700;text-decoration:none;transition:var(--transition);border:none;cursor:pointer;font-family:var(--font)}
+.drawer-admin{display:block;width:100%;padding:12px;background:var(--navy);color:#fff;text-align:center;border-radius:50px;font-weight:700;text-decoration:none;transition:var(--transition)}
+/* PAGE */
+.page-hero{padding:120px 32px 50px;text-align:center;position:relative;z-index:2;background:linear-gradient(135deg,var(--bg),var(--bg2))}
+.page-hero-tag{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;text-transform:uppercase;margin-bottom:16px}
+.page-hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--navy);margin-bottom:12px}
+.page-hero h1 span{color:var(--accent)}
+.page-hero p{color:var(--slate);max-width:500px;margin:0 auto;line-height:1.7}
+/* TRACKING MAIN */
+.tracking-main{max-width:820px;margin:0 auto;padding:48px 24px 80px;position:relative;z-index:2}
+.search-box{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-lg);margin-bottom:32px}
+.search-box h2{font-size:1.15rem;font-weight:800;color:var(--navy);margin-bottom:6px}
+.search-box p{font-size:.88rem;color:var(--slate);margin-bottom:20px}
+.search-row{display:flex;gap:12px}
+.search-input{flex:1;padding:14px 20px;border-radius:50px;border:1.5px solid var(--glass-border);background:rgba(255,255,255,.7);font-size:.95rem;color:var(--navy);outline:none;transition:var(--transition);font-family:var(--font)}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(223,113,72,.12)}
+.btn-search{background:var(--accent);color:#fff;padding:14px 28px;border-radius:50px;border:none;font-weight:700;cursor:pointer;font-family:var(--font);transition:var(--transition);white-space:nowrap;box-shadow:0 4px 16px rgba(223,113,72,.4)}
+.btn-search:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(223,113,72,.5)}
+.recent-label{font-size:.8rem;color:var(--slate);margin-bottom:10px;margin-top:16px}
+.recent-chip{display:inline-block;padding:6px 14px;background:rgba(223,113,72,.08);border:1px solid rgba(223,113,72,.2);border-radius:50px;font-size:.8rem;font-weight:600;color:var(--accent);margin:4px;cursor:pointer;transition:var(--transition)}
+.recent-chip:hover{background:var(--accent);color:#fff}
+#tracking-result{transition:var(--transition)}
+.track-result{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-lg)}
+.track-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--glass-border)}
+.track-label{font-size:.78rem;color:var(--slate);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
+.track-id{font-size:1.3rem;font-weight:900;color:var(--navy);font-family:monospace}
+.track-status-badge{padding:8px 18px;border-radius:50px;font-weight:700;font-size:.85rem}
+.status-created{background:rgba(95,113,124,.15);color:var(--slate)}
+.status-collected{background:rgba(199,160,111,.15);color:var(--gold)}
+.status-in_transit{background:rgba(223,113,72,.15);color:var(--accent)}
+.status-customs{background:rgba(199,160,111,.2);color:#b8860b}
+.status-out_for_delivery{background:rgba(74,111,86,.15);color:var(--green)}
+.status-delivered{background:rgba(74,111,86,.2);color:var(--green)}
+.status-exception{background:rgba(192,57,43,.1);color:#c0392b}
+.track-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;padding:20px;background:rgba(255,255,255,.4);border-radius:var(--radius-sm)}
+.track-meta-item span{font-size:.75rem;color:var(--slate);display:block;margin-bottom:4px}
+.track-meta-item strong{font-size:.9rem;font-weight:700;color:var(--navy)}
+.timeline{display:flex;flex-direction:column;gap:0}
+.timeline-step{display:flex;align-items:flex-start;gap:16px;position:relative;padding-bottom:24px}
+.timeline-step:last-child{padding-bottom:0}
+.step-dot{width:20px;height:20px;border-radius:50%;background:var(--glass-border);border:3px solid var(--glass-border);flex-shrink:0;margin-top:2px;position:relative;z-index:1;transition:var(--transition)}
+.timeline-step.done .step-dot{background:var(--green);border-color:var(--green)}
+.timeline-step.active .step-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px rgba(223,113,72,.2)}
+.step-line{position:absolute;left:9px;top:22px;width:2px;height:calc(100% - 4px);background:var(--glass-border)}
+.step-line.hidden{display:none}
+.timeline-step.done .step-line{background:var(--green)}
+.step-info{flex:1;padding-bottom:4px}
+.step-title{font-weight:700;font-size:.92rem;color:var(--navy);margin-bottom:3px}
+.timeline-step:not(.done):not(.active) .step-title{color:var(--slate)}
+.step-date{font-size:.78rem;color:var(--slate)}
+.timeline-step.active .step-date{color:var(--accent);font-weight:600}
+.track-notes{margin-top:20px;padding:16px;background:rgba(223,113,72,.06);border-radius:var(--radius-sm);font-size:.88rem;color:var(--slate);border-left:3px solid var(--accent)}
+.track-mode-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:50px;background:rgba(31,42,68,.08);color:var(--navy);font-size:.8rem;font-weight:700;margin-bottom:16px}
+.track-not-found{text-align:center;padding:48px 24px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.not-found-icon{font-size:3rem;margin-bottom:16px}
+.track-not-found h3{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+.track-not-found p{font-size:.9rem;color:var(--slate);line-height:1.6}
+.track-searching{text-align:center;padding:48px 24px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.track-searching p{font-size:.95rem;color:var(--slate);margin-top:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:36px;height:36px;border:3px solid var(--glass-border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto}
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.info-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:20px;text-align:center;box-shadow:var(--shadow)}
+.info-card-icon{font-size:1.8rem;margin-bottom:10px}
+.info-card-title{font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:6px}
+.info-card-text{font-size:.8rem;color:var(--slate);line-height:1.5}
+.atl-footer{background:var(--navy);color:rgba(255,255,255,.8);position:relative;z-index:2}
+.footer-grid{max-width:1200px;margin:0 auto;padding:64px 32px 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand .footer-logo{font-size:1.8rem;font-weight:900;color:var(--accent);letter-spacing:-1px;margin-bottom:14px;display:block}
+.footer-brand .footer-logo span{color:#fff}
+.footer-brand p{font-size:.88rem;opacity:.7;line-height:1.7;max-width:280px}
+.footer-col h4{color:#fff;font-weight:700;margin-bottom:16px;font-size:.95rem}
+.footer-col a{display:block;color:rgba(255,255,255,.65);text-decoration:none;font-size:.875rem;margin-bottom:10px;transition:var(--transition)}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:20px 32px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.82rem;opacity:.6}
+.footer-bottom a{color:inherit;text-decoration:none}
+.footer-bottom a:hover{color:var(--accent);opacity:1}
+#verifier-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:var(--transition)}
+#verifier-modal.active{opacity:1;visibility:visible}
+.verifier-box{background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:40px 36px;max-width:440px;width:90%;box-shadow:var(--shadow-lg);text-align:center}
+.verifier-icon{font-size:3rem;margin-bottom:16px}
+.verifier-box h3{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+#verifier-message{font-size:.95rem;color:var(--slate);margin-bottom:28px;line-height:1.6}
+.verifier-actions{display:flex;gap:12px;justify-content:center}
+#verifier-confirm{background:var(--accent);color:#fff;border:none;padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-family:var(--font);font-size:.95rem}
+#verifier-cancel{background:var(--glass);color:var(--navy);border:1.5px solid var(--glass-border);padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-family:var(--font);font-size:.95rem}
+@media(max-width:900px){.nav-links{display:none}.burger-btn{display:flex}.track-meta{grid-template-columns:repeat(2,1fr)}.info-cards{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.search-row{flex-direction:column}.track-meta{grid-template-columns:1fr 1fr}.info-cards{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.tracking-main{padding:32px 16px 60px}}
+</style>
+</head>
+<body>
+<nav class="atl-navbar">
+  <a href="../index.html" class="atl-logo">ATL<span>.</span></a>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="tracking.html" class="active">Track</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <button class="nav-cta" onclick="window.location.href='../index.html'">Get a Quote</button>
+    <a href="admin/login.html" class="nav-admin">⚙️ Admin</a>
+  </div>
+  <button class="burger-btn" id="atl-burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="drawer-overlay" id="atl-drawer-overlay"></div>
+<aside class="atl-drawer" id="atl-drawer">
+  <div class="drawer-header">
+    <span class="drawer-logo">ATL<span>.</span></span>
+    <button class="drawer-close" id="atl-drawer-close">✕</button>
+  </div>
+  <div class="drawer-theme-row">
+    <span>🌙 Dark Mode</span>
+    <label class="toggle-switch"><input type="checkbox" id="theme-toggle-drawer"/><div class="toggle-track"></div></label>
+  </div>
+  <nav class="drawer-nav">
+    <a href="../index.html"><span>🏠</span> Home</a>
+    <a href="services.html"><span>✈️</span> Services</a>
+    <a href="tracking.html"><span>📍</span> Track Shipment</a>
+    <a href="about.html"><span>🏢</span> About Us</a>
+    <a href="press.html"><span>📰</span> Press & News</a>
+    <a href="contact.html"><span>📞</span> Contact</a>
+  </nav>
+  <div class="drawer-footer">
+    <button class="drawer-cta" onclick="window.location.href='../index.html'">🚀 Get a Free Quote</button>
+    <a href="admin/login.html" class="drawer-admin">⚙️ Admin Control Center</a>
+  </div>
+</aside>
+
+<div class="page-hero">
+  <div class="page-hero-tag">Live Tracking</div>
+  <h1>Track Your <span>Shipment</span></h1>
+  <p>Real-time visibility across every step of your delivery journey — powered by the ATL Nexus tracking engine.</p>
+</div>
+
+<div class="tracking-main">
+  <div class="search-box">
+    <h2>📦 Enter Your Tracking Number</h2>
+    <p>Your ATL tracking ID was provided with your booking confirmation email (format: ATL + 8 digits).</p>
+    <form id="tracking-form">
+      <div class="search-row">
+        <input type="text" id="tracking-input" class="search-input" placeholder="e.g. ATL12345678" autocomplete="off" autocapitalize="characters"/>
+        <button type="submit" class="btn-search">Track →</button>
+      </div>
+    </form>
+    <div id="recent-searches"></div>
+  </div>
+  <div id="tracking-result"></div>
+
+  <div class="info-cards" style="margin-top:32px">
+    <div class="info-card">
+      <div class="info-card-icon">📞</div>
+      <div class="info-card-title">Need Help?</div>
+      <div class="info-card-text">Contact our 24/7 support team for shipment assistance at <strong>support@aetherlogistics.com</strong>.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">📋</div>
+      <div class="info-card-title">File a Claim</div>
+      <div class="info-card-text"><a href="claim.html" style="color:var(--accent)">Submit a claim</a> for delayed or damaged shipments with full documentation support.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🔔</div>
+      <div class="info-card-title">Get Notifications</div>
+      <div class="info-card-text">Sign up to receive SMS and email delivery alerts at every milestone.</div>
+    </div>
+  </div>
+</div>
+
+<footer class="atl-footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-logo">ATL<span>.</span></span><p>Premium global logistics solutions built on precision, technology, and trust.</p></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About ATL</a><a href="careers.html">Careers</a><a href="press.html">Press</a><a href="sustainability.html">Sustainability</a></div>
+    <div class="footer-col"><h4>Services</h4><a href="services.html">All Services</a><a href="warehousing.html">Warehousing</a><a href="customs.html">Customs</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="tracking.html">Track Shipment</a><a href="claim.html">File a Claim</a><a href="contact.html">Contact Us</a><a href="devapi.html">API Docs</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ATL Logistics.</span>
+    <span><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></span>
+  </div>
+</footer>
+
+<div id="verifier-modal"><div class="verifier-box"><div class="verifier-icon">🛡️</div><h3>Confirm Action</h3><p id="verifier-message">Are you sure?</p><div class="verifier-actions"><button id="verifier-confirm">✅ Confirm</button><button id="verifier-cancel">Cancel</button></div></div></div>
+
+<script src="../js/navbar.js"></script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+/* ── Firebase Init ── */
+const firebaseConfig = {
+  apiKey: "AIzaSyBv-tk7ibRb89ItxvhYkESsG28xGjmULu4",
+  authDomain: "atl-logistics2.firebaseapp.com",
+  projectId: "atl-logistics2",
+  storageBucket: "atl-logistics2.firebasestorage.app",
+  messagingSenderId: "653673408819",
+  appId: "1:653673408819:web:9495ef9da88efa5b117646",
+  measurementId: "G-XZSCJ4W6LS"
+};
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+/* ── Theme ── */
+(function(){
+  const saved = localStorage.getItem('atl_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle-drawer');
+  if(toggle){
+    toggle.checked = saved === 'dark';
+    toggle.addEventListener('change', function(){
+      const m = this.checked ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', m);
+      localStorage.setItem('atl_theme', m);
+    });
+  }
+})();
+
+/* ── Mode Icon Map ── */
+const MODE_ICONS = { air:'✈️', sea:'🚢', ground:'🚛', express:'⚡', '':'📦' };
+
+/* ── Timeline Steps ── */
+const TIMELINE_STEPS = [
+  { key:'created',          label:'Shipment Created',   icon:'📦' },
+  { key:'collected',        label:'Collected by ATL',   icon:'🔄' },
+  { key:'in_transit',       label:'In Transit',         icon:'✈️' },
+  { key:'customs',          label:'Customs Processing', icon:'📋' },
+  { key:'out_for_delivery', label:'Out for Delivery',   icon:'🚚' },
+  { key:'delivered',        label:'Delivered',          icon:'✅' },
+];
+const STATUS_ORDER = ['created','collected','in_transit','customs','out_for_delivery','delivered'];
+
+function getStatusIndex(status) { return STATUS_ORDER.indexOf(status); }
+
+/* ── Show searching state ── */
+function showSearching() {
+  document.getElementById('tracking-result').innerHTML = `
+    <div class="track-searching">
+      <div class="spinner"></div>
+      <p>Searching Firestore for your shipment…</p>
+    </div>
+  `;
+}
+
+/* ── Track a Shipment (Firestore) ── */
+async function trackShipment(id) {
+  if (!id) return;
+  const resultBox = document.getElementById('tracking-result');
+  showSearching();
+
+  try {
+    const shipRef  = doc(db, 'shipments', id.toUpperCase());
+    const shipSnap = await getDoc(shipRef);
+
+    if (!shipSnap.exists()) {
+      resultBox.innerHTML = `
+        <div class="track-not-found">
+          <div class="not-found-icon">🔍</div>
+          <h3>Shipment Not Found</h3>
+          <p>No shipment found for tracking number <strong>${id}</strong>.<br/>
+          Please double-check your tracking ID and try again, or <a href="contact.html" style="color:var(--accent)">contact our support team</a>.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const shipment  = { ...shipSnap.data(), id: shipSnap.id };
+    const statusIdx = getStatusIndex(shipment.status);
+    const modeIcon  = MODE_ICONS[shipment.mode || ''] || '📦';
+    const modeLabel = { air:'Air Freight', sea:'Ocean Freight', ground:'Ground Logistics', express:'Express Courier' }[shipment.mode] || 'Standard';
+
+    let timelineHTML = TIMELINE_STEPS.map((step, i) => {
+      const isDone   = i < statusIdx || (shipment.status === 'delivered' && i <= statusIdx);
+      const isActive = i === statusIdx && shipment.status !== 'exception';
+      const date     = shipment.timeline?.[step.key] || '';
+      const isLast   = i === TIMELINE_STEPS.length - 1;
+      return `
+        <div class="timeline-step ${isDone ? 'done' : ''} ${isActive ? 'active' : ''}">
+          <div class="step-dot"></div>
+          ${!isLast ? `<div class="step-line ${isDone ? '' : ''}"></div>` : ''}
+          <div class="step-info">
+            <div class="step-title">${step.icon} ${step.label}</div>
+            <div class="step-date">${date || (isDone || isActive ? 'Completed' : 'Pending')}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    if (shipment.status === 'exception') {
+      timelineHTML += `
+        <div class="timeline-step active">
+          <div class="step-dot" style="background:#c0392b;border-color:#c0392b"></div>
+          <div class="step-info">
+            <div class="step-title" style="color:#c0392b">⚠️ Exception / Delay</div>
+            <div class="step-date" style="color:#c0392b">Action required — contact support</div>
+          </div>
+        </div>
+      `;
+    }
+
+    resultBox.innerHTML = `
+      <div class="track-result">
+        <div class="track-header">
+          <div>
+            <span class="track-label">Tracking Number</span>
+            <div class="track-id">${shipment.id}</div>
+          </div>
+          <span class="track-status-badge status-${shipment.status}">${shipment.status.replace(/_/g,' ')}</span>
+        </div>
+        <div class="track-mode-badge">${modeIcon} ${modeLabel}</div>
+        <div class="track-meta">
+          <div class="track-meta-item"><span>Origin</span><strong>${shipment.origin || '—'}</strong></div>
+          <div class="track-meta-item"><span>Destination</span><strong>${shipment.destination || '—'}</strong></div>
+          <div class="track-meta-item"><span>ETA</span><strong>${shipment.eta || '—'}</strong></div>
+          <div class="track-meta-item"><span>Weight</span><strong>${shipment.weight ? shipment.weight + ' kg' : '—'}</strong></div>
+        </div>
+        <div class="timeline">${timelineHTML}</div>
+        ${shipment.notes ? `<div class="track-notes">📝 ${shipment.notes}</div>` : ''}
+      </div>
+    `;
+
+    /* ── Save to recent ── */
+    try {
+      let recent = JSON.parse(localStorage.getItem('atl_recent_tracks') || '[]');
+      recent = [shipment.id, ...recent.filter(r => r !== shipment.id)].slice(0, 5);
+      localStorage.setItem('atl_recent_tracks', JSON.stringify(recent));
+      renderRecent();
+    } catch(e){}
+
+  } catch (err) {
+    console.error('Firestore tracking error:', err);
+    resultBox.innerHTML = `
+      <div class="track-not-found">
+        <div class="not-found-icon">⚠️</div>
+        <h3>Connection Error</h3>
+        <p>Unable to reach the tracking database. Please check your internet connection and try again.</p>
+      </div>
+    `;
+  }
+}
+
+/* ── Recent Searches ── */
+function renderRecent() {
+  try {
+    const recent    = JSON.parse(localStorage.getItem('atl_recent_tracks') || '[]');
+    const container = document.getElementById('recent-searches');
+    if (!recent.length || !container) return;
+    container.innerHTML = '<div class="recent-label">Recent searches:</div>' +
+      recent.map(r => `<span class="recent-chip" data-id="${r}">${r}</span>`).join('');
+    container.querySelectorAll('.recent-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.getElementById('tracking-input').value = chip.dataset.id;
+        trackShipment(chip.dataset.id);
+      });
+    });
+  } catch(e){}
+}
+
+/* ── Form Submit ── */
+document.getElementById('tracking-form')?.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const val = document.getElementById('tracking-input').value.trim();
+  if (val) trackShipment(val);
+});
+
+/* ── Auto-track from URL param ── */
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const id     = params.get('id');
+  if (id) {
+    document.getElementById('tracking-input').value = id;
+    trackShipment(id);
+  }
+  renderRecent();
+})();
+</script>
+</body>
+</html>

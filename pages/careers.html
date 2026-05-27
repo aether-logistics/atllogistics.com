@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Careers — ATL Logistics</title>
+<style>
+:root{--bg:#FAF9F6;--bg2:#F5F0EA;--accent:#DF7148;--navy:#1F2A44;--slate:#5F717C;--green:#4A6F56;--gold:#C7A06F;--glass:rgba(255,255,255,0.65);--glass-border:rgba(255,255,255,0.4);--shadow:0 8px 40px rgba(31,42,68,0.13);--shadow-lg:0 20px 60px rgba(31,42,68,0.18);--radius:20px;--radius-sm:12px;--font:'Segoe UI',system-ui,sans-serif;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+[data-theme="dark"]{--bg:#111827;--bg2:#1a2438;--glass:rgba(31,42,68,0.75);--glass-border:rgba(255,255,255,0.1);--navy:#E8EDF5;--slate:#9DB0BA}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;max-width:100vw}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(31,42,68,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.atl-navbar{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:68px;background:var(--glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+.atl-logo{font-size:1.6rem;font-weight:900;color:var(--accent);letter-spacing:-1px;text-decoration:none}.atl-logo span{color:var(--navy)}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{color:var(--navy);text-decoration:none;font-weight:500;font-size:.88rem;padding:8px 12px;border-radius:8px;transition:var(--transition);white-space:nowrap}
+.nav-links a:hover{background:rgba(223,113,72,.1);color:var(--accent)}
+.nav-cta{background:var(--accent)!important;color:#fff!important;padding:10px 18px!important;border-radius:50px!important;font-weight:700!important;border:none!important;cursor:pointer;font-family:var(--font)!important;font-size:.88rem!important}
+.nav-admin{background:var(--navy)!important;color:#fff!important;padding:10px 18px!important;border-radius:50px!important;font-weight:700!important;border:none!important;cursor:pointer;font-family:var(--font)!important;font-size:.88rem!important;text-decoration:none!important;display:inline-flex!important;align-items:center!important}
+.burger-btn{display:none;background:none;border:none;cursor:pointer;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;flex-direction:column;gap:5px}
+.burger-btn span{display:block;width:22px;height:2.5px;background:var(--navy);border-radius:2px}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:950;opacity:0;visibility:hidden;transition:var(--transition)}
+.drawer-overlay.visible{opacity:1;visibility:visible}
+.atl-drawer{position:fixed;top:0;right:-320px;width:300px;height:100dvh;background:var(--glass);backdrop-filter:blur(24px);border-left:1px solid var(--glass-border);z-index:960;transition:right .35s;display:flex;flex-direction:column;overflow-y:auto}
+.atl-drawer.open{right:0}
+.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--glass-border)}
+.drawer-logo{font-size:1.4rem;font-weight:900;color:var(--accent)}.drawer-logo span{color:var(--navy)}
+.drawer-close{width:36px;height:36px;border:none;background:rgba(223,113,72,.1);border-radius:50%;cursor:pointer;color:var(--accent);display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.drawer-close:hover{background:var(--accent);color:#fff}
+.drawer-theme-row{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--glass-border);font-weight:600;font-size:.9rem;color:var(--navy)}
+.toggle-switch{position:relative;width:44px;height:24px}.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:var(--slate);border-radius:50px;cursor:pointer;transition:var(--transition)}
+.toggle-track::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:var(--transition)}
+.toggle-switch input:checked+.toggle-track{background:var(--accent)}
+.toggle-switch input:checked+.toggle-track::after{transform:translateX(20px)}
+.drawer-nav{flex:1;padding:8px 0}
+.drawer-nav a{display:flex;align-items:center;gap:12px;padding:15px 24px;font-weight:500;font-size:.95rem;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--glass-border);transition:var(--transition)}
+.drawer-nav a:hover{background:rgba(223,113,72,.08);color:var(--accent);padding-left:30px}
+.drawer-footer{padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.drawer-cta{display:block;width:100%;padding:14px;background:var(--green);color:#fff;text-align:center;border-radius:50px;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-family:var(--font);transition:var(--transition)}
+.drawer-admin{display:block;width:100%;padding:12px;background:var(--navy);color:#fff;text-align:center;border-radius:50px;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-family:var(--font);transition:var(--transition)}
+.page-hero{padding:130px 32px 60px;text-align:center;background:linear-gradient(135deg,var(--bg),var(--bg2));position:relative;z-index:2}
+.page-hero-tag{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;text-transform:uppercase;margin-bottom:16px}
+.page-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:900;color:var(--navy);margin-bottom:14px}
+.page-hero h1 span{color:var(--accent)}
+.page-hero p{font-size:1rem;color:var(--slate);max-width:520px;margin:0 auto;line-height:1.7}
+section{position:relative;z-index:2}
+.section-container{max-width:1100px;margin:0 auto;padding:70px 32px}
+.section-header{text-align:center;margin-bottom:48px}
+.section-tag{display:inline-block;background:rgba(223,113,72,.1);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:700;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:var(--navy);margin-bottom:12px}
+.section-sub{font-size:.95rem;color:var(--slate);max-width:520px;margin:0 auto;line-height:1.7}
+.perks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:56px}
+.perk{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:28px 22px;box-shadow:var(--shadow);text-align:center;border-top:3px solid var(--accent)}
+.perk-icon{font-size:2rem;margin-bottom:12px}
+.perk-title{font-weight:800;color:var(--navy);font-size:.92rem;margin-bottom:8px}
+.perk-text{font-size:.84rem;color:var(--slate);line-height:1.6}
+.jobs-filter{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:32px}
+.filter-btn{background:var(--glass);border:1.5px solid var(--glass-border);color:var(--navy);padding:8px 20px;border-radius:50px;font-size:.82rem;font-weight:600;cursor:pointer;transition:var(--transition);font-family:var(--font)}
+.filter-btn:hover,.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.jobs-list{display:flex;flex-direction:column;gap:16px}
+.job-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:24px 28px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;transition:var(--transition);opacity:0;transform:translateY(20px)}
+.job-card.revealed{opacity:1;transform:translateY(0)}
+.job-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:rgba(223,113,72,.3)}
+.job-title{font-weight:800;color:var(--navy);font-size:1rem;margin-bottom:8px}
+.job-desc{font-size:.82rem;color:var(--slate);margin-bottom:10px;max-width:520px;line-height:1.5}
+.job-meta{display:flex;gap:10px;flex-wrap:wrap}
+.job-tag{background:rgba(223,113,72,.1);color:var(--accent);padding:4px 12px;border-radius:50px;font-size:.73rem;font-weight:700}
+.job-tag.green{background:rgba(74,111,86,.1);color:var(--green)}
+.job-tag.gold{background:rgba(199,160,111,.1);color:var(--gold)}
+.job-tag.blue{background:rgba(31,42,68,.1);color:var(--navy)}
+.job-apply{background:var(--accent);color:#fff;padding:10px 22px;border-radius:50px;font-weight:700;font-size:.85rem;text-decoration:none;border:none;cursor:pointer;transition:var(--transition);white-space:nowrap;font-family:var(--font)}
+.job-apply:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(223,113,72,.4)}
+
+/* ── APPLICATION MODAL ── */
+#apply-modal{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;background:rgba(15,20,40,.6);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#apply-modal.active{opacity:1;visibility:visible}
+.apply-modal-inner{background:var(--glass);backdrop-filter:blur(32px);border:1px solid var(--glass-border);border-radius:24px;box-shadow:0 32px 80px rgba(31,42,68,.28);width:100%;max-width:620px;max-height:90vh;overflow-y:auto;padding:44px 40px;position:relative;animation:modal-in .4s cubic-bezier(0.4,0,0.2,1)}
+@keyframes modal-in{from{opacity:0;transform:scale(.94) translateY(24px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.apply-close{position:absolute;top:20px;right:20px;width:36px;height:36px;border:none;background:rgba(223,113,72,.1);border-radius:50%;cursor:pointer;font-size:1rem;color:var(--accent);display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.apply-close:hover{background:var(--accent);color:#fff;transform:rotate(90deg)}
+.apply-title{font-size:1.4rem;font-weight:900;color:var(--navy);margin-bottom:6px}
+.apply-role{font-size:.88rem;color:var(--accent);font-weight:700;margin-bottom:24px;padding:6px 14px;background:rgba(223,113,72,.1);border-radius:50px;display:inline-block}
+.apply-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.apply-form .form-row.full{grid-template-columns:1fr}
+.apply-form .form-group{display:flex;flex-direction:column;gap:6px}
+.apply-form label{font-size:.78rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.05em}
+.apply-form input,.apply-form select,.apply-form textarea{padding:12px 16px;border-radius:12px;border:1.5px solid var(--glass-border);background:rgba(255,255,255,.7);font-size:.9rem;color:var(--navy);outline:none;transition:var(--transition);font-family:var(--font);width:100%}
+[data-theme="dark"] .apply-form input,[data-theme="dark"] .apply-form select,[data-theme="dark"] .apply-form textarea{background:rgba(31,42,68,.6);color:var(--navy)}
+.apply-form input:focus,.apply-form select:focus,.apply-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(223,113,72,.12)}
+.apply-form textarea{resize:vertical;min-height:90px}
+.cv-upload-zone{border:2px dashed rgba(223,113,72,.3);border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:var(--transition);position:relative;margin-bottom:14px}
+.cv-upload-zone:hover{border-color:var(--accent);background:rgba(223,113,72,.04)}
+.cv-upload-zone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.cv-upload-icon{font-size:2rem;margin-bottom:8px}
+.cv-upload-text{font-size:.85rem;font-weight:600;color:var(--navy);margin-bottom:4px}
+.cv-upload-sub{font-size:.75rem;color:var(--slate)}
+.cv-file-name{font-size:.82rem;color:var(--accent);font-weight:600;margin-top:8px;display:none}
+.btn-apply-submit{width:100%;background:var(--accent);color:#fff;padding:16px;border-radius:50px;font-weight:700;font-size:1rem;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(223,113,72,.4);transition:var(--transition);font-family:var(--font);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-apply-submit:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(223,113,72,.5)}
+.apply-success{display:none;text-align:center;padding:40px 20px}
+.apply-success.visible{display:block}
+.apply-success-icon{font-size:3.5rem;margin-bottom:16px}
+.apply-success h3{font-size:1.3rem;font-weight:900;color:var(--navy);margin-bottom:10px}
+.apply-success p{font-size:.9rem;color:var(--slate);line-height:1.6}
+
+/* CV SECTION */
+.cv-section{background:linear-gradient(135deg,var(--navy),#2d3f5f);padding:70px 32px;text-align:center;position:relative;z-index:2;overflow:hidden}
+.cv-section::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(223,113,72,.15),transparent 70%)}
+.cv-content{position:relative;z-index:1;max-width:560px;margin:0 auto}
+.cv-section h2{font-size:2rem;font-weight:900;color:#fff;margin-bottom:14px}
+.cv-section p{color:rgba(255,255,255,.7);margin-bottom:32px;line-height:1.7}
+.cv-upload-box{background:rgba(255,255,255,.06);border:2px dashed rgba(255,255,255,.2);border-radius:var(--radius);padding:40px 24px;cursor:pointer;transition:var(--transition);position:relative}
+.cv-upload-box:hover{border-color:var(--accent);background:rgba(223,113,72,.08)}
+.cv-upload-box input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.cv-upload-icon-big{font-size:3rem;margin-bottom:14px}
+.cv-upload-title{font-weight:700;color:#fff;margin-bottom:8px}
+.cv-upload-sub-text{font-size:.82rem;color:rgba(255,255,255,.55);margin-bottom:20px}
+.cv-file-types{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.cv-file-type{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px 14px;font-size:.75rem;color:rgba(255,255,255,.7);font-weight:600}
+.cv-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:14px 28px;border-radius:50px;font-weight:700;font-size:.95rem;cursor:pointer;border:none;font-family:var(--font);transition:var(--transition);box-shadow:0 6px 20px rgba(223,113,72,.4)}
+.cv-btn:hover{transform:translateY(-2px)}
+
+/* FOOTER */
+.atl-footer{background:var(--navy);color:rgba(255,255,255,.8);position:relative;z-index:2}
+.footer-grid{max-width:1200px;margin:0 auto;padding:64px 32px 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand .footer-logo{font-size:1.8rem;font-weight:900;color:var(--accent);letter-spacing:-1px;margin-bottom:14px;display:block}
+.footer-brand .footer-logo span{color:#fff}
+.footer-brand p{font-size:.88rem;opacity:.7;line-height:1.7;max-width:280px}
+.footer-col h4{color:#fff;font-weight:700;margin-bottom:16px}
+.footer-col a{display:block;color:rgba(255,255,255,.65);text-decoration:none;font-size:.875rem;margin-bottom:10px;transition:var(--transition)}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:20px 32px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.82rem;opacity:.6}
+.footer-bottom a{color:inherit;text-decoration:none}.footer-bottom a:hover{color:var(--accent);opacity:1}
+#verifier-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:var(--transition)}
+#verifier-modal.active{opacity:1;visibility:visible}
+.verifier-box{background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:40px 36px;max-width:440px;width:90%;box-shadow:var(--shadow-lg);text-align:center}
+.verifier-icon{font-size:3rem;margin-bottom:16px}.verifier-box h3{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+#verifier-message{font-size:.95rem;color:var(--slate);margin-bottom:28px}
+.verifier-actions{display:flex;gap:12px;justify-content:center}
+#verifier-confirm{background:var(--accent);color:#fff;border:none;padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-family:var(--font)}
+#verifier-cancel{background:var(--glass);color:var(--navy);border:1.5px solid var(--glass-border);padding:13px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.nav-links{display:none}.burger-btn{display:flex}.perks-grid{grid-template-columns:1fr 1fr}.job-card{flex-direction:column;align-items:flex-start;gap:16px}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){#apply-modal{align-items:flex-end}.apply-modal-inner{border-radius:24px 24px 0 0;max-height:92vh}.apply-form .form-row{grid-template-columns:1fr}}
+@media(max-width:600px){.perks-grid{grid-template-columns:1fr}.section-container{padding:50px 16px}.page-hero{padding:100px 16px 50px}.footer-grid{grid-template-columns:1fr}.jobs-filter{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<nav class="atl-navbar">
+  <a href="../index.html" class="atl-logo">ATL<span>.</span></a>
+  <div class="nav-links">
+    <a href="../index.html">Home</a><a href="services.html">Services</a><a href="tracking.html">Track</a>
+    <a href="about.html">About</a><a href="press.html">Press</a><a href="contact.html">Contact</a>
+    <button class="nav-cta" onclick="openQuoteModal()">🚀 Get a Quote</button>
+    <a href="admin/login.html" class="nav-admin">⚙️ Admin</a>
+  </div>
+  <button class="burger-btn" id="atl-burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="drawer-overlay" id="atl-drawer-overlay"></div>
+<aside class="atl-drawer" id="atl-drawer">
+  <div class="drawer-header"><span class="drawer-logo">ATL<span>.</span></span><button class="drawer-close" id="atl-drawer-close">✕</button></div>
+  <div class="drawer-theme-row"><span>🌙 Dark Mode</span><label class="toggle-switch"><input type="checkbox" id="theme-toggle-drawer"/><div class="toggle-track"></div></label></div>
+  <nav class="drawer-nav">
+    <a href="../index.html"><span>🏠</span> Home</a>
+    <a href="services.html"><span>✈️</span> Services</a>
+    <a href="tracking.html"><span>📍</span> Track Shipment</a>
+    <a href="about.html"><span>🏢</span> About Us</a>
+    <a href="press.html"><span>📰</span> Press & News</a>
+    <a href="contact.html"><span>📞</span> Contact</a>
+  </nav>
+  <div class="drawer-footer">
+    <button class="drawer-cta" onclick="openQuoteModal()">🚀 Get a Free Quote</button>
+    <a href="admin/login.html" class="drawer-admin">⚙️ Admin Control Center</a>
+  </div>
+</aside>
+
+<div class="page-hero">
+  <div class="page-hero-tag">Careers</div>
+  <h1>Build the Future of <span>Global Trade</span></h1>
+  <p>Join 8,400+ world-class professionals shaping the next generation of intelligent, sustainable logistics technology — across 60+ countries.</p>
+</div>
+
+<section>
+  <div class="section-container">
+    <div class="section-header reveal"><div class="section-tag">Why ATL</div><h2 class="section-title">More Than a Job. A Global Mission.</h2><p class="section-sub">We offer a culture of high performance, radical transparency, and genuine care for the people who make ATL extraordinary.</p></div>
+    <div class="perks-grid">
+      <div class="perk"><div class="perk-icon">🌍</div><div class="perk-title">Global Impact, Daily</div><div class="perk-text">Work on systems that move critical goods — pharmaceuticals, food, technology, emergency supplies — across 180+ countries every single day. Your work has tangible consequences at a global scale.</div></div>
+      <div class="perk"><div class="perk-icon">💰</div><div class="perk-title">Top-Quartile Compensation</div><div class="perk-text">Salaries benchmarked to the top 25% of global logistics and technology firms. Equity participation from Day 1. Performance bonuses, spot awards, and a clear career progression framework.</div></div>
+      <div class="perk"><div class="perk-icon">🏠</div><div class="perk-title">Flexible Work Culture</div><div class="perk-text">Hybrid-first culture with fully remote options across engineering, product, sales, and finance. Asynchronous-friendly workflows. Flexible hours with outcome-based performance measurement.</div></div>
+      <div class="perk"><div class="perk-icon">📚</div><div class="perk-title">$3,000 Learning Budget</div><div class="perk-text">Annual professional development stipend for courses, conferences, professional certifications, and industry memberships. Full access to the ATL Leadership Academy with in-person cohorts in 12 global cities.</div></div>
+      <div class="perk"><div class="perk-icon">🏥</div><div class="perk-title">Comprehensive Health Coverage</div><div class="perk-text">Premium medical, dental, vision, and mental health coverage for you and your dependants — in all 60+ countries where ATL employs. No waiting periods, no premium cost to employees.</div></div>
+      <div class="perk"><div class="perk-icon">✈️</div><div class="perk-title">Travel & Lifestyle Perks</div><div class="perk-text">Priority shipping discounts, annual global team retreat, relocation support, immigration assistance for visa-sponsored roles, and a home office setup allowance of up to £2,000 for new joiners.</div></div>
+    </div>
+
+    <div class="section-header reveal"><div class="section-tag">Open Roles</div><h2 class="section-title">Current Opportunities</h2><p class="section-sub">Roles across engineering, operations, customs, sales, and global logistics management.</p></div>
+
+    <div class="jobs-filter reveal">
+      <button class="filter-btn active" onclick="filterJobs('all',this)">All Roles</button>
+      <button class="filter-btn" onclick="filterJobs('engineering',this)">Engineering</button>
+      <button class="filter-btn" onclick="filterJobs('operations',this)">Operations</button>
+      <button class="filter-btn" onclick="filterJobs('customs',this)">Customs</button>
+      <button class="filter-btn" onclick="filterJobs('commercial',this)">Commercial</button>
+      <button class="filter-btn" onclick="filterJobs('freight',this)">Freight</button>
+    </div>
+
+    <div class="jobs-list" id="jobs-list">
+      <div class="job-card" data-dept="engineering">
+        <div class="job-info">
+          <div class="job-title">Senior Software Engineer — Platform Infrastructure</div>
+          <div class="job-desc">Own and scale the core microservices powering ATL Nexus — our proprietary TMS handling 50,000+ tracking events daily. TypeScript, Go, Kubernetes, GCP.</div>
+          <div class="job-meta"><span class="job-tag">Engineering</span><span class="job-tag green">Full-time</span><span class="job-tag gold">Remote</span><span class="job-tag blue">£120–160k</span></div>
+        </div>
+        <button class="job-apply" onclick="openApplyModal('Senior Software Engineer — Platform Infrastructure')">Apply Now →</button>
+      </div>
+      <div class="job-card" data-dept="engineering">
+        <div class="job-info">
+          <div class="job-title">ML Engineer — Route Optimisation (Project Meridian)</div>
+          <div class="job-desc">Improve and extend our Meridian routing engine — the AI system that manages 2M+ shipment decisions annually. Python, TensorFlow, BigQuery, real-time data pipelines.</div>
+          <div class="job-meta"><span class="job-tag">Engineering</span><span class="job-tag green">Full-time</span><span class="job-tag gold">Remote / Singapore</span><span class="job-tag blue">£110–150k</span></div>
+        </div>
+        <button class="job-apply" onclick="openApplyModal('ML Engineer — Route Optimisation')">Apply Now →</button>
+      </div>
+      <div class="job-card" data-dept="engineering">
+        <div class="job-info">
+          <div class="job-title">Product Manager — Tracking & Customer Visibility</div>
+          <div class="job-desc">Lead the product roadmap for ATL's customer-facing tracking experience, API integrations, and white-label solutions. Own the OKRs for a product used by 10,000+ businesses.</div>
+          <div class="job-meta"><span class="job-tag">Product</span><span class="job-tag green">Full-time</span><span class="job-tag gold">Hybrid — London</span><span class="job-tag blue">£90–120k</span></div>
+        </div>
+        <button class="job-apply" onclick="openApplyModal('Product Manager — Tracking & Customer Visibility')">Apply Now →</button>
+      </div>
+      <div class="job-card" data-dept="operations">
+        <div class="job-info">
+          <div class="job-title">Air Freight Operations Manager — APAC Hub</div>
+          <div class="job-desc">Oversee all air freight operations through ATL's Singapore APAC hub — managing 60+ daily flights, carrier relationships, and a team of 45 operations staff. IATA DGR qualification required.</div>
+          <div class="job-meta"><span class="job-tag">Operations</span><span class="job-tag green">Full-time</span><span class="job-tag blue">Singapore</span><span class="job-tag blue">SGD 120–160k</span></div>
+        </div>
+        <button class="job-apply" onclick="openApplyModal('Air Freight Operations Manager — APAC Hub')">Apply Now →</button>
+      </div>
+      <div class="job-card" data-dept="operations">
+        <div class="job-info">
+          <div class="job-title">Ocean Freight Co-ordinator — West Africa Trade Lanes</div>
+          <div class="job-desc">Coordinate FCL and LCL ocean shipments across West African trade lanes including Nigeria, Ghana, Côte d'Ivoire, and Senegal. Strong NXP/Apapa port experience required.</div>
+          <div class="job-meta"><span class="job-tag">Operations</span><span class="job-tag green">Full-time</span><span class="job-tag blue">Lagos / Remote</span><span class="job-tag blue">₦18–24M p.a.</span></div>
+        </div>
+        <button class="job-apply" onclick="openApplyModal('Ocean Freight Co-ordinator — West Africa Trade Lanes')">Apply Now →</button>
+      </div>
+      <div class="job-card" data-dept="customs">
+        <div class="job-info">
+          <div class="job-title">Senior Customs Broker — EU & UK Markets</div>
+          <div class="job-desc">Lead customs declarations, tariff classification, and AEO compliance across EU/UK trade lanes post-Brexit. CIOT/HMRC authorisation and 5+ years brokerage experience required.</div>
+          <div class="job-meta"><span class="job-tag">Customs</span><span class="job-tag green">Full-time</span><span class="job-tag gold">Hybrid — Rotterdam</span><span class="job-tag blue">€75–95k</span></div>
+        </div>
+        <button class="job-apply" onclick="openApplyModal('Senior Customs Broker — EU & UK Markets')">Apply Now →</button>
+      </div>
+      <div class="job-card" data-dept="commercial">
+        <div class="job-info">
+          <div class="job-title">Enterprise Sales Director — North America</div>
+          <div class="job-desc">Own the enterprise sales pipeline for Fortune 1000 accounts across North America. Hunter profile with deep supply chain expertise and a track record of closing multi-million dollar logistics contracts.</div>
+          <div class="job-meta"><span class="job-tag">Commercial</span><span class="job-tag green">Full-time</span><span class="job-tag gold">Remote — US</span><span class="job-tag blue">$160–200k + commission</span></div>
+        </div>
+        <button class="job-apply" onclick="openApplyModal('Enterprise Sales Director — North America')">Apply Now →</button>
+      </div>
+      <div class="job-card" data-dept="freight">
+        <div class="job-info">
+          <div class="job-title">Cold Chain Logistics Specialist — Pharma & Healthcare</div>
+          <div class="job-desc">Manage GDP-compliant temperature-controlled shipments for pharmaceutical clients across 22 countries. Experience with IATA DG regulations, cold chain monitoring technology, and WHO guidelines required.</div>
+          <div class="job-meta"><span class="job-tag">Freight</span><span class="job-tag green">Full-time</span><span class="job-tag gold">Hybrid — Zurich</span><span class="job-tag blue">CHF 90–115k</span></div>
+        </div>
+        <button class="job-apply" onclick="openApplyModal('Cold Chain Logistics Specialist — Pharma & Healthcare')">Apply Now →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CV DROP SECTION -->
+<div class="cv-section">
+  <div class="cv-content">
+    <h2>Don't See Your Role?</h2>
+    <p>Drop your CV and we'll reach out when the perfect opportunity opens up. We're always building our talent pipeline across all disciplines.</p>
+    <div class="cv-upload-box">
+      <input type="file" accept=".pdf,.doc,.docx" onchange="handleCVDrop(this)" aria-label="Upload CV"/>
+      <div class="cv-upload-icon-big">📄</div>
+      <div class="cv-upload-title">Drop Your CV Here</div>
+      <div class="cv-upload-sub-text">or tap to browse from your device</div>
+      <div class="cv-file-types">
+        <span class="cv-file-type">PDF</span>
+        <span class="cv-file-type">DOC</span>
+        <span class="cv-file-type">DOCX</span>
+      </div>
+    </div>
+    <button class="cv-btn" style="margin-top:20px" onclick="submitSpeculativeCV()">📨 Send Speculative Application</button>
+  </div>
+</div>
+
+<!-- APPLICATION MODAL -->
+<div id="apply-modal" role="dialog" aria-modal="true">
+  <div class="apply-modal-inner">
+    <button class="apply-close" onclick="closeApplyModal()">✕</button>
+    <div id="apply-form-wrap">
+      <div class="apply-title">Apply for Role</div>
+      <div class="apply-role" id="apply-role-label">Position</div>
+      <form class="apply-form" id="apply-form" onsubmit="submitApplication(event)">
+        <input type="hidden" id="apply-role-input"/>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input type="text" id="ap-name" required placeholder="Jane Smith"/></div>
+          <div class="form-group"><label>Email *</label><input type="email" id="ap-email" required placeholder="jane@email.com"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone</label><input type="tel" id="ap-phone" placeholder="+1 555 000 0000"/></div>
+          <div class="form-group"><label>LinkedIn URL</label><input type="url" id="ap-linkedin" placeholder="linkedin.com/in/jane"/></div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group"><label>Location</label><input type="text" id="ap-location" placeholder="City, Country"/></div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group"><label>Cover Letter / Message</label><textarea id="ap-cover" rows="4" placeholder="Tell us why you're a great fit for this role..."></textarea></div>
+        </div>
+        <div class="cv-upload-zone">
+          <input type="file" accept=".pdf,.doc,.docx" id="ap-cv" onchange="showCVName(this)"/>
+          <div class="cv-upload-icon">📄</div>
+          <div class="cv-upload-text">Upload CV / Resume</div>
+          <div class="cv-upload-sub">PDF, DOC, DOCX — max 5MB</div>
+          <div class="cv-file-name" id="cv-file-name"></div>
+        </div>
+        <button type="submit" class="btn-apply-submit">🚀 Submit Application</button>
+      </form>
+    </div>
+    <div class="apply-success" id="apply-success">
+      <div class="apply-success-icon">🎉</div>
+      <h3>Application Submitted!</h3>
+      <p>Thank you for applying. Our talent team reviews every application and will be in touch within 5 business days.</p>
+    </div>
+  </div>
+</div>
+
+<!-- VERIFIER MODAL -->
+<div id="verifier-modal" role="dialog" aria-modal="true">
+  <div class="verifier-box">
+    <div class="verifier-icon">🛡️</div>
+    <h3>Confirm Action</h3>
+    <p id="verifier-message">Are you sure you want to proceed?</p>
+    <div class="verifier-actions">
+      <button id="verifier-confirm">✅ Confirm</button>
+      <button id="verifier-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<footer class="atl-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">ATL<span>.</span></span>
+      <p>Premium global logistics solutions built on precision, technology, and trust. Delivering excellence across 180+ countries since 2008.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About ATL</a>
+      <a href="careers.html">Careers</a>
+      <a href="press.html">Press & News</a>
+      <a href="sustainability.html">Sustainability</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="services.html">Air Freight</a>
+      <a href="services.html">Ocean Freight</a>
+      <a href="services.html">Ground Logistics</a>
+      <a href="warehousing.html">Warehousing</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="tracking.html">Track Shipment</a>
+      <a href="claim.html">File a Claim</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="admin/login.html">Admin Console</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ATL Logistics. All rights reserved.</span>
+    <span><a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html">Terms of Service</a></span>
+  </div>
+</footer>
+
+<script src="../js/navbar.js"></script>
+<script src="../js/verifier.js"></script>
+<script>
+/* ── Job Filtering ── */
+function filterJobs(dept, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.job-card').forEach(card => {
+    if (dept === 'all' || card.dataset.dept === dept) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+/* ── Apply Modal ── */
+function openApplyModal(role) {
+  document.getElementById('apply-role-label').textContent = role;
+  document.getElementById('apply-role-input').value = role;
+  document.getElementById('apply-form-wrap').style.display = '';
+  document.getElementById('apply-success').classList.remove('visible');
+  document.getElementById('apply-modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeApplyModal() {
+  document.getElementById('apply-modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('apply-modal')?.addEventListener('click', function(e) {
+  if (e.target === this) closeApplyModal();
+});
+
+function showCVName(input) {
+  const el = document.getElementById('cv-file-name');
+  if (input.files[0]) {
+    el.textContent = '✅ ' + input.files[0].name;
+    el.style.display = 'block';
+  }
+}
+
+function submitApplication(e) {
+  e.preventDefault();
+  const app = {
+    role: document.getElementById('apply-role-input').value,
+    name: document.getElementById('ap-name').value,
+    email: document.getElementById('ap-email').value,
+    phone: document.getElementById('ap-phone').value,
+    linkedin: document.getElementById('ap-linkedin').value,
+    location: document.getElementById('ap-location').value,
+    cover: document.getElementById('ap-cover').value,
+    timestamp: new Date().toISOString(),
+    id: 'APP-' + Date.now()
+  };
+  // Save to localStorage for admin
+  try {
+    const apps = JSON.parse(localStorage.getItem('atl_applications') || '[]');
+    apps.unshift(app);
+    localStorage.setItem('atl_applications', JSON.stringify(apps));
+  } catch(err) {}
+  document.getElementById('apply-form-wrap').style.display = 'none';
+  document.getElementById('apply-success').classList.add('visible');
+  setTimeout(closeApplyModal, 3500);
+}
+
+function handleCVDrop(input) {
+  if (input.files[0]) {
+    alert('CV "' + input.files[0].name + '" selected. Click "Send Speculative Application" to submit.');
+  }
+}
+function submitSpeculativeCV() {
+  alert('Speculative application noted! Our talent team will reach out when a matching role opens.');
+}
+
+/* ── Quote Modal stub (for nav button) ── */
+function openQuoteModal() { window.location.href = '../index.html#quote'; }
+
+/* ── Reveal on scroll ── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .job-card').forEach(el => revealObserver.observe(el));
+
+/* ── Theme ── */
+(function(){
+  const saved = localStorage.getItem('atl_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const toggle = document.getElementById('theme-toggle-drawer');
+  if (toggle) { toggle.checked = saved === 'dark'; toggle.addEventListener('change', function(){ const m = this.checked ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', m); localStorage.setItem('atl_theme', m); }); }
+})();
+</script>
+</body>
+</html>
